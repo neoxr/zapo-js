@@ -1,4 +1,4 @@
-import type { BinaryNode } from '../../transport/types';
+import type { BinaryNode } from '../../transport/types.js';
 interface AbPropResponseEntry {
     readonly configCode: number;
     readonly configValue: string | null;

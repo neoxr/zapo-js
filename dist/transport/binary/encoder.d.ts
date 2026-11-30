@@ -1,4 +1,4 @@
-import type { BinaryNode } from '../types';
+import type { BinaryNode } from '../types.js';
 /** Encodes a {@link BinaryNode} into its raw WhatsApp binary representation. */
 export declare function encodeBinaryNode(node: BinaryNode): Uint8Array;
 /**

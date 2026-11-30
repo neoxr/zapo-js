@@ -1,4 +1,4 @@
-import { type SignalKeyPair } from '../curves/types';
+import { type SignalKeyPair } from './types.js';
 /**
  * Ed25519 sign/verify backed by Node's native primitives. All operations are
  * async to keep crypto off the event loop.

@@ -1,4 +1,4 @@
-import { WA_MEX_ARGO_WIRE_POOL, WA_MEX_ARGO_WIRE_TYPES } from '../../node/mex/argo-wire-types.js';
+import { WA_MEX_ARGO_WIRE_POOL, WA_MEX_ARGO_WIRE_TYPES } from './argo-wire-types.js';
 /**
  * Whether the type writes its own leading label in the core.
  *

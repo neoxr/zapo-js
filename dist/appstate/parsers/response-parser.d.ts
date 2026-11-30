@@ -1,6 +1,6 @@
-import type { AppStateCollectionName, AppStateCollectionState } from '../types';
-import { type Proto } from '../../proto';
-import type { BinaryNode } from '../../transport/types';
+import type { AppStateCollectionName, AppStateCollectionState } from '../types.js';
+import { type Proto } from '../../proto.js';
+import type { BinaryNode } from '../../transport/types.js';
 export interface CollectionResponsePayload {
     readonly collection: AppStateCollectionName;
     readonly state: AppStateCollectionState;

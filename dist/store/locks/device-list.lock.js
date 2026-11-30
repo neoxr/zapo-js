@@ -1,8 +1,8 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.withDeviceListLock = withDeviceListLock;
-const SharedExclusiveGate_1 = require("../../infra/perf/SharedExclusiveGate");
-const StoreLock_1 = require("../../infra/perf/StoreLock");
+const SharedExclusiveGate_1 = require("../../infra/perf/SharedExclusiveGate.js");
+const StoreLock_1 = require("../../infra/perf/StoreLock.js");
 const WA_DEVICE_LIST_CLEAR_KEY = 'deviceList:clear';
 const WA_DEVICE_LIST_CLEANUP_KEY = 'deviceList:cleanup';
 function withDeviceListLock(store) {

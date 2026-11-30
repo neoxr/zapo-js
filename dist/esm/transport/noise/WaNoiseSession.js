@@ -2,11 +2,11 @@ import { X25519 } from '../../crypto/index.js';
 import { ConsoleLogger } from '../../infra/log/ConsoleLogger.js';
 import { proto } from '../../proto.js';
 import { WA_DEFAULTS } from '../../protocol/constants.js';
-import { NOISE_IK_NAME, NOISE_XX_FALLBACK_NAME, NOISE_XX_NAME, WA_PROTO_HEADER } from '../noise/constants.js';
-import { buildLoginPayload, buildRegistrationPayload } from '../noise/WaClientPayload.js';
-import { WaFrameCodec } from '../noise/WaFrameCodec.js';
-import { verifyNoiseCertificateChain } from '../noise/WaNoiseCert.js';
-import { WaNoiseHandshake } from '../noise/WaNoiseHandshake.js';
+import { NOISE_IK_NAME, NOISE_XX_FALLBACK_NAME, NOISE_XX_NAME, WA_PROTO_HEADER } from './constants.js';
+import { buildLoginPayload, buildRegistrationPayload } from './WaClientPayload.js';
+import { WaFrameCodec } from './WaFrameCodec.js';
+import { verifyNoiseCertificateChain } from './WaNoiseCert.js';
+import { WaNoiseHandshake } from './WaNoiseHandshake.js';
 import { concatBytes } from '../../util/bytes.js';
 import { toError } from '../../util/primitives.js';
 function resolvePayload(payload) {

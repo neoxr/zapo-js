@@ -1,10 +1,10 @@
-import type { Logger } from '../../infra/log/types';
-import { type LocalIdentityContext } from '../session/SignalSession';
-import type { SignalAddress, SignalPreKeyBundle, SignalSessionRecord } from '../types';
-import type { WaIdentityStore } from '../../store/contracts/identity.store';
-import type { WaPreKeyStore } from '../../store/contracts/pre-key.store';
-import type { WaSessionStore } from '../../store/contracts/session.store';
-import type { WaSignalStore } from '../../store/contracts/signal.store';
+import type { Logger } from '../../infra/log/types.js';
+import { type LocalIdentityContext } from './SignalSession.js';
+import type { SignalAddress, SignalPreKeyBundle, SignalSessionRecord } from '../types.js';
+import type { WaIdentityStore } from '../../store/contracts/identity.store.js';
+import type { WaPreKeyStore } from '../../store/contracts/pre-key.store.js';
+import type { WaSessionStore } from '../../store/contracts/session.store.js';
+import type { WaSignalStore } from '../../store/contracts/signal.store.js';
 interface EstablishOutgoingSessionOptions {
     readonly reuseExisting?: boolean;
     readonly knownAbsent?: boolean;

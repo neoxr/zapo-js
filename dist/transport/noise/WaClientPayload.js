@@ -3,11 +3,11 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.resolveDevicePropsPlatformType = resolveDevicePropsPlatformType;
 exports.buildLoginPayload = buildLoginPayload;
 exports.buildRegistrationPayload = buildRegistrationPayload;
-const primitives_1 = require("../../crypto/core/primitives");
-const _proto_1 = require("../../proto");
-const bytes_1 = require("../../util/bytes");
-const runtime_1 = require("../../util/runtime");
-const _version_spec_1 = require("../../version-spec");
+const primitives_1 = require("../../crypto/core/primitives.js");
+const _proto_1 = require("../../proto.js");
+const bytes_1 = require("../../util/bytes.js");
+const runtime_1 = require("../../util/runtime.js");
+const _version_spec_1 = require("../../version-spec.js");
 function parseVersion(versionBase) {
     const parts = versionBase.split('.');
     const [p = '2', s = '3000', t = '0'] = parts;
@@ -44,8 +44,7 @@ function defaultWebSubPlatform() {
     return _proto_1.proto.ClientPayload.WebInfo.WebSubPlatform.WEB_BROWSER;
 }
 function resolveDevicePropsPlatformType(deviceBrowser, deviceUserAgentPlatform) {
-    if (deviceUserAgentPlatform === 'android' ||
-        deviceUserAgentPlatform === 'smb_android') {
+    if (deviceUserAgentPlatform === 'android' || deviceUserAgentPlatform === 'smb_android') {
         return _proto_1.proto.DeviceProps.PlatformType.ANDROID_PHONE;
     }
     const normalized = deviceBrowser?.trim().toLowerCase();

@@ -1,8 +1,8 @@
 import { aesCbcDecrypt, aesCbcEncrypt, hkdf, hmacSha256Sign, prependVersion, toSerializedPubKey } from '../../crypto/index.js';
 import { proto } from '../../proto.js';
 import { CHAIN_KEY_LABEL, FUTURE_MESSAGES_MAX, MAX_UNUSED_KEYS, MESSAGE_KEY_LABEL, SIGNAL_MAC_SIZE, SIGNAL_VERSION, WHISPER_MESSAGE_KEYS_INFO } from '../constants.js';
-import { decodeSignalMessageKey, decodeSignalRecvChain, decodeSignalSessionSnapshot, encodeSignalRecvChain, encodeSignalSessionSnapshot } from '../session/encoding.js';
-import { calculateRatchet, generateSerializedKeyPair, snapshotToRecord } from '../session/SignalSession.js';
+import { decodeSignalMessageKey, decodeSignalRecvChain, decodeSignalSessionSnapshot, encodeSignalRecvChain, encodeSignalSessionSnapshot } from './encoding.js';
+import { calculateRatchet, generateSerializedKeyPair, snapshotToRecord } from './SignalSession.js';
 import { removeAt, uint8Equal, uint8TimingSafeEqual } from '../../util/bytes.js';
 import { toError } from '../../util/primitives.js';
 const MAX_TRACKED_RECV_CHAINS = 4;

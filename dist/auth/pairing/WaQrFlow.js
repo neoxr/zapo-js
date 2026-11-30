@@ -1,8 +1,8 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.WaQrFlow = void 0;
-const constants_1 = require("../../protocol/constants");
-const bytes_1 = require("../../util/bytes");
+const constants_1 = require("../../protocol/constants.js");
+const bytes_1 = require("../../util/bytes.js");
 class WaQrFlow {
     constructor(args) {
         this.logger = args.logger;

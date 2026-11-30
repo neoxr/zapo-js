@@ -1,11 +1,11 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.verifyNoiseCertificateChain = verifyNoiseCertificateChain;
-const _crypto_1 = require("../../crypto");
-const _proto_1 = require("../../proto");
-const constants_1 = require("../noise/constants");
-const bytes_1 = require("../../util/bytes");
-const primitives_1 = require("../../util/primitives");
+const _crypto_1 = require("../../crypto/index.js");
+const _proto_1 = require("../../proto.js");
+const constants_1 = require("./constants.js");
+const bytes_1 = require("../../util/bytes.js");
+const primitives_1 = require("../../util/primitives.js");
 const PRODUCTION_ROOT_CA = {
     publicKey: (0, bytes_1.hexToBytes)(constants_1.ROOT_CA_PUBLIC_KEY_HEX),
     serial: constants_1.ROOT_CA_SERIAL

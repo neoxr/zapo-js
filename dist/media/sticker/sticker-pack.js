@@ -3,7 +3,7 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.createStickerPackZipStream = createStickerPackZipStream;
 const promises_1 = require("node:fs/promises");
 const node_stream_1 = require("node:stream");
-const bytes_1 = require("../../util/bytes");
+const bytes_1 = require("../../util/bytes.js");
 const SIGNATURE_LOCAL_FILE = 0x04034b50;
 const SIGNATURE_CENTRAL_DIR = 0x02014b50;
 const SIGNATURE_END_OF_CENTRAL_DIR = 0x06054b50;

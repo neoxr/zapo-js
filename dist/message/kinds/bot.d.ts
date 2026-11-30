@@ -1,4 +1,4 @@
-import { proto, type Proto } from '../../proto';
+import { proto, type Proto } from '../../proto.js';
 export declare function genBotMsgSecret(messageSecret: Uint8Array | ArrayBufferView): Uint8Array;
 export declare function deriveBotChunkKey(input: {
     readonly botMsgSecret: Uint8Array | ArrayBufferView;

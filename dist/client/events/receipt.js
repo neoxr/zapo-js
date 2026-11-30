@@ -2,9 +2,9 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.aggregateReceiptTargets = aggregateReceiptTargets;
 exports.extractReceiptIds = extractReceiptIds;
-const constants_1 = require("../../protocol/constants");
-const jid_1 = require("../../protocol/jid");
-const helpers_1 = require("../../transport/node/helpers");
+const constants_1 = require("../../protocol/constants.js");
+const jid_1 = require("../../protocol/jid.js");
+const helpers_1 = require("../../transport/node/helpers.js");
 function needsParticipant(target) {
     if (target.isGroupChat !== undefined || target.isBroadcastChat !== undefined) {
         return target.isGroupChat === true || target.isBroadcastChat === true;

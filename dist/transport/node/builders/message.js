@@ -5,7 +5,7 @@ exports.buildDirectMessageFanoutNode = buildDirectMessageFanoutNode;
 exports.buildGroupSenderKeyMessageNode = buildGroupSenderKeyMessageNode;
 exports.buildGroupRetryMessageNode = buildGroupRetryMessageNode;
 exports.buildMetaNode = buildMetaNode;
-const constants_1 = require("../../../protocol/constants");
+const constants_1 = require("../../../protocol/constants.js");
 function buildEncAttrs(encType, mediatype, retryCount, decryptFail) {
     const attrs = {
         v: constants_1.WA_MESSAGE_TYPES.ENC_VERSION,

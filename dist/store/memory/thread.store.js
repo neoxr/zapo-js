@@ -1,8 +1,8 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.WaThreadMemoryStore = void 0;
-const coercion_1 = require("../../util/coercion");
-const collections_1 = require("../../util/collections");
+const coercion_1 = require("../../util/coercion.js");
+const collections_1 = require("../../util/collections.js");
 const DEFAULT_THREAD_MEMORY_STORE_LIMITS = Object.freeze({
     threads: 10000
 });

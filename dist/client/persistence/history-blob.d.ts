@@ -1,6 +1,6 @@
 import { Readable } from 'node:stream';
-import type { WaMediaTransferClient } from '../../media/transfer/WaMediaTransferClient';
-import type { MediaCryptoType } from '../../media/types';
+import type { WaMediaTransferClient } from '../../media/transfer/WaMediaTransferClient.js';
+import type { MediaCryptoType } from '../../media/types.js';
 /**
  * Encrypted-blob fields shared by the history-sync notification and the
  * group-history bundle: both point at a CDN object plus the key and hashes

@@ -1,8 +1,8 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.WaOfflineResumeCoordinator = void 0;
-const offline_1 = require("../../transport/node/builders/offline");
-const primitives_1 = require("../../util/primitives");
+const offline_1 = require("../../transport/node/builders/offline.js");
+const primitives_1 = require("../../util/primitives.js");
 const WA_OFFLINE_RESUME = Object.freeze({
     BATCH_SIZE: 200,
     REQUEST_DEBOUNCE_MS: 100,

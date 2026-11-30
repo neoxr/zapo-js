@@ -2,12 +2,12 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.processNewsletterLiveUpdates = processNewsletterLiveUpdates;
 exports.processIncomingNewsletterMessage = processIncomingNewsletterMessage;
-const context_info_1 = require("../context-info");
-const _proto_1 = require("../../proto");
-const constants_1 = require("../../protocol/constants");
-const message_1 = require("../../protocol/message");
-const helpers_1 = require("../../transport/node/helpers");
-const primitives_1 = require("../../util/primitives");
+const context_info_1 = require("../context-info.js");
+const _proto_1 = require("../../proto.js");
+const constants_1 = require("../../protocol/constants.js");
+const message_1 = require("../../protocol/message.js");
+const helpers_1 = require("../../transport/node/helpers.js");
+const primitives_1 = require("../../util/primitives.js");
 function processNewsletterLiveUpdates(notification, options) {
     const liveUpdates = (0, helpers_1.findNodeChild)(notification, 'live_updates');
     if (!liveUpdates)

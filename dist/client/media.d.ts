@@ -1,11 +1,11 @@
 import { type Readable } from 'node:stream';
-import type { WaDownloadMediaOptions, WaIncomingMessageEvent, WaMediaOptions } from './types';
-import type { Logger } from '../infra/log/types';
-import { WaMediaTransferClient } from '../media/transfer/WaMediaTransferClient';
-import type { WaMediaConn } from '../media/types';
-import type { WaSendMediaMessage } from '../message/types';
-import type { Proto } from '../proto';
-import type { WaProxyTransport } from '../transport/types';
+import type { WaDownloadMediaOptions, WaIncomingMessageEvent, WaMediaOptions } from './types.js';
+import type { Logger } from '../infra/log/types.js';
+import { WaMediaTransferClient } from '../media/transfer/WaMediaTransferClient.js';
+import type { WaMediaConn } from '../media/types.js';
+import type { WaSendMediaMessage } from '../message/types.js';
+import type { Proto } from '../proto.js';
+import type { WaProxyTransport } from '../transport/types.js';
 export interface ProcessedMediaFields {
     readonly jpegThumbnail?: Uint8Array;
     readonly pngThumbnail?: Uint8Array;
@@ -103,7 +103,7 @@ export interface WaDownloadMediaMessageOptions extends WaDownloadMediaOptions {
  * @throws when `source` carries no downloadable media.
  * @example
  * ```ts
- * import { downloadMediaMessage } from '..'
+ * import { downloadMediaMessage } from 'zapo-js'
  * import { createWriteStream } from 'node:fs'
  *
  * const stream = await downloadMediaMessage(event)

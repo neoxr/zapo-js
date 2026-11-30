@@ -1,6 +1,6 @@
-import { type Proto } from '../../proto';
-import type { SenderKeyRecord, SignalAddress } from '../types';
-import type { WaSenderKeyStore } from '../../store/contracts/sender-key.store';
+import { type Proto } from '../../proto.js';
+import type { SenderKeyRecord, SignalAddress } from '../types.js';
+import type { WaSenderKeyStore } from '../../store/contracts/sender-key.store.js';
 interface GroupSenderKeyCiphertext {
     readonly groupId: string;
     readonly sender: SignalAddress;

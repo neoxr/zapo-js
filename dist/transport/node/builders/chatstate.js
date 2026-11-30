@@ -1,8 +1,8 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.buildChatstateNode = buildChatstateNode;
-const jid_1 = require("../../../protocol/jid");
-const nodes_1 = require("../../../protocol/nodes");
+const jid_1 = require("../../../protocol/jid.js");
+const nodes_1 = require("../../../protocol/nodes.js");
 function assertChatstateJid(jid) {
     if ((0, jid_1.isNewsletterJid)(jid) || (0, jid_1.isBroadcastJid)(jid)) {
         throw new Error(`chatstate is not supported for jid: ${jid}`);

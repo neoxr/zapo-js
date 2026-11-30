@@ -5,10 +5,10 @@ exports.parsePrivacyCategoryDhash = parsePrivacyCategoryDhash;
 exports.parseDisallowedListUpdate = parseDisallowedListUpdate;
 exports.parseDisallowedList = parseDisallowedList;
 exports.parseBlocklist = parseBlocklist;
-const nodes_1 = require("../../protocol/nodes");
-const privacy_1 = require("../../protocol/privacy");
-const username_1 = require("../../protocol/username");
-const helpers_1 = require("../../transport/node/helpers");
+const nodes_1 = require("../../protocol/nodes.js");
+const privacy_1 = require("../../protocol/privacy.js");
+const username_1 = require("../../protocol/username.js");
+const helpers_1 = require("../../transport/node/helpers.js");
 function parsePrivacyListEntries(nodes) {
     const entries = new Array(nodes.length);
     let count = 0;

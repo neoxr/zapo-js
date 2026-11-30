@@ -1,4 +1,4 @@
-import type { WaProxyAgent, WaProxyDispatcher, WaProxyTransport } from './types';
+import type { WaProxyAgent, WaProxyDispatcher, WaProxyTransport } from './types.js';
 /** Type guard for an undici-style proxy dispatcher (has `dispatch` method). */
 export declare function isProxyDispatcher(value: unknown): value is WaProxyDispatcher;
 /** Type guard for a Node http.Agent-style proxy (has `addRequest` method). */

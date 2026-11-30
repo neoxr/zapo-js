@@ -1,4 +1,4 @@
-import type { RegistrationInfo, SignedPreKeyRecord } from '../../signal/types';
+import type { RegistrationInfo, SignedPreKeyRecord } from '../../signal/types.js';
 export interface WaSignalStore {
     getRegistrationInfo(): Promise<RegistrationInfo | null>;
     setRegistrationInfo(info: RegistrationInfo): Promise<void>;

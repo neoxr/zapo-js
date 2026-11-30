@@ -1,7 +1,7 @@
-import { type WaGroupSetting } from '../../protocol/group';
-import { type WaGroupMemberAddMode, type WaGroupMemberLinkMode, type WaGroupMemberShareGroupHistoryMode } from '../../transport/node/builders/group';
-import { type WaMexQuerySocket } from '../../transport/node/mex/client';
-import type { BinaryNode } from '../../transport/types';
+import { type WaGroupSetting } from '../../protocol/group.js';
+import { type WaGroupMemberAddMode, type WaGroupMemberLinkMode, type WaGroupMemberShareGroupHistoryMode } from '../../transport/node/builders/group.js';
+import { type WaMexQuerySocket } from '../../transport/node/mex/client.js';
+import type { BinaryNode } from '../../transport/types.js';
 export interface WaGroupParticipant {
     readonly jid: string;
     readonly type: string;

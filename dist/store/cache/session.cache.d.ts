@@ -1,6 +1,6 @@
-import type { WaSessionStore } from '../contracts/session.store';
-import type { WithDestroyLifecycle } from '../types';
-import { type IdleExpiry } from '../../util/collections';
+import type { WaSessionStore } from '../contracts/session.store.js';
+import type { WithDestroyLifecycle } from '../types.js';
+import { type IdleExpiry } from '../../util/collections.js';
 /**
  * Read-through / write-through in-process cache for a persistent session
  * backend. Reuses {@link WaSessionMemoryStore} as the bounded L1 so that

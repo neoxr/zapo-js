@@ -1,9 +1,9 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.createPeerDataOperationRequester = createPeerDataOperationRequester;
-const _proto_1 = require("../../proto");
-const jid_1 = require("../../protocol/jid");
-const collections_1 = require("../../util/collections");
+const _proto_1 = require("../../proto.js");
+const jid_1 = require("../../protocol/jid.js");
+const collections_1 = require("../../util/collections.js");
 const DEFAULT_TIMEOUT_MS = 30000;
 const DEFAULT_MAX_PENDING = 256;
 function buildRequestProtocolMessage(type, body) {

@@ -1,8 +1,8 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.parsePictureNotificationEvents = parsePictureNotificationEvents;
-const helpers_1 = require("../../transport/node/helpers");
-const primitives_1 = require("../../util/primitives");
+const helpers_1 = require("../../transport/node/helpers.js");
+const primitives_1 = require("../../util/primitives.js");
 const PICTURE_ACTION_TAGS = [
     'set',
     'delete',

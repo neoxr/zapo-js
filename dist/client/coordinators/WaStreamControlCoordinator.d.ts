@@ -1,7 +1,7 @@
-import type { Logger } from '../../infra/log/types';
-import type { WaConnectionCode, WaConnectionOpenReason, WaDisconnectReason } from '../../protocol/stream';
-import type { WaStreamControlNodeResult } from '../../transport/stream/parse';
-import type { WaComms } from '../../transport/WaComms';
+import type { Logger } from '../../infra/log/types.js';
+import type { WaConnectionCode, WaConnectionOpenReason, WaDisconnectReason } from '../../protocol/stream.js';
+import type { WaStreamControlNodeResult } from '../../transport/stream/parse.js';
+import type { WaComms } from '../../transport/WaComms.js';
 interface WaStreamControlCoordinatorOptions {
     readonly logger: Logger;
     readonly getComms: () => WaComms | null;

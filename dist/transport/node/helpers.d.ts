@@ -1,4 +1,4 @@
-import type { BinaryNode } from '../types';
+import type { BinaryNode } from '../types.js';
 export interface NodeIdGenerator {
     readonly prefix: string;
     next(): string;

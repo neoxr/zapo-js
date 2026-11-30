@@ -23,12 +23,12 @@ const node_os_1 = require("node:os");
 const node_path_1 = require("node:path");
 const node_stream_1 = require("node:stream");
 const promises_2 = require("node:stream/promises");
-const core_1 = require("../crypto/core");
-const WaMediaTransferClient_1 = require("../media/transfer/WaMediaTransferClient");
-const media_payload_1 = require("../message/encode/media-payload");
-const proxy_1 = require("../transport/proxy");
-const bytes_1 = require("../util/bytes");
-const primitives_1 = require("../util/primitives");
+const core_1 = require("../crypto/core/index.js");
+const WaMediaTransferClient_1 = require("../media/transfer/WaMediaTransferClient.js");
+const media_payload_1 = require("../message/encode/media-payload.js");
+const proxy_1 = require("../transport/proxy.js");
+const bytes_1 = require("../util/bytes.js");
+const primitives_1 = require("../util/primitives.js");
 async function readFileHead(filePath, bytes) {
     const fh = await (0, promises_1.open)(filePath, 'r');
     try {
@@ -423,7 +423,7 @@ async function runMediaProcessor(media, input, content, logger) {
  * @throws when `source` carries no downloadable media.
  * @example
  * ```ts
- * import { downloadMediaMessage } from '..'
+ * import { downloadMediaMessage } from 'zapo-js'
  * import { createWriteStream } from 'node:fs'
  *
  * const stream = await downloadMediaMessage(event)

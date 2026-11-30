@@ -5,10 +5,10 @@ exports.buildNewsletterViewReceiptNode = buildNewsletterViewReceiptNode;
 exports.buildNewsletterSubscribeLiveUpdatesIq = buildNewsletterSubscribeLiveUpdatesIq;
 exports.buildNewsletterMessagesIq = buildNewsletterMessagesIq;
 exports.buildNewsletterMessageUpdatesIq = buildNewsletterMessageUpdatesIq;
-const defaults_1 = require("../../../protocol/defaults");
-const message_1 = require("../../../protocol/message");
-const nodes_1 = require("../../../protocol/nodes");
-const query_1 = require("../../node/query");
+const defaults_1 = require("../../../protocol/defaults.js");
+const message_1 = require("../../../protocol/message.js");
+const nodes_1 = require("../../../protocol/nodes.js");
+const query_1 = require("../query.js");
 function plaintextChild(plaintext, mediaType) {
     return {
         tag: nodes_1.WA_NODE_TAGS.PLAINTEXT,

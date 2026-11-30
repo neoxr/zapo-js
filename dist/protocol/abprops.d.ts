@@ -1,4 +1,4 @@
-import { WA_ABPROPS, type WaAbPropName, type WaAbPropType, type WaAbPropValue } from '../abprops-spec';
+import { WA_ABPROPS, type WaAbPropName, type WaAbPropType, type WaAbPropValue } from '../abprops-spec.js';
 export declare const WA_ABPROPS_PROTOCOL_VERSION = "1";
 export declare const WA_ABPROPS_REFRESH_BOUNDS: Readonly<{
     readonly MIN_S: 600;

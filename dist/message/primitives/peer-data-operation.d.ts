@@ -1,8 +1,8 @@
-import type { WaAuthCredentials } from '../../auth/types';
-import type { PublishProtocolMessageToDeviceFn } from '../../client/messaging/key-protocol';
-import type { WaIncomingProtocolMessageEvent } from '../../client/types';
-import type { Logger } from '../../infra/log/types';
-import { type Proto } from '../../proto';
+import type { WaAuthCredentials } from '../../auth/types.js';
+import type { PublishProtocolMessageToDeviceFn } from '../../client/messaging/key-protocol.js';
+import type { WaIncomingProtocolMessageEvent } from '../../client/types.js';
+import type { Logger } from '../../infra/log/types.js';
+import { type Proto } from '../../proto.js';
 export interface PeerDataOperationRequesterOptions {
     readonly logger: Logger;
     readonly publishProtocolMessageToDevice: PublishProtocolMessageToDeviceFn;

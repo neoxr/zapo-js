@@ -1,6 +1,6 @@
-import type { AppStateCollectionName, WaAppStateSyncKey } from './types';
-import type { WaMediaTransferClient } from '../media/transfer/WaMediaTransferClient';
-import type { Proto } from '../proto';
+import type { AppStateCollectionName, WaAppStateSyncKey } from './types.js';
+import type { WaMediaTransferClient } from '../media/transfer/WaMediaTransferClient.js';
+import type { Proto } from '../proto.js';
 /**
  * Returns `value` typed as a known {@link AppStateCollectionName}, or `null`
  * when the string is unrecognized.

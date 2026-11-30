@@ -1,8 +1,8 @@
-import type { WaAppStateMutationCoordinator, WaSetStatusPrivacyInput } from '../coordinators/WaAppStateMutationCoordinator';
-import type { WaSendMessageOptions } from '../types';
-import type { WaMessageBuildResult, WaMessagePublishResult, WaSendMessageContent } from '../../message/types';
-import { type Proto } from '../../proto';
-import type { WaStatusDistributionSetting } from '../../protocol/status';
+import type { WaAppStateMutationCoordinator, WaSetStatusPrivacyInput } from './WaAppStateMutationCoordinator.js';
+import type { WaSendMessageOptions } from '../types.js';
+import type { WaMessageBuildResult, WaMessagePublishResult, WaSendMessageContent } from '../../message/types.js';
+import { type Proto } from '../../proto.js';
+import type { WaStatusDistributionSetting } from '../../protocol/status.js';
 export interface WaStatusCoordinatorOptions {
     readonly appStateMutations: WaAppStateMutationCoordinator;
     readonly buildMessageContent: (content: WaSendMessageContent) => Promise<WaMessageBuildResult>;

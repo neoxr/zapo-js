@@ -1,4 +1,4 @@
-import type { WaRetryOutboundMessageRecord, WaRetryOutboundState } from '../../retry/types';
+import type { WaRetryOutboundMessageRecord, WaRetryOutboundState } from '../../retry/types.js';
 export interface WaRetryStore {
     getOutboundRequesterStatus(messageId: string, requesterDeviceJid: string): Promise<{
         readonly eligible: boolean;

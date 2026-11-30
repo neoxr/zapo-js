@@ -1,4 +1,4 @@
-import type { Proto } from '../../../proto';
+import type { Proto } from '../../../proto.js';
 import type { WaLinkPreviewResolved } from './types';
 export interface WaLinkPreviewThumbnailFields {
     readonly jpegThumbnail?: Uint8Array;

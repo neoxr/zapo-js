@@ -1,4 +1,4 @@
-export { WaMessageClient } from './WaMessageClient';
-export * from './crypto/addon-crypto';
-export * from './types';
-export * from './crypto/use-case-secret';
+export { WaMessageClient } from './WaMessageClient.js';
+export * from './crypto/addon-crypto.js';
+export * from './types.js';
+export * from './crypto/use-case-secret.js';

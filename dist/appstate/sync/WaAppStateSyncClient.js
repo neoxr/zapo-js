@@ -1,16 +1,16 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.WaAppStateSyncClient = void 0;
-const constants_1 = require("../constants");
-const WaAppStateCrypto_1 = require("../crypto/WaAppStateCrypto");
-const response_parser_1 = require("../parsers/response-parser");
-const _crypto_1 = require("../../crypto");
-const _proto_1 = require("../../proto");
-const constants_2 = require("../../protocol/constants");
-const jid_1 = require("../../protocol/jid");
-const query_1 = require("../../transport/node/query");
-const bytes_1 = require("../../util/bytes");
-const primitives_1 = require("../../util/primitives");
+const constants_1 = require("../constants.js");
+const WaAppStateCrypto_1 = require("../crypto/WaAppStateCrypto.js");
+const response_parser_1 = require("../parsers/response-parser.js");
+const _crypto_1 = require("../../crypto/index.js");
+const _proto_1 = require("../../proto.js");
+const constants_2 = require("../../protocol/constants.js");
+const jid_1 = require("../../protocol/jid.js");
+const query_1 = require("../../transport/node/query.js");
+const bytes_1 = require("../../util/bytes.js");
+const primitives_1 = require("../../util/primitives.js");
 class WaAppStateMissingKeyError extends Error {
     constructor(message, keyId, collection) {
         super(message);

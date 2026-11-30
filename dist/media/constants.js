@@ -44,7 +44,8 @@ exports.MEDIA_UPLOAD_PATHS = Object.freeze({
     'thumbnail-sticker-pack': '/mms/thumbnail-sticker-pack',
     'thumbnail-video': '/mms/thumbnail-video',
     'waffle-image': '/mms/waffle-image',
-    'waffle-video': '/mms/waffle-video'
+    'waffle-video': '/mms/waffle-video',
+    'chat-wallpaper-image': '/mms/image'
 });
 exports.PPS_UPLOAD_PATHS = Object.freeze({
     photo: '/pps/photo',

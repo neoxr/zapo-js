@@ -1,5 +1,5 @@
-import { type WaEmailContext } from '../../../protocol/email';
-import type { BinaryNode } from '../../types';
+import { type WaEmailContext } from '../../../protocol/email.js';
+import type { BinaryNode } from '../../types.js';
 export declare function buildGetEmailIq(): BinaryNode;
 export declare function buildSetEmailIq(email: string, context?: WaEmailContext): BinaryNode;
 export interface BuildRequestEmailVerificationCodeInput {

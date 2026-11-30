@@ -5,10 +5,10 @@ exports.buildKeyIndexListPublishIq = buildKeyIndexListPublishIq;
 exports.buildRemoveCompanionDeviceIq = buildRemoveCompanionDeviceIq;
 exports.buildRemoveAllCompanionDevicesIq = buildRemoveAllCompanionDevicesIq;
 exports.buildPrimaryHelloIq = buildPrimaryHelloIq;
-const _proto_1 = require("../../../proto");
-const defaults_1 = require("../../../protocol/defaults");
-const nodes_1 = require("../../../protocol/nodes");
-const query_1 = require("../../node/query");
+const _proto_1 = require("../../../proto.js");
+const defaults_1 = require("../../../protocol/defaults.js");
+const nodes_1 = require("../../../protocol/nodes.js");
+const query_1 = require("../query.js");
 /**
  * Builds the primary's `<iq type="set" xmlns="md">` carrying `<pair-device>`
  * with `ref`, `pub-key`, `device-identity`, `key-index-list`, and optional

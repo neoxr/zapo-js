@@ -1,5 +1,5 @@
-import type { Logger } from '../../infra/log/types';
-import type { WaGroupMetadataSnapshot, WaGroupMetadataStore } from '../contracts/group-metadata.store';
+import type { Logger } from '../../infra/log/types.js';
+import type { WaGroupMetadataSnapshot, WaGroupMetadataStore } from '../contracts/group-metadata.store.js';
 export interface WaGroupMetadataMemoryStoreOptions {
     readonly maxGroups?: number;
     /**

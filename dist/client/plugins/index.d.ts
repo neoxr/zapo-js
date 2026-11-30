@@ -1,4 +1,4 @@
-export { defineWaClientPlugin } from '../plugins/define';
-export { installWaClientPlugins, type WaClientPluginInstallInput } from '../plugins/install';
-export type { WaClientPluginContext, WaClientPluginDefinition } from '../plugins/types';
-export { isWaClientExposePluginDefinition } from '../plugins/types';
+export { defineWaClientPlugin } from './define.js';
+export { installWaClientPlugins, type WaClientPluginInstallInput } from './install.js';
+export type { WaClientPluginContext, WaClientPluginDefinition } from './types.js';
+export { isWaClientExposePluginDefinition } from './types.js';

@@ -11,8 +11,8 @@ exports.buildGetUsernameUsyncQueryNode = buildGetUsernameUsyncQueryNode;
 exports.buildUsernameLookupUsyncQueryNodes = buildUsernameLookupUsyncQueryNodes;
 exports.buildUsernameLookupContactNode = buildUsernameLookupContactNode;
 exports.buildGetStatusUsyncQueryNodes = buildGetStatusUsyncQueryNodes;
-const constants_1 = require("../../../protocol/constants");
-const query_1 = require("../../node/query");
+const constants_1 = require("../../../protocol/constants.js");
+const query_1 = require("../query.js");
 function buildGetProfilePictureIq(targetJid, type = 'preview', existingId, privacyTokenNode) {
     const pictureAttrs = {
         type,

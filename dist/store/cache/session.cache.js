@@ -1,8 +1,8 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.withSessionCache = withSessionCache;
-const session_store_1 = require("../memory/session.store");
-const collections_1 = require("../../util/collections");
+const session_store_1 = require("../memory/session.store.js");
+const collections_1 = require("../../util/collections.js");
 /** L1 with idle expiry; hits keep it in access order, so the cap evicts the LRU entry. */
 class IdleSessionMemoryStore extends session_store_1.WaSessionMemoryStore {
     constructor(maxSessions, expiry) {

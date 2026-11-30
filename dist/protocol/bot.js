@@ -2,10 +2,10 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.WA_BOT_DEFAULT_CAPABILITIES = exports.WA_BOT_RENDERING_PIXEL_DENSITY = exports.WA_BLOKS_VERSIONING_ID = exports.WA_BOT_MSG_SECRET_BYTES = exports.WA_BOT_HKDF_INFO = exports.WA_META_NODE_ATTRS_BOT = exports.WA_BOT_NODE_ATTRS = exports.WA_BOT_KNOWN_JIDS = exports.WA_BIZ_BOT_TYPES = exports.WA_BOT_MSG_BODY_TYPES = exports.WA_BOT_MSG_EDIT_TYPES = void 0;
 exports.resolveBotFbidJid = resolveBotFbidJid;
-const _proto_1 = require("../proto");
-const defaults_1 = require("./defaults");
-const jid_1 = require("./jid");
-const bytes_1 = require("../util/bytes");
+const _proto_1 = require("../proto.js");
+const defaults_1 = require("./defaults.js");
+const jid_1 = require("./jid.js");
+const bytes_1 = require("../util/bytes.js");
 exports.WA_BOT_MSG_EDIT_TYPES = Object.freeze({
     FIRST: 'first',
     INNER: 'inner',

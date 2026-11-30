@@ -7,11 +7,11 @@ exports.buildSetPrivacyDisallowedListIq = buildSetPrivacyDisallowedListIq;
 exports.buildGetBlocklistIq = buildGetBlocklistIq;
 exports.buildBlocklistBlockIq = buildBlocklistBlockIq;
 exports.buildBlocklistUnblockIq = buildBlocklistUnblockIq;
-const defaults_1 = require("../../../protocol/defaults");
-const message_1 = require("../../../protocol/message");
-const nodes_1 = require("../../../protocol/nodes");
-const privacy_1 = require("../../../protocol/privacy");
-const query_1 = require("../../node/query");
+const defaults_1 = require("../../../protocol/defaults.js");
+const message_1 = require("../../../protocol/message.js");
+const nodes_1 = require("../../../protocol/nodes.js");
+const privacy_1 = require("../../../protocol/privacy.js");
+const query_1 = require("../query.js");
 /**
  * `<privacy>` attrs for a disallowed-list stanza. LID-migrated accounts must
  * carry `addressing_mode="lid"`; the server answers `400: bad-request`

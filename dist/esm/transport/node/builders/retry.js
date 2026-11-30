@@ -1,7 +1,7 @@
 import { WA_NODE_TAGS } from '../../../protocol/constants.js';
 import { RETRY_RECEIPT_VERSION } from '../../../retry/constants.js';
 import { SIGNAL_KEY_BUNDLE_TYPE_BYTES } from '../../../signal/api/constants.js';
-import { buildReceiptNode } from '../../node/builders/global.js';
+import { buildReceiptNode } from './global.js';
 import { intToBytes } from '../../../util/bytes.js';
 function buildRetryKeysNode(keys) {
     const content = [

@@ -1,4 +1,4 @@
-import { decodeEnumValue, decodeIndexArgsFromSchema, getAppstateSchemaByActionName } from '../../appstate-spec.js';
+import { decodeEnumValue, decodeIndexArgsFromSchema, getAppstateSchemaByActionName, resolveEnumObject, WA_APPSTATE_LEGACY_INDEX_ARGS } from '../../appstate-spec.js';
 export function parseAppStateMutationEvent(mutation) {
     const parts = parseIndexParts(mutation.index);
     if (!parts || parts.length === 0) {
@@ -11,6 +11,12 @@ export function parseAppStateMutationEvent(mutation) {
     const indexArgs = decodeIndexArgsFromSchema(resolved.schema, parts);
     if (!indexArgs) {
         return null;
+    }
+    const legacy = WA_APPSTATE_LEGACY_INDEX_ARGS[resolved.key];
+    if (legacy) {
+        for (const legacyName of Object.keys(legacy)) {
+            indexArgs[legacyName] = indexArgs[legacy[legacyName]];
+        }
     }
     const valueRaw = mutation.value ?? null;
     const base = {
@@ -62,46 +68,80 @@ function unwrapData(schema, value) {
     applyEnumDecodeToData(schema.valueEnumFields, inner);
     return inner;
 }
+/** Per-schema enum paths that resolve, split once; schemas are static. */
+const ENUM_DECODE_PATHS = new WeakMap();
+function getEnumDecodePaths(enumFields) {
+    let paths = ENUM_DECODE_PATHS.get(enumFields);
+    if (!paths) {
+        const built = [];
+        for (const fieldPath of Object.keys(enumFields)) {
+            const enumPath = enumFields[fieldPath];
+            if (resolveEnumObject(enumPath)) {
+                built.push({ segments: fieldPath.split('.'), enumPath });
+            }
+        }
+        paths = built;
+        ENUM_DECODE_PATHS.set(enumFields, paths);
+    }
+    return paths;
+}
+/** Writes enum names into `data`, which the caller owns; nested containers stay shared with `_raw.value`. */
 function applyEnumDecodeToData(enumFields, data) {
     if (!enumFields)
         return;
-    for (const [fieldPath, enumPath] of Object.entries(enumFields)) {
-        applyDecodeAtPath(data, fieldPath.split('.'), (raw) => {
-            if (typeof raw !== 'number')
-                return raw;
-            const name = decodeEnumValue(enumPath, raw);
-            return name ?? raw;
-        });
+    for (const { segments, enumPath } of getEnumDecodePaths(enumFields)) {
+        decodeAtPath(data, segments, 0, data, enumPath);
     }
 }
-function applyDecodeAtPath(obj, segments, transform) {
-    if (segments.length === 0)
-        return;
-    const [head, ...rest] = segments;
-    if (rest.length === 0) {
-        if (head in obj) {
-            const value = obj[head];
-            if (Array.isArray(value)) {
-                obj[head] = value.map(transform);
-            }
-            else if (value !== null && value !== undefined) {
-                obj[head] = transform(value);
-            }
+function decodeEnumName(raw, enumPath) {
+    return typeof raw === 'number' ? (decodeEnumValue(enumPath, raw) ?? raw) : raw;
+}
+/**
+ * Decodes the enum at `segments[depth]` below `container`, copying a container
+ * only when a value under it changes. Returns `container` when nothing changed.
+ */
+function decodeAtPath(container, segments, depth, root, enumPath) {
+    const head = segments[depth];
+    const value = container[head];
+    if (value === null || value === undefined)
+        return container;
+    let next;
+    if (depth === segments.length - 1) {
+        next = Array.isArray(value)
+            ? mapIfChanged(value, (item) => decodeEnumName(item, enumPath))
+            : decodeEnumName(value, enumPath);
+    }
+    else if (Array.isArray(value)) {
+        next = mapIfChanged(value, (item) => item && typeof item === 'object'
+            ? decodeAtPath(item, segments, depth + 1, root, enumPath)
+            : item);
+    }
+    else if (typeof value === 'object') {
+        next = decodeAtPath(value, segments, depth + 1, root, enumPath);
+    }
+    else {
+        return container;
+    }
+    if (next === value)
+        return container;
+    const target = container === root ? container : cloneMessage(container);
+    target[head] = next;
+    return target;
+}
+function mapIfChanged(items, map) {
+    let out = null;
+    for (let i = 0; i < items.length; i += 1) {
+        const mapped = map(items[i]);
+        if (mapped !== items[i]) {
+            out ?? (out = items.slice());
+            out[i] = mapped;
         }
-        return;
     }
-    const next = obj[head];
-    if (Array.isArray(next)) {
-        for (const item of next) {
-            if (item && typeof item === 'object') {
-                applyDecodeAtPath(item, rest, transform);
-            }
-        }
-        return;
-    }
-    if (next && typeof next === 'object') {
-        applyDecodeAtPath(next, rest, transform);
-    }
+    return out ?? items;
+}
+/** Shallow copy that keeps the generated message prototype (field defaults) and every own property. */
+function cloneMessage(value) {
+    return Object.create(Object.getPrototypeOf(value), Object.getOwnPropertyDescriptors(value));
 }
 function parseIndexParts(index) {
     let parsed;

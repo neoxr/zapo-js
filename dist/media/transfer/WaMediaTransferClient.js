@@ -6,11 +6,11 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.WaMediaTransferClient = void 0;
 const node_http_1 = __importDefault(require("node:http"));
 const node_https_1 = __importDefault(require("node:https"));
-const constants_1 = require("../constants");
-const WaMediaCrypto_1 = require("../crypto/WaMediaCrypto");
-const constants_2 = require("../../protocol/constants");
-const bytes_1 = require("../../util/bytes");
-const primitives_1 = require("../../util/primitives");
+const constants_1 = require("../constants.js");
+const WaMediaCrypto_1 = require("../crypto/WaMediaCrypto.js");
+const constants_2 = require("../../protocol/constants.js");
+const bytes_1 = require("../../util/bytes.js");
+const primitives_1 = require("../../util/primitives.js");
 function normalizeHeaderRecord(headers) {
     if (!headers) {
         return {};

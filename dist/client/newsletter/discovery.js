@@ -1,9 +1,9 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.createDiscoveryOps = createDiscoveryOps;
-const mex_1 = require("../newsletter/mex");
-const parse_1 = require("../newsletter/parse");
-const newsletter_1 = require("../../protocol/newsletter");
+const mex_1 = require("./mex.js");
+const parse_1 = require("./parse.js");
+const newsletter_1 = require("../../protocol/newsletter.js");
 /** Builds the discovery operation set. */
 function createDiscoveryOps(deps) {
     async function fetchMetadata(key, keyType, opts) {

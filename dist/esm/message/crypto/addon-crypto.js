@@ -1,5 +1,5 @@
 import { aesGcmDecrypt, aesGcmEncrypt, sha256 } from '../../crypto/index.js';
-import { assertMessageSecret, createUseCaseSecret, WA_MESSAGE_SECRET_BYTES, WA_USE_CASE_SECRET_MODIFICATION_TYPES } from '../crypto/use-case-secret.js';
+import { assertMessageSecret, createUseCaseSecret, WA_MESSAGE_SECRET_BYTES, WA_USE_CASE_SECRET_MODIFICATION_TYPES } from './use-case-secret.js';
 import { unwrapMessage } from '../encode/content.js';
 import { proto } from '../../proto.js';
 import { isGroupOrBroadcastJid, isLidJid, isNewsletterJid, isUserJid, toUserJid } from '../../protocol/jid.js';

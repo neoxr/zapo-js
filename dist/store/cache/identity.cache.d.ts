@@ -1,6 +1,6 @@
-import type { WaIdentityStore } from '../contracts/identity.store';
-import type { WithDestroyLifecycle } from '../types';
-import { type IdleExpiry } from '../../util/collections';
+import type { WaIdentityStore } from '../contracts/identity.store.js';
+import type { WithDestroyLifecycle } from '../types.js';
+import { type IdleExpiry } from '../../util/collections.js';
 /**
  * Read-through / write-through in-process cache for a persistent remote
  * identity backend. Reuses {@link WaIdentityMemoryStore} as the bounded L1.

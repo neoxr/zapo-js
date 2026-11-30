@@ -1,5 +1,5 @@
-import type { SignalSerializedKeyPair, SignalSessionRecord, SignalSessionSnapshot } from '../types';
-import type { WaSignalStore } from '../../store/contracts/signal.store';
+import type { SignalSerializedKeyPair, SignalSessionRecord, SignalSessionSnapshot } from '../types.js';
+import type { WaSignalStore } from '../../store/contracts/signal.store.js';
 /**
  * Local registration identity used to initiate outgoing Signal sessions.
  *

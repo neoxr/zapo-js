@@ -1,15 +1,15 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.createPrivacyCoordinator = createPrivacyCoordinator;
-const privacy_1 = require("../events/privacy");
-const PromiseDedup_1 = require("../../infra/perf/PromiseDedup");
-const defaults_1 = require("../../protocol/defaults");
-const jid_1 = require("../../protocol/jid");
-const nodes_1 = require("../../protocol/nodes");
-const privacy_2 = require("../../protocol/privacy");
-const privacy_3 = require("../../transport/node/builders/privacy");
-const query_1 = require("../../transport/node/query");
-const primitives_1 = require("../../util/primitives");
+const privacy_1 = require("../events/privacy.js");
+const PromiseDedup_1 = require("../../infra/perf/PromiseDedup.js");
+const defaults_1 = require("../../protocol/defaults.js");
+const jid_1 = require("../../protocol/jid.js");
+const nodes_1 = require("../../protocol/nodes.js");
+const privacy_2 = require("../../protocol/privacy.js");
+const privacy_3 = require("../../transport/node/builders/privacy.js");
+const query_1 = require("../../transport/node/query.js");
+const primitives_1 = require("../../util/primitives.js");
 /**
  * Adds the identifier fields a migrated write may carry. Only the writes that
  * consume them call it - an unblock addresses by jid alone, and a

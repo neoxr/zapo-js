@@ -1,5 +1,5 @@
-import type { WaMessageKey, WaMessageTargetInput, WaSendEventMessage, WaSendEventResponseMessage, WaSendKeepMessage, WaSendMediaMessage, WaSendPinMessage, WaSendPollMessage, WaSendPollVoteMessage, WaSendReactionMessage, WaSendRevokeMessage, WaSendTextMessage, WaSendTypedMessage } from '../types';
-import { type Proto } from '../../proto';
+import type { WaMessageKey, WaMessageTargetInput, WaSendEventMessage, WaSendEventResponseMessage, WaSendKeepMessage, WaSendMediaMessage, WaSendPinMessage, WaSendPollMessage, WaSendPollVoteMessage, WaSendReactionMessage, WaSendRevokeMessage, WaSendTextMessage, WaSendTypedMessage } from '../types.js';
+import { type Proto } from '../../proto.js';
 /**
  * Returns the content-type key of a message - `'conversation'`,
  * `'imageMessage'`, `'extendedTextMessage'`, `'messageHistoryBundle'`, etc. -
@@ -32,6 +32,13 @@ export declare function isSendTypedMessage(content: unknown): content is WaSendT
 export declare function isSendAddonCryptoMessage(content: unknown): content is WaSendPollVoteMessage | WaSendEventResponseMessage;
 export declare function supportsViewOnce(message: Proto.IMessage): boolean;
 export declare function wrapAsViewOnce(message: Proto.IMessage): Proto.IMessage;
+/** Inner message of a single envelope layer, or `null` when `msg` is not wrapped. */
+export declare function unwrapMessageOnce(msg: Proto.IMessage): Proto.IMessage | null;
+/**
+ * Descends every envelope layer (`ephemeralMessage`, `viewOnceMessage`,
+ * `lottieStickerMessage`, `audioStickerMessage`, ...) and returns the message
+ * that carries the content.
+ */
 export declare function unwrapMessage(message: Proto.IMessage): Proto.IMessage;
 export declare function resolveMessageTypeAttr(message: Proto.IMessage): string;
 export declare function resolveDecryptFailAttr(message: Proto.IMessage): 'hide' | undefined;

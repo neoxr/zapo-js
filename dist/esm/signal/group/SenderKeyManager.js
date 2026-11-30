@@ -4,8 +4,8 @@ import { proto } from '../../proto.js';
 import { signalAddressKey } from '../../protocol/jid.js';
 import { SIGNAL_SIGNATURE_LENGTH } from '../api/constants.js';
 import { SIGNAL_GROUP_VERSION } from '../constants.js';
-import { deriveSenderKeyMsgKey, selectMessageKey } from '../group/SenderKeyChain.js';
-import { parseDistributionPayload, parseSenderKeyMessage } from '../group/SenderKeyCodec.js';
+import { deriveSenderKeyMsgKey, selectMessageKey } from './SenderKeyChain.js';
+import { parseDistributionPayload, parseSenderKeyMessage } from './SenderKeyCodec.js';
 import { concatBytes } from '../../util/bytes.js';
 function extractAesCbcParams(seed) {
     if (seed.length < 48) {

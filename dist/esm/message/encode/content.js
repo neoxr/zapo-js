@@ -155,20 +155,32 @@ export function wrapAsViewOnce(message) {
     }
     return message;
 }
+/** Inner message of a single envelope layer, or `null` when `msg` is not wrapped. */
+export function unwrapMessageOnce(msg) {
+    return (msg.ephemeralMessage?.message ??
+        msg.groupMentionedMessage?.message ??
+        msg.botInvokeMessage?.message ??
+        msg.deviceSentMessage?.message ??
+        msg.viewOnceMessage?.message ??
+        msg.viewOnceMessageV2?.message ??
+        msg.documentWithCaptionMessage?.message ??
+        msg.groupStatusMessage?.message ??
+        msg.groupStatusMessageV2?.message ??
+        msg.botForwardedMessage?.message ??
+        msg.lottieStickerMessage?.message ??
+        msg.audioStickerMessage?.message ??
+        null);
+}
+/**
+ * Descends every envelope layer (`ephemeralMessage`, `viewOnceMessage`,
+ * `lottieStickerMessage`, `audioStickerMessage`, ...) and returns the message
+ * that carries the content.
+ */
 export function unwrapMessage(message) {
     let msg = message;
     for (;;) {
-        const inner = msg.ephemeralMessage?.message ??
-            msg.groupMentionedMessage?.message ??
-            msg.botInvokeMessage?.message ??
-            msg.deviceSentMessage?.message ??
-            msg.viewOnceMessage?.message ??
-            msg.viewOnceMessageV2?.message ??
-            msg.documentWithCaptionMessage?.message ??
-            msg.groupStatusMessage?.message ??
-            msg.groupStatusMessageV2?.message ??
-            msg.botForwardedMessage?.message;
-        if (!inner)
+        const inner = unwrapMessageOnce(msg);
+        if (inner === null)
             return msg;
         msg = inner;
     }
@@ -319,12 +331,17 @@ export function resolveEncMediaType(message) {
     return resolveEncMediaTypeFrom(unwrapMessage(message));
 }
 function resolveEncMediaTypeFrom(msg) {
+    if (msg.protocolMessage?.type === proto.Message.ProtocolMessage.Type.CHAT_THEME_SETTING) {
+        return WA_ENC_MEDIA_TYPES.CHAT_THEME;
+    }
     if (msg.imageMessage)
         return WA_ENC_MEDIA_TYPES.IMAGE;
     if (msg.stickerMessage)
         return WA_ENC_MEDIA_TYPES.STICKER;
     if (msg.stickerPackMessage)
         return WA_ENC_MEDIA_TYPES.STICKER_PACK;
+    if (msg.lottieStickerMessage || msg.audioStickerMessage)
+        return WA_ENC_MEDIA_TYPES.STICKER;
     if (msg.locationMessage) {
         return msg.locationMessage.isLive
             ? WA_ENC_MEDIA_TYPES.LIVE_LOCATION
@@ -367,6 +384,8 @@ function resolveEncMediaTypeFrom(msg) {
     if (msg.extendedTextMessage?.matchedText && msg.extendedTextMessage.matchedText.trim() !== '') {
         return WA_ENC_MEDIA_TYPES.URL;
     }
+    if (msg.musicMessage)
+        return WA_ENC_MEDIA_TYPES.MUSIC;
     return null;
 }
 export function resolveButtonAddonKind(message) {

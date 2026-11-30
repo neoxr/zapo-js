@@ -1,5 +1,5 @@
-import type { WaParsedRetryRequest, WaRetryOutboundState } from './types';
-import type { BinaryNode } from '../transport/types';
+import type { WaParsedRetryRequest, WaRetryOutboundState } from './types.js';
+import type { BinaryNode } from '../transport/types.js';
 /**
  * Parses an incoming `receipt` stanza into a {@link WaParsedRetryRequest}.
  * Returns `null` when the stanza is not a retry/rekey-retry receipt; throws

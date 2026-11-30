@@ -1,6 +1,6 @@
 import { toRawPubKey } from '../../crypto/core/keys.js';
 import { BoundedTaskQueue, BoundedTaskQueueFullError } from '../../infra/perf/BoundedTaskQueue.js';
-import { buildRecoveredIncomingEvent } from '../../message/primitives/incoming.js';
+import { buildRecoveredIncomingEvent, resolveUnavailableMessageKind } from '../../message/primitives/incoming.js';
 import { proto } from '../../proto.js';
 import { WA_MESSAGE_TAGS, WA_MESSAGE_TYPES, WA_NACK_REASONS } from '../../protocol/constants.js';
 import { isGroupOrBroadcastJid, isHostedDeviceJid, normalizeDeviceJid, parseJidFull, parseSignalAddressFromJid, toUserJid } from '../../protocol/jid.js';
@@ -11,7 +11,6 @@ import { WaRetryReplayService } from '../../retry/replay.js';
 import { generatePreKeyPair } from '../../signal/registration/keygen.js';
 import { buildAckNode } from '../../transport/node/builders/global.js';
 import { buildRetryReceiptNode } from '../../transport/node/builders/retry.js';
-import { findNodeChild } from '../../transport/node/helpers.js';
 import { uint8Equal } from '../../util/bytes.js';
 import { tryAsNumber } from '../../util/coercion.js';
 import { setBoundedMapEntry } from '../../util/collections.js';
@@ -29,11 +28,13 @@ const PLACEHOLDER_RESEND_FALLBACK_MAX_AGE_DAYS = 14;
 const PLACEHOLDER_RESEND_IN_FLIGHT_MAX = 256;
 const PLACEHOLDER_RESEND_TIMEOUT_MS = 120000;
 const DAY_SECONDS = 24 * 60 * 60;
-const PLACEHOLDER_RESEND_SKIP_SUBTYPES = new Set([
-    'bot_unavailable_fanout',
-    'hosted_unavailable_fanout',
-    'view_once_unavailable_fanout'
-]);
+const PLACEHOLDER_RESEND_SKIP_SUBTYPE_BY_KIND = {
+    bot: 'bot_unavailable_fanout',
+    hosted: 'hosted_unavailable_fanout',
+    view_once: 'view_once_unavailable_fanout',
+    sender_drop: 'acp_unavailable_fanout'
+};
+const PLACEHOLDER_RESEND_SKIP_SUBTYPES = new Set(Object.values(PLACEHOLDER_RESEND_SKIP_SUBTYPE_BY_KIND));
 function getRetryReasonName(code) {
     if (code === undefined) {
         return undefined;
@@ -53,27 +54,16 @@ function getRemoteRetryReasonLogFields(reason) {
 }
 /**
  * Returns the placeholder subtype the primary never resends (bot fanout, hosted
- * account, consumed view-once), or `null` when the message is recoverable.
+ * account, consumed view-once, restricted chat), or `null` when the message is
+ * recoverable.
  */
 function resolvePlaceholderResendSkipSubtype(node) {
     const subtype = node.attrs.subtype;
     if (typeof subtype === 'string' && PLACEHOLDER_RESEND_SKIP_SUBTYPES.has(subtype)) {
         return subtype;
     }
-    const unavailable = findNodeChild(node, 'unavailable');
-    if (!unavailable) {
-        return null;
-    }
-    if (findNodeChild(node, 'bot')) {
-        return 'bot_unavailable_fanout';
-    }
-    if (unavailable.attrs.hosted === 'true') {
-        return 'hosted_unavailable_fanout';
-    }
-    if (unavailable.attrs.type === 'view_once') {
-        return 'view_once_unavailable_fanout';
-    }
-    return null;
+    const kind = resolveUnavailableMessageKind(node);
+    return kind === null || kind === 'other' ? null : PLACEHOLDER_RESEND_SKIP_SUBTYPE_BY_KIND[kind];
 }
 export class WaRetryCoordinator {
     constructor(options) {

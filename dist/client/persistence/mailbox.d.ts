@@ -1,7 +1,7 @@
-import type { WriteBehindPersistence } from '../persistence/WriteBehindPersistence';
-import type { WaIncomingMessageEvent } from '../types';
-import type { Logger } from '../../infra/log/types';
-import type { WaMessageSecretStore } from '../../store/contracts/message-secret.store';
+import type { WriteBehindPersistence } from './WriteBehindPersistence.js';
+import type { WaIncomingMessageEvent } from '../types.js';
+import type { Logger } from '../../infra/log/types.js';
+import type { WaMessageSecretStore } from '../../store/contracts/message-secret.store.js';
 interface WaPersistIncomingMailboxOptions {
     readonly logger: Logger;
     readonly writeBehind: WriteBehindPersistence;

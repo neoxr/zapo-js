@@ -1,10 +1,10 @@
-import { type BuildNewsletterContentOptions } from '../newsletter/content';
-import { type WaNewsletterMexDeps } from '../newsletter/mex';
-import type { WaNewsletterMuteInput, WaNewsletterReactInput, WaNewsletterRevokeInput, WaNewsletterSendOptions, WaNewsletterSendResult, WaNewsletterViewReceiptInput, WaNewsletterVotePollInput } from '../newsletter/types';
-import type { WaMediaTransferClient } from '../../media/transfer/WaMediaTransferClient';
-import type { WaMediaConn } from '../../media/types';
-import type { WaMessagePublishOptions, WaMessagePublishResult, WaSendMessageContent } from '../../message/types';
-import type { BinaryNode } from '../../transport/types';
+import { type BuildNewsletterContentOptions } from './content.js';
+import { type WaNewsletterMexDeps } from './mex.js';
+import type { WaNewsletterMuteInput, WaNewsletterReactInput, WaNewsletterRevokeInput, WaNewsletterSendOptions, WaNewsletterSendResult, WaNewsletterViewReceiptInput, WaNewsletterVotePollInput } from './types.js';
+import type { WaMediaTransferClient } from '../../media/transfer/WaMediaTransferClient.js';
+import type { WaMediaConn } from '../../media/types.js';
+import type { WaMessagePublishOptions, WaMessagePublishResult, WaSendMessageContent } from '../../message/types.js';
+import type { BinaryNode } from '../../transport/types.js';
 export interface WaNewsletterMessagingDeps extends WaNewsletterMexDeps {
     readonly sendNode: (node: BinaryNode) => Promise<void>;
     readonly publishMessageNode: (node: BinaryNode, options?: WaMessagePublishOptions) => Promise<WaMessagePublishResult>;

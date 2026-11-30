@@ -1,6 +1,6 @@
-import { WA_NODE_TAGS } from '../../../protocol/nodes';
-import { type WaChatstateMedia } from '../../../protocol/presence';
-import type { BinaryNode } from '../../types';
+import { WA_NODE_TAGS } from '../../../protocol/nodes.js';
+import { type WaChatstateMedia } from '../../../protocol/presence.js';
+import type { BinaryNode } from '../../types.js';
 export type ChatstateState = typeof WA_NODE_TAGS.COMPOSING | typeof WA_NODE_TAGS.PAUSED;
 export type ChatstateMedia = WaChatstateMedia;
 export interface BuildChatstateNodeInput {

@@ -3,7 +3,7 @@ import { unwrapDeviceSentMessage } from '../encode/device-sent.js';
 import { unpadPkcs7 } from '../encode/padding.js';
 import { processIncomingNewsletterMessage } from '../kinds/newsletter.js';
 import { proto } from '../../proto.js';
-import { WA_MESSAGE_TAGS, WA_MESSAGE_TYPES } from '../../protocol/constants.js';
+import { WA_MESSAGE_TAGS, WA_MESSAGE_TYPES, WA_NODE_TAGS } from '../../protocol/constants.js';
 import { canonicalizeOwnAccountJid, isBroadcastJid, isGroupJid, isNewsletterJid, isOwnAccountJid, parseJidFull, parseSignalAddressFromJid, toUserJid } from '../../protocol/jid.js';
 import { normalizeUsername } from '../../protocol/username.js';
 import { buildAckNode, buildReceiptNode } from '../../transport/node/builders/global.js';
@@ -452,8 +452,32 @@ async function decryptAndProcessEncNode(node, encNode, encType, encIndex, sender
         return { success: false, encType, error };
     }
 }
+/**
+ * Classifies a message stanza carrying `<unavailable/>`, or returns `null` when
+ * it has none. Priority: bot, hosted, then the `type` attribute.
+ */
+export function resolveUnavailableMessageKind(node) {
+    const unavailable = findNodeChild(node, 'unavailable');
+    if (!unavailable) {
+        return null;
+    }
+    if (findNodeChild(node, 'bot')) {
+        return 'bot';
+    }
+    if (unavailable.attrs.hosted === 'true') {
+        return 'hosted';
+    }
+    const type = unavailable.attrs.type;
+    switch (type) {
+        case 'view_once':
+        case 'sender_drop':
+            return type;
+        default:
+            return 'other';
+    }
+}
 export async function handleIncomingMessageAck(node, options) {
-    if (node.tag !== WA_MESSAGE_TAGS.MESSAGE && node.tag !== 'status') {
+    if (node.tag !== WA_MESSAGE_TAGS.MESSAGE && node.tag !== WA_NODE_TAGS.STATUS) {
         return false;
     }
     const from = node.attrs.from;
@@ -576,15 +600,8 @@ export async function handleIncomingMessageAck(node, options) {
         await options.sendNode(ackNode);
         return true;
     }
-    const unavailableNode = findNodeChild(node, 'unavailable');
-    if (unavailableNode) {
-        const kind = findNodeChild(node, 'bot')
-            ? 'bot'
-            : unavailableNode.attrs.hosted === 'true'
-                ? 'hosted'
-                : unavailableNode.attrs.type === 'view_once'
-                    ? 'view_once'
-                    : 'other';
+    const kind = resolveUnavailableMessageKind(node);
+    if (kind) {
         const senderJid = node.attrs.participant ?? node.attrs.from;
         const sender = senderJid ? parseJidFull(senderJid) : null;
         const { key, pushName } = buildIncomingMessageKey(node, sender ? { userJid: sender.userJid, device: sender.address.device } : null, options);

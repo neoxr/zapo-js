@@ -15,8 +15,8 @@ var __exportStar = (this && this.__exportStar) || function(m, exports) {
 };
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.WaMessageClient = void 0;
-var WaMessageClient_1 = require("./WaMessageClient");
+var WaMessageClient_1 = require("./WaMessageClient.js");
 Object.defineProperty(exports, "WaMessageClient", { enumerable: true, get: function () { return WaMessageClient_1.WaMessageClient; } });
-__exportStar(require("./crypto/addon-crypto"), exports);
-__exportStar(require("./types"), exports);
-__exportStar(require("./crypto/use-case-secret"), exports);
+__exportStar(require("./crypto/addon-crypto.js"), exports);
+__exportStar(require("./types.js"), exports);
+__exportStar(require("./crypto/use-case-secret.js"), exports);

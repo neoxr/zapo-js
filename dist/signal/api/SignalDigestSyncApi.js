@@ -1,14 +1,14 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.SignalDigestSyncApi = void 0;
-const _crypto_1 = require("../../crypto");
-const keys_1 = require("../../crypto/core/keys");
-const constants_1 = require("../../protocol/constants");
-const codec_1 = require("../api/codec");
-const constants_2 = require("../api/constants");
-const helpers_1 = require("../../transport/node/helpers");
-const query_1 = require("../../transport/node/query");
-const bytes_1 = require("../../util/bytes");
+const _crypto_1 = require("../../crypto/index.js");
+const keys_1 = require("../../crypto/core/keys.js");
+const constants_1 = require("../../protocol/constants.js");
+const codec_1 = require("./codec.js");
+const constants_2 = require("./constants.js");
+const helpers_1 = require("../../transport/node/helpers.js");
+const query_1 = require("../../transport/node/query.js");
+const bytes_1 = require("../../util/bytes.js");
 /**
  * Validates the local Signal key bundle (identity, signed prekey, one-time
  * prekey ids) against the server-side digest. Used to detect drift after a

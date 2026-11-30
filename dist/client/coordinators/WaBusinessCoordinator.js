@@ -1,16 +1,16 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.createBusinessCoordinator = createBusinessCoordinator;
-const business_1 = require("../events/business");
-const media_1 = require("../media");
-const constants_1 = require("../../media/constants");
-const nodes_1 = require("../../protocol/nodes");
-const notification_1 = require("../../protocol/notification");
-const business_2 = require("../../transport/node/builders/business");
-const usync_1 = require("../../transport/node/builders/usync");
-const helpers_1 = require("../../transport/node/helpers");
-const query_1 = require("../../transport/node/query");
-const usync_2 = require("../../transport/node/usync");
+const business_1 = require("../events/business.js");
+const media_1 = require("../media.js");
+const constants_1 = require("../../media/constants.js");
+const nodes_1 = require("../../protocol/nodes.js");
+const notification_1 = require("../../protocol/notification.js");
+const business_2 = require("../../transport/node/builders/business.js");
+const usync_1 = require("../../transport/node/builders/usync.js");
+const helpers_1 = require("../../transport/node/helpers.js");
+const query_1 = require("../../transport/node/query.js");
+const usync_2 = require("../../transport/node/usync.js");
 function parseBusinessProfiles(result) {
     const bizNode = (0, helpers_1.findNodeChild)(result, 'business_profile');
     if (!bizNode) {

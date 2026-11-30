@@ -1,6 +1,6 @@
-import type { WaAuthCredentials } from '../../auth/types';
-import type { Logger } from '../../infra/log/types';
-import type { SignalDeviceSyncApi } from '../../signal/api/SignalDeviceSyncApi';
+import type { WaAuthCredentials } from '../../auth/types.js';
+import type { Logger } from '../../infra/log/types.js';
+import type { SignalDeviceSyncApi } from '../../signal/api/SignalDeviceSyncApi.js';
 export type DeviceFanoutResolver = {
     resolveDirectFanoutDeviceJids(recipientJid: string, selfDeviceJid: string): Promise<readonly string[]>;
     resolveGroupParticipantDeviceJids(participantUserJids: readonly string[]): Promise<readonly string[]>;

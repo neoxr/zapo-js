@@ -1,14 +1,14 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.WaAppStateMutationCoordinator = void 0;
-const utils_1 = require("../../appstate/utils");
-const _appstate_spec_1 = require("../../appstate-spec");
-const appstate_mutation_1 = require("../events/appstate-mutation");
-const _proto_1 = require("../../proto");
-const constants_1 = require("../../protocol/constants");
-const jid_1 = require("../../protocol/jid");
-const coercion_1 = require("../../util/coercion");
-const primitives_1 = require("../../util/primitives");
+const utils_1 = require("../../appstate/utils.js");
+const _appstate_spec_1 = require("../../appstate-spec.js");
+const appstate_mutation_1 = require("../events/appstate-mutation.js");
+const _proto_1 = require("../../proto.js");
+const constants_1 = require("../../protocol/constants.js");
+const jid_1 = require("../../protocol/jid.js");
+const coercion_1 = require("../../util/coercion.js");
+const primitives_1 = require("../../util/primitives.js");
 const WA_APP_STATE_MUTATION_FLUSH_SUCCESS_STATES = new Set([
     constants_1.WA_APP_STATE_COLLECTION_STATES.SUCCESS,
     constants_1.WA_APP_STATE_COLLECTION_STATES.SUCCESS_HAS_MORE
@@ -75,12 +75,14 @@ function buildSetMutationFromSchema(input) {
     };
 }
 function splitFlatInput(schema, input) {
+    var _a;
     const indexNames = new Set();
     for (const part of schema.indexParts) {
         if (part.type !== 'literal') {
             indexNames.add(part.name);
         }
     }
+    const legacy = _appstate_spec_1.WA_APPSTATE_LEGACY_INDEX_ARGS[input.schema];
     const indexArgs = {};
     const data = {};
     for (const key of Object.keys(input)) {
@@ -88,9 +90,15 @@ function splitFlatInput(schema, input) {
             continue;
         if (indexNames.has(key)) {
             indexArgs[key] = input[key];
+            continue;
         }
-        else {
-            data[key] = input[key];
+        if (legacy && Object.prototype.hasOwnProperty.call(legacy, key))
+            continue;
+        data[key] = input[key];
+    }
+    if (legacy) {
+        for (const legacyName of Object.keys(legacy)) {
+            indexArgs[_a = legacy[legacyName]] ?? (indexArgs[_a] = input[legacyName]);
         }
     }
     return { indexArgs, data };
@@ -844,14 +852,17 @@ class WaAppStateMutationCoordinator {
      * await client.chat.set({
      *     schema: 'Contact',
      *     id: '5511999999999@s.whatsapp.net',
-     *     contactAction: { fullName: 'Maria Silva', firstName: 'Maria' }
+     *     fullName: 'Maria Silva',
+     *     firstName: 'Maria'
      * })
      *
      * // Create a chat label (color is a server-side palette index)
      * await client.chat.set({
      *     schema: 'LabelEdit',
-     *     id: 'label-1',
-     *     labelEditAction: { name: 'Pendente', color: 0, isActive: true }
+     *     labelId: 'label-1',
+     *     name: 'Pendente',
+     *     color: 0,
+     *     isActive: true
      * })
      *
      * // Apply that label to a chat
@@ -859,14 +870,15 @@ class WaAppStateMutationCoordinator {
      *     schema: 'LabelJid',
      *     labelId: 'label-1',
      *     chatJid: '5511999999999@s.whatsapp.net',
-     *     labelAssociationAction: { labeled: true }
+     *     labeled: true
      * })
      *
      * // Save a business quick reply
      * await client.chat.set({
      *     schema: 'QuickReply',
      *     id: 'qr-greeting',
-     *     quickReplyAction: { shortcut: '/oi', message: 'Olá! Tudo bem?' }
+     *     shortcut: '/oi',
+     *     message: 'Olá! Tudo bem?'
      * })
      * ```
      */

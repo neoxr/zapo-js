@@ -1,6 +1,6 @@
-import { type WaAbPropName, type WaAbPropValue } from '../../abprops-spec';
-import type { Logger } from '../../infra/log/types';
-import type { BinaryNode } from '../../transport/types';
+import { type WaAbPropName, type WaAbPropValue } from '../../abprops-spec.js';
+import type { Logger } from '../../infra/log/types.js';
+import type { BinaryNode } from '../../transport/types.js';
 type WaAbPropsRuntime = {
     readonly queryWithContext: (context: string, node: BinaryNode, timeoutMs?: number, contextData?: Readonly<Record<string, unknown>>) => Promise<BinaryNode>;
 };

@@ -1,8 +1,8 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.withPrivacyTokenCache = withPrivacyTokenCache;
-const privacy_token_store_1 = require("../memory/privacy-token.store");
-const collections_1 = require("../../util/collections");
+const privacy_token_store_1 = require("../memory/privacy-token.store.js");
+const collections_1 = require("../../util/collections.js");
 /** L1 with idle expiry; hits keep it in access order, so the cap evicts the LRU entry. */
 class IdlePrivacyTokenMemoryStore extends privacy_token_store_1.WaPrivacyTokenMemoryStore {
     constructor(maxEntries, expiry) {

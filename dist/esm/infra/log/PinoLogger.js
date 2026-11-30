@@ -1,4 +1,4 @@
-import { LOG_LEVEL_PRIORITY } from '../log/types.js';
+import { LOG_LEVEL_PRIORITY } from './types.js';
 const PINO_MODULE = 'pino';
 const PINO_PRETTY_MODULE = 'pino-pretty';
 async function loadPinoFactory() {

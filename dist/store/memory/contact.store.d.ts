@@ -1,4 +1,4 @@
-import type { WaContactStore as Contract, WaStoredContactRecord } from '../contracts/contact.store';
+import type { WaContactStore as Contract, WaStoredContactRecord } from '../contracts/contact.store.js';
 export interface WaContactMemoryStoreOptions {
     readonly maxContacts?: number;
 }

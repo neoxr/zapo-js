@@ -1,8 +1,8 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.resolveMediaPayload = resolveMediaPayload;
-const content_1 = require("../encode/content");
-const primitives_1 = require("../../util/primitives");
+const content_1 = require("./content.js");
+const primitives_1 = require("../../util/primitives.js");
 function buildPayload(mediaType, fields) {
     if (!fields.directPath || !fields.mediaKey) {
         return null;

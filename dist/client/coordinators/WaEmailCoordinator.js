@@ -1,10 +1,10 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.createEmailCoordinator = createEmailCoordinator;
-const email_1 = require("../../protocol/email");
-const email_2 = require("../../transport/node/builders/email");
-const helpers_1 = require("../../transport/node/helpers");
-const query_1 = require("../../transport/node/query");
+const email_1 = require("../../protocol/email.js");
+const email_2 = require("../../transport/node/builders/email.js");
+const helpers_1 = require("../../transport/node/helpers.js");
+const query_1 = require("../../transport/node/query.js");
 /** Builds a {@link WaEmailCoordinator} backed by the given IQ query function. */
 function createEmailCoordinator(options) {
     const { queryWithContext } = options;

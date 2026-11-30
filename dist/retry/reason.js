@@ -1,8 +1,8 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.mapRetryReasonFromError = mapRetryReasonFromError;
-const constants_1 = require("./constants");
-const primitives_1 = require("../util/primitives");
+const constants_1 = require("./constants.js");
+const primitives_1 = require("../util/primitives.js");
 const RETRY_REASON_MATCHERS = [
     {
         matches: ['no session', 'session not found'],

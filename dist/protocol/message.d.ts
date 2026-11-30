@@ -96,6 +96,7 @@ export declare const WA_ENC_MEDIA_TYPES: Readonly<{
     readonly VIDEO: "video";
     readonly PTV: "ptv";
     readonly AUDIO: "audio";
+    readonly MUSIC: "music";
     readonly PTT: "ptt";
     readonly LOCATION: "location";
     readonly LIVE_LOCATION: "livelocation";
@@ -115,6 +116,7 @@ export declare const WA_ENC_MEDIA_TYPES: Readonly<{
     readonly NATIVE_FLOW_RESPONSE: "native_flow_response";
     readonly GROUP_HISTORY: "group_history";
     readonly COLLECTION: "collection";
+    readonly CHAT_THEME: "chat_theme";
 }>;
 /**
  * `ephemeralSettingTimestamp` to Unix seconds. `ContextInfo` uses seconds, the

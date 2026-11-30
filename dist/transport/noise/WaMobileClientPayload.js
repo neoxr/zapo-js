@@ -2,7 +2,7 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.buildMobileLoginPayload = buildMobileLoginPayload;
 const node_crypto_1 = require("node:crypto");
-const _proto_1 = require("../../proto");
+const _proto_1 = require("../../proto.js");
 function parseAppVersion(version) {
     const parts = version.split('.');
     const at = (i) => {

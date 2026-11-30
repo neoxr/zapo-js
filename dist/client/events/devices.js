@@ -2,10 +2,10 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.DEVICE_NOTIFICATION_ACTIONS = void 0;
 exports.parseDeviceNotification = parseDeviceNotification;
-const jid_1 = require("../../protocol/jid");
-const nodes_1 = require("../../protocol/nodes");
-const helpers_1 = require("../../transport/node/helpers");
-const primitives_1 = require("../../util/primitives");
+const jid_1 = require("../../protocol/jid.js");
+const nodes_1 = require("../../protocol/nodes.js");
+const helpers_1 = require("../../transport/node/helpers.js");
+const primitives_1 = require("../../util/primitives.js");
 exports.DEVICE_NOTIFICATION_ACTIONS = Object.freeze({
     ADD: 'add',
     REMOVE: 'remove',

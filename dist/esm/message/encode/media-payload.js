@@ -1,4 +1,4 @@
-import { unwrapMessage } from '../encode/content.js';
+import { unwrapMessage } from './content.js';
 import { longToNumber } from '../../util/primitives.js';
 function buildPayload(mediaType, fields) {
     if (!fields.directPath || !fields.mediaKey) {

@@ -1,8 +1,8 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.withContactLock = withContactLock;
-const SharedExclusiveGate_1 = require("../../infra/perf/SharedExclusiveGate");
-const StoreLock_1 = require("../../infra/perf/StoreLock");
+const SharedExclusiveGate_1 = require("../../infra/perf/SharedExclusiveGate.js");
+const StoreLock_1 = require("../../infra/perf/StoreLock.js");
 const WA_CONTACT_CLEAR_KEY = 'contact:clear';
 function withContactLock(store) {
     const lock = new StoreLock_1.StoreLock();

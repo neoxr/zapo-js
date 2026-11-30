@@ -1,9 +1,9 @@
 import type { Readable } from 'node:stream';
-import type { WaLinkPreviewOverride } from './addons/link-preview/types';
-import type { WaSendContextInfo } from './context-info';
-import type { Proto } from '../proto';
-import type { WaOutboundReceiptType } from '../protocol/message';
-import type { BinaryNode } from '../transport/types';
+import type { WaLinkPreviewOverride } from './addons/link-preview/types.js';
+import type { WaSendContextInfo } from './context-info.js';
+import type { Proto } from '../proto.js';
+import type { WaOutboundReceiptType } from '../protocol/message.js';
+import type { BinaryNode } from '../transport/types.js';
 export interface WaMessagePublishOptions {
     readonly ackTimeoutMs?: number;
     readonly maxAttempts?: number;

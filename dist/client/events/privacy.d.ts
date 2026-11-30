@@ -1,5 +1,5 @@
-import { type WaPrivacyCategory, type WaPrivacySettingName, type WaPrivacySettingValueMap } from '../../protocol/privacy';
-import type { BinaryNode } from '../../transport/types';
+import { type WaPrivacyCategory, type WaPrivacySettingName, type WaPrivacySettingValueMap } from '../../protocol/privacy.js';
+import type { BinaryNode } from '../../transport/types.js';
 /**
  * Snapshot of every privacy category the server reports. Categories the
  * library does not model (or that came back as `error`) are absent instead

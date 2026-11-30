@@ -4,10 +4,10 @@ exports.buildUsyncUserNode = buildUsyncUserNode;
 exports.iterateUsyncUsers = iterateUsyncUsers;
 exports.parseUsyncResultEnvelope = parseUsyncResultEnvelope;
 exports.buildUsyncIq = buildUsyncIq;
-const constants_1 = require("../../../protocol/constants");
-const helpers_1 = require("../../node/helpers");
-const query_1 = require("../../node/query");
-const primitives_1 = require("../../../util/primitives");
+const constants_1 = require("../../../protocol/constants.js");
+const helpers_1 = require("../helpers.js");
+const query_1 = require("../query.js");
+const primitives_1 = require("../../../util/primitives.js");
 function buildUsyncUserNode(input) {
     return {
         tag: constants_1.WA_NODE_TAGS.USER,

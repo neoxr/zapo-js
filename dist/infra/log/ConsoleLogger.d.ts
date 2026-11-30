@@ -1,4 +1,4 @@
-import { type Logger, type LogLevel } from '../log/types';
+import { type Logger, type LogLevel } from './types.js';
 /**
  * Default zero-dependency {@link Logger} that writes structured records to
  * the standard `console` sinks. Messages below the configured `level` are

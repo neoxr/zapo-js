@@ -1,5 +1,5 @@
-import type { Logger } from '../../infra/log/types';
-import type { BinaryNode } from '../types';
+import type { Logger } from '../../infra/log/types.js';
+import type { BinaryNode } from '../types.js';
 interface WaNodeOrchestratorOptions {
     readonly logger: Logger;
     readonly sendNode: (node: BinaryNode) => Promise<void>;

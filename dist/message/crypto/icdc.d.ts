@@ -1,6 +1,6 @@
-import type { Proto } from '../../proto';
-import type { SignalAddress } from '../../signal/types';
-import type { WaIdentityStore } from '../../store/contracts/identity.store';
+import type { Proto } from '../../proto.js';
+import type { SignalAddress } from '../../signal/types.js';
+import type { WaIdentityStore } from '../../store/contracts/identity.store.js';
 export interface IcdcMeta {
     readonly keyHash: Uint8Array;
     readonly timestamp: number | undefined;

@@ -1,6 +1,6 @@
-import type { Logger } from '../infra/log/types';
-import type { WaEncryptedMessageInput, WaMessagePublishOptions, WaMessagePublishResult, WaSendReceiptInput } from './types';
-import type { BinaryNode } from '../transport/types';
+import type { Logger } from '../infra/log/types.js';
+import type { WaEncryptedMessageInput, WaMessagePublishOptions, WaMessagePublishResult, WaSendReceiptInput } from './types.js';
+import type { BinaryNode } from '../transport/types.js';
 interface WaMessageClientOptions {
     readonly logger: Logger;
     readonly sendNode: (node: BinaryNode) => Promise<void>;

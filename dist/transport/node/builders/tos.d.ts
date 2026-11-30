@@ -1,4 +1,4 @@
-import type { BinaryNode } from '../../types';
+import type { BinaryNode } from '../../types.js';
 export declare function buildTosQueryIq(noticeIds: readonly string[]): BinaryNode;
 export declare function buildTosUpdateIq(noticeIds: readonly string[]): BinaryNode;
 export interface WaTosNoticeState {

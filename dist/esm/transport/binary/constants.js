@@ -1,4 +1,4 @@
-import { DICTIONARIES, SINGLE_BYTE_TOKENS } from '../binary/tokens.js';
+import { DICTIONARIES, SINGLE_BYTE_TOKENS } from './tokens.js';
 export const LIST_EMPTY = 0;
 export const STREAM_END = 2;
 export const DICTIONARY_0 = 236;

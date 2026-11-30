@@ -2,18 +2,19 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.resolveWebMessageInfoAuthor = resolveWebMessageInfoAuthor;
 exports.buildRecoveredIncomingEvent = buildRecoveredIncomingEvent;
+exports.resolveUnavailableMessageKind = resolveUnavailableMessageKind;
 exports.handleIncomingMessageAck = handleIncomingMessageAck;
-const context_info_1 = require("../context-info");
-const device_sent_1 = require("../encode/device-sent");
-const padding_1 = require("../encode/padding");
-const newsletter_1 = require("../kinds/newsletter");
-const _proto_1 = require("../../proto");
-const constants_1 = require("../../protocol/constants");
-const jid_1 = require("../../protocol/jid");
-const username_1 = require("../../protocol/username");
-const global_1 = require("../../transport/node/builders/global");
-const helpers_1 = require("../../transport/node/helpers");
-const primitives_1 = require("../../util/primitives");
+const context_info_1 = require("../context-info.js");
+const device_sent_1 = require("../encode/device-sent.js");
+const padding_1 = require("../encode/padding.js");
+const newsletter_1 = require("../kinds/newsletter.js");
+const _proto_1 = require("../../proto.js");
+const constants_1 = require("../../protocol/constants.js");
+const jid_1 = require("../../protocol/jid.js");
+const username_1 = require("../../protocol/username.js");
+const global_1 = require("../../transport/node/builders/global.js");
+const helpers_1 = require("../../transport/node/helpers.js");
+const primitives_1 = require("../../util/primitives.js");
 // Addressing fields use conditional includes so they're absent (not own-undefined) when
 // the source attr isn't present — the `...keyIdentity` spread then only injects defined
 // keys into the event's `key`. `pushName` is destructured straight to the event top-level
@@ -457,8 +458,32 @@ async function decryptAndProcessEncNode(node, encNode, encType, encIndex, sender
         return { success: false, encType, error };
     }
 }
+/**
+ * Classifies a message stanza carrying `<unavailable/>`, or returns `null` when
+ * it has none. Priority: bot, hosted, then the `type` attribute.
+ */
+function resolveUnavailableMessageKind(node) {
+    const unavailable = (0, helpers_1.findNodeChild)(node, 'unavailable');
+    if (!unavailable) {
+        return null;
+    }
+    if ((0, helpers_1.findNodeChild)(node, 'bot')) {
+        return 'bot';
+    }
+    if (unavailable.attrs.hosted === 'true') {
+        return 'hosted';
+    }
+    const type = unavailable.attrs.type;
+    switch (type) {
+        case 'view_once':
+        case 'sender_drop':
+            return type;
+        default:
+            return 'other';
+    }
+}
 async function handleIncomingMessageAck(node, options) {
-    if (node.tag !== constants_1.WA_MESSAGE_TAGS.MESSAGE && node.tag !== 'status') {
+    if (node.tag !== constants_1.WA_MESSAGE_TAGS.MESSAGE && node.tag !== constants_1.WA_NODE_TAGS.STATUS) {
         return false;
     }
     const from = node.attrs.from;
@@ -581,15 +606,8 @@ async function handleIncomingMessageAck(node, options) {
         await options.sendNode(ackNode);
         return true;
     }
-    const unavailableNode = (0, helpers_1.findNodeChild)(node, 'unavailable');
-    if (unavailableNode) {
-        const kind = (0, helpers_1.findNodeChild)(node, 'bot')
-            ? 'bot'
-            : unavailableNode.attrs.hosted === 'true'
-                ? 'hosted'
-                : unavailableNode.attrs.type === 'view_once'
-                    ? 'view_once'
-                    : 'other';
+    const kind = resolveUnavailableMessageKind(node);
+    if (kind) {
         const senderJid = node.attrs.participant ?? node.attrs.from;
         const sender = senderJid ? (0, jid_1.parseJidFull)(senderJid) : null;
         const { key, pushName } = buildIncomingMessageKey(node, sender ? { userJid: sender.userJid, device: sender.address.device } : null, options);

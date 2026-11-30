@@ -1,9 +1,9 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.CsTokenGenerator = void 0;
-const core_1 = require("../../crypto/core");
-const bytes_1 = require("../../util/bytes");
-const collections_1 = require("../../util/collections");
+const core_1 = require("../../crypto/core/index.js");
+const bytes_1 = require("../../util/bytes.js");
+const collections_1 = require("../../util/collections.js");
 const CS_TOKEN_CACHE_MAX = 5;
 class CsTokenGenerator {
     constructor() {

@@ -1,9 +1,9 @@
-import type { WaReceiptQueue } from '../connection/WaReceiptQueue';
-import type { WaIncomingNodeCoordinator } from '../coordinators/WaIncomingNodeCoordinator';
-import type { WaIncomingNodeHandlerRegistration, WaIncomingStanzaFilter } from '../types';
-import type { Logger } from '../../infra/log/types';
-import type { WaNodeOrchestrator } from '../../transport/node/WaNodeOrchestrator';
-import type { BinaryNode } from '../../transport/types';
+import type { WaReceiptQueue } from '../connection/WaReceiptQueue.js';
+import type { WaIncomingNodeCoordinator } from './WaIncomingNodeCoordinator.js';
+import type { WaIncomingNodeHandlerRegistration, WaIncomingStanzaFilter } from '../types.js';
+import type { Logger } from '../../infra/log/types.js';
+import type { WaNodeOrchestrator } from '../../transport/node/WaNodeOrchestrator.js';
+import type { BinaryNode } from '../../transport/types.js';
 /**
  * Raw escape hatch for sending nodes, issuing IQs, and registering custom
  * incoming-node handlers/filters. Accessed via {@link WaClient.lowlevel}.

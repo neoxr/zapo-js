@@ -1,7 +1,7 @@
-import type { WaAuthCredentials } from '../types';
-import type { Logger } from '../../infra/log/types';
-import { proto } from '../../proto';
-import type { BinaryNode } from '../../transport/types';
+import type { WaAuthCredentials } from '../types.js';
+import type { Logger } from '../../infra/log/types.js';
+import { proto } from '../../proto.js';
+import type { BinaryNode } from '../../transport/types.js';
 /**
  * Externally-provided WebAuthn assertion. The passkey/credential source lives
  * OUTSIDE the protocol layer – the caller signs the server's request options

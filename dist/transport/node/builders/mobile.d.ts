@@ -1,4 +1,4 @@
-import type { BinaryNode } from '../../types';
+import type { BinaryNode } from '../../types.js';
 /**
  * `ClientPairingProps` the primary declares in the `<client-props>` pair-device
  * element. A LID-native account must send `isChatDbLidMigrated: true` (with

@@ -1,8 +1,8 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.withPreKeyLock = withPreKeyLock;
-const SharedExclusiveGate_1 = require("../../infra/perf/SharedExclusiveGate");
-const StoreLock_1 = require("../../infra/perf/StoreLock");
+const SharedExclusiveGate_1 = require("../../infra/perf/SharedExclusiveGate.js");
+const StoreLock_1 = require("../../infra/perf/StoreLock.js");
 const WA_PREKEY_KEY = 'prekey:prekeys';
 const WA_PREKEY_SERVER_KEY = 'prekey:serverHasPreKeys';
 const WA_PREKEY_CLEAR_KEY = 'prekey:clear';

@@ -1,8 +1,8 @@
 import { WA_DEFAULTS, WA_IQ_TYPES, WA_NODE_TAGS, WA_XMLNS } from '../../protocol/constants.js';
 import { canonicalizeSignalJid } from '../../protocol/jid.js';
-import { decodeExactLength, parseSignalKeyBundleFromNode, parseUint } from '../api/codec.js';
-import { SIGNAL_REGISTRATION_ID_LENGTH } from '../api/constants.js';
-import { registerParsedResultByRawAndCanonicalKey } from '../api/result-map.js';
+import { decodeExactLength, parseSignalKeyBundleFromNode, parseUint } from './codec.js';
+import { SIGNAL_REGISTRATION_ID_LENGTH } from './constants.js';
+import { registerParsedResultByRawAndCanonicalKey } from './result-map.js';
 import { findNodeChild, getNodeChildrenByTag } from '../../transport/node/helpers.js';
 import { assertIqResult } from '../../transport/node/query.js';
 function isKeyBundleResultPreferred(result) {

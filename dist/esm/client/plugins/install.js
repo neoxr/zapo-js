@@ -1,4 +1,4 @@
-import { isWaClientExposePluginDefinition } from '../plugins/types.js';
+import { isWaClientExposePluginDefinition } from './types.js';
 import { toError } from '../../util/primitives.js';
 const PLUGIN_REGISTRY = Symbol('waClientPluginRegistry');
 /**

@@ -1,6 +1,6 @@
-import type { WaIncomingMessageEvent, WaIncomingNewsletterMessageUpdateEvent, WaIncomingUnhandledStanzaEvent } from '../../client/types';
-import type { Logger } from '../../infra/log/types';
-import type { BinaryNode } from '../../transport/types';
+import type { WaIncomingMessageEvent, WaIncomingNewsletterMessageUpdateEvent, WaIncomingUnhandledStanzaEvent } from '../../client/types.js';
+import type { Logger } from '../../infra/log/types.js';
+import type { BinaryNode } from '../../transport/types.js';
 interface ProcessNewsletterMessageOptions {
     readonly logger: Logger;
     readonly emitIncomingMessage?: (event: WaIncomingMessageEvent) => void;

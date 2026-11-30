@@ -5,7 +5,7 @@ exports.openHistoryBlobStream = openHistoryBlobStream;
 exports.flushPendingWrites = flushPendingWrites;
 const node_stream_1 = require("node:stream");
 const node_zlib_1 = require("node:zlib");
-const bytes_1 = require("../../util/bytes");
+const bytes_1 = require("../../util/bytes.js");
 /**
  * Fetches and decrypts a history blob. `label` prefixes the field errors so a
  * failure names which payload was malformed.

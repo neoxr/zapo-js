@@ -3,7 +3,7 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.hkdf = hkdf;
 exports.hkdfSplit = hkdfSplit;
 const node_crypto_1 = require("node:crypto");
-const bytes_1 = require("../../util/bytes");
+const bytes_1 = require("../../util/bytes.js");
 /**
  * HKDF (HMAC-SHA-256) – derives `outLength` bytes from `ikm` using the given
  * `salt` (empty bytes when `null`) and `info` context.

@@ -1,4 +1,4 @@
-import type { RawWebSocket, RawWebSocketConstructor, WaRawWebSocketInit, WebSocketEventLike } from '../types';
+import type { RawWebSocket, RawWebSocketConstructor, WaRawWebSocketInit, WebSocketEventLike } from '../types.js';
 /**
  * `RawWebSocket`-shaped adapter over a raw Node TCP socket. Used by the
  * mobile transport to speak the WhatsApp Mobile binary protocol over

@@ -1,8 +1,8 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.createStreamControlHandler = createStreamControlHandler;
-const constants_1 = require("../../protocol/constants");
-const primitives_1 = require("../../util/primitives");
+const constants_1 = require("../../protocol/constants.js");
+const primitives_1 = require("../../util/primitives.js");
 function createStreamControlHandler(options) {
     const { logger, getComms, clearPendingQueries, clearMediaConnCache, disconnect, clearStoredCredentials, connect, handlePairingRestart } = options;
     let lifecyclePromise = null;

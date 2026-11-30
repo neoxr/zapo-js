@@ -1,7 +1,7 @@
 import { proto } from '../../../proto.js';
 import { WA_DEFAULTS } from '../../../protocol/defaults.js';
 import { WA_IQ_TYPES, WA_NODE_TAGS, WA_XMLNS } from '../../../protocol/nodes.js';
-import { buildIqNode } from '../../node/query.js';
+import { buildIqNode } from '../query.js';
 /**
  * Builds the primary's `<iq type="set" xmlns="md">` carrying `<pair-device>`
  * with `ref`, `pub-key`, `device-identity`, `key-index-list`, and optional

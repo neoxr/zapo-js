@@ -1,5 +1,5 @@
-import { sha512 } from '../core/primitives.js';
-import { randomBytesAsync } from '../core/random.js';
+import { sha512 } from './primitives.js';
+import { randomBytesAsync } from './random.js';
 import { Ed25519 } from '../curves/Ed25519.js';
 import { clampCurvePrivateKeyInPlace, montgomeryToEdwardsPublic } from '../curves/X25519.js';
 import { encodeExtendedPoint, scalarMultBase } from '../math/edwards.js';

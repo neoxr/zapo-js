@@ -1,4 +1,4 @@
-import type { BinaryNode } from '../../types';
+import type { BinaryNode } from '../../types.js';
 export type BuildAckNodeInput = {
     readonly kind: 'notification';
     readonly node: BinaryNode;

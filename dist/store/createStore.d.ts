@@ -1,4 +1,4 @@
-import type { WaCreateStoreOptions, WaCreateStoreOptionsStrictFor, WaStore, WaStoreBackendMap } from './types';
+import type { WaCreateStoreOptions, WaCreateStoreOptionsStrictFor, WaStore, WaStoreBackendMap } from './types.js';
 /**
  * Builds a {@link WaStore} from the configured providers/backends. Each call
  * to `store.session(sessionId)` returns a cached, lock-wrapped per-domain
@@ -30,7 +30,7 @@ import type { WaCreateStoreOptions, WaCreateStoreOptionsStrictFor, WaStore, WaSt
  * ```ts
  * // Persistent setup with @zapo-js/store-sqlite (recommended for production)
  * import { createSqliteStore } from '@zapo-js/store-sqlite'
- * import { createStore } from '..'
+ * import { createStore } from 'zapo-js'
  *
  * const store = createStore({
  *     backends: { sqlite: createSqliteStore({ path: '.auth/state.sqlite' }) },

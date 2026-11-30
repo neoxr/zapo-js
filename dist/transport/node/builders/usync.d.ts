@@ -1,5 +1,5 @@
-import { WA_USYNC_CONTEXTS, WA_USYNC_MODES } from '../../../protocol/constants';
-import type { BinaryNode } from '../../types';
+import { WA_USYNC_CONTEXTS, WA_USYNC_MODES } from '../../../protocol/constants.js';
+import type { BinaryNode } from '../../types.js';
 export type WaUsyncMode = (typeof WA_USYNC_MODES)[keyof typeof WA_USYNC_MODES];
 export type WaUsyncContext = (typeof WA_USYNC_CONTEXTS)[keyof typeof WA_USYNC_CONTEXTS];
 export interface BuildUsyncUserNodeInput {

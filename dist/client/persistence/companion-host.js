@@ -3,7 +3,7 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.createFileCompanionHostPersistence = createFileCompanionHostPersistence;
 const promises_1 = require("node:fs/promises");
 const node_path_1 = require("node:path");
-const bytes_1 = require("../../util/bytes");
+const bytes_1 = require("../../util/bytes.js");
 /**
  * File-backed {@link CompanionHostPersistence}: stores the ADV epoch as JSON at
  * `filePath` (the companion identity keys are base64-encoded). Zero native

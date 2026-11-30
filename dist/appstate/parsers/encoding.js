@@ -4,9 +4,9 @@ exports.encodeAppStateFingerprint = encodeAppStateFingerprint;
 exports.decodeAppStateFingerprint = decodeAppStateFingerprint;
 exports.decodeAppStateSyncKeys = decodeAppStateSyncKeys;
 exports.decodeAppStateCollections = decodeAppStateCollections;
-const _proto_1 = require("../../proto");
-const coercion_1 = require("../../util/coercion");
-const primitives_1 = require("../../util/primitives");
+const _proto_1 = require("../../proto.js");
+const coercion_1 = require("../../util/coercion.js");
+const primitives_1 = require("../../util/primitives.js");
 /** Serializes an app-state sync key fingerprint to its protobuf bytes, or `null` when absent. */
 function encodeAppStateFingerprint(fingerprint) {
     if (!fingerprint) {

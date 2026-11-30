@@ -4,9 +4,9 @@ exports.deserializeMsg = deserializeMsg;
 exports.deserializePkMsg = deserializePkMsg;
 exports.requireSignedPreKey = requireSignedPreKey;
 exports.requirePreKey = requirePreKey;
-const _crypto_1 = require("../../crypto");
-const _proto_1 = require("../../proto");
-const constants_1 = require("../constants");
+const _crypto_1 = require("../../crypto/index.js");
+const _proto_1 = require("../../proto.js");
+const constants_1 = require("../constants.js");
 function deserializeMsg(versionContentMac) {
     const content = (0, _crypto_1.readVersionedContent)(versionContentMac, constants_1.SIGNAL_VERSION, constants_1.SIGNAL_MAC_SIZE);
     const parsed = _proto_1.proto.SignalMessage.decode(content);

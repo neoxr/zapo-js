@@ -1,7 +1,7 @@
 import { EventEmitter } from 'node:events';
 import { ConsoleLogger } from '../../infra/log/ConsoleLogger.js';
 import { decodeBinaryNodeStanza, encodeBinaryNodeStanza } from '../binary/index.js';
-import { formatBinaryNodeAsXml } from '../node/xml.js';
+import { formatBinaryNodeAsXml } from './xml.js';
 import { toError } from '../../util/primitives.js';
 /**
  * Bridges encoded binary stanzas to/from {@link WaComms}: encodes outbound

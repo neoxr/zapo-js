@@ -1,7 +1,7 @@
 import { WA_DEFAULTS } from '../../../protocol/defaults.js';
 import { WA_EDIT_ATTRS } from '../../../protocol/message.js';
 import { WA_IQ_TYPES, WA_NODE_TAGS, WA_XMLNS } from '../../../protocol/nodes.js';
-import { buildIqNode } from '../../node/query.js';
+import { buildIqNode } from '../query.js';
 function plaintextChild(plaintext, mediaType) {
     return {
         tag: WA_NODE_TAGS.PLAINTEXT,

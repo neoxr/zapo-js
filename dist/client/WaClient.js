@@ -2,24 +2,24 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.WaClient = void 0;
 const node_events_1 = require("node:events");
-const ignore_key_1 = require("./messaging/ignore-key");
-const ephemeral_setting_1 = require("./persistence/ephemeral-setting");
-const group_history_1 = require("./persistence/group-history");
-const history_sync_1 = require("./persistence/history-sync");
-const mailbox_1 = require("./persistence/mailbox");
-const WriteBehindPersistence_1 = require("./persistence/WriteBehindPersistence");
-const install_1 = require("./plugins/install");
-const WaClientFactory_1 = require("./WaClientFactory");
-const ConsoleLogger_1 = require("../infra/log/ConsoleLogger");
-const content_1 = require("../message/encode/content");
-const _proto_1 = require("../proto");
-const constants_1 = require("../protocol/constants");
-const jid_1 = require("../protocol/jid");
-const stream_1 = require("../protocol/stream");
-const device_1 = require("../transport/node/builders/device");
-const query_1 = require("../transport/node/query");
-const wa_version_fetcher_1 = require("../transport/wa-version-fetcher");
-const primitives_1 = require("../util/primitives");
+const ignore_key_1 = require("./messaging/ignore-key.js");
+const ephemeral_setting_1 = require("./persistence/ephemeral-setting.js");
+const group_history_1 = require("./persistence/group-history.js");
+const history_sync_1 = require("./persistence/history-sync.js");
+const mailbox_1 = require("./persistence/mailbox.js");
+const WriteBehindPersistence_1 = require("./persistence/WriteBehindPersistence.js");
+const install_1 = require("./plugins/install.js");
+const WaClientFactory_1 = require("./WaClientFactory.js");
+const ConsoleLogger_1 = require("../infra/log/ConsoleLogger.js");
+const content_1 = require("../message/encode/content.js");
+const _proto_1 = require("../proto.js");
+const constants_1 = require("../protocol/constants.js");
+const jid_1 = require("../protocol/jid.js");
+const stream_1 = require("../protocol/stream.js");
+const device_1 = require("../transport/node/builders/device.js");
+const query_1 = require("../transport/node/query.js");
+const wa_version_fetcher_1 = require("../transport/wa-version-fetcher.js");
+const primitives_1 = require("../util/primitives.js");
 const SYNC_RELATED_PROTOCOL_TYPES = new Set([
     _proto_1.proto.Message.ProtocolMessage.Type.APP_STATE_SYNC_KEY_REQUEST,
     _proto_1.proto.Message.ProtocolMessage.Type.APP_STATE_FATAL_EXCEPTION_NOTIFICATION,
@@ -692,7 +692,7 @@ class WaClientImpl extends node_events_1.EventEmitter {
  *
  * @example
  * ```ts
- * import { createPinoLogger, createStore, WaClient } from '..'
+ * import { createPinoLogger, createStore, WaClient } from 'zapo-js'
  * import { createSqliteStore } from '@zapo-js/store-sqlite'
  *
  * const store = createStore({

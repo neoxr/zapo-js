@@ -1,4 +1,4 @@
-import type { SenderKeyDistributionRecord, SenderKeyRecord, SignalAddress } from '../types';
+import type { SenderKeyDistributionRecord, SenderKeyRecord, SignalAddress } from '../types.js';
 export interface SenderKeyRow extends Record<string, unknown> {
     readonly group_id: unknown;
     readonly sender_user: unknown;

@@ -14,6 +14,7 @@ export declare const WA_MEDIA_HKDF_INFO: Readonly<{
     readonly 'sticker-pack': NodeJS.NonSharedUint8Array;
     readonly 'thumbnail-sticker-pack': NodeJS.NonSharedUint8Array;
     readonly 'thumbnail-link': NodeJS.NonSharedUint8Array;
+    readonly 'chat-wallpaper-image': NodeJS.NonSharedUint8Array;
 }>;
 export declare const WA_PREVIEW_MEDIA_HKDF_INFO: NodeJS.NonSharedUint8Array;
 /**

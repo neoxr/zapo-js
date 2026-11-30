@@ -3,6 +3,7 @@ import { buildInboundAck, createIncomingBaseEvent, createIncomingBusinessNotific
 import { parseOfflineThreadMetadata } from '../events/offline.js';
 import { parsePresenceNode } from '../events/presence.js';
 import { WA_IQ_TYPES, WA_MESSAGE_TAGS, WA_MESSAGE_TYPES, WA_NODE_TAGS, WA_NOTIFICATION_TYPES, WA_SIGNALING } from '../../protocol/constants.js';
+import { isGroupJid } from '../../protocol/jid.js';
 import { decodeNodeContentBase64OrBytes, findNodeChild, getNodeChildren, getNodeChildrenByTag } from '../../transport/node/helpers.js';
 import { parseStreamControlNode, parseSuccessPersistAttributes } from '../../transport/stream/parse.js';
 import { parseOptionalInt, toError } from '../../util/primitives.js';
@@ -244,10 +245,12 @@ export class WaIncomingNodeCoordinator {
             handler: runtime.handleIncomingMessageNode
         });
         this.registerIncomingHandler({
-            tag: 'status',
+            tag: WA_NODE_TAGS.STATUS,
+            // eslint-disable-next-line @typescript-eslint/require-await
             handler: async (node) => {
-                const hasEncryptedContent = Array.isArray(node.content) && node.content.some(child => child.tag === WA_MESSAGE_TAGS.ENC);
-                if (!node.attrs.from?.endsWith('@g.us') || !hasEncryptedContent) {
+                const hasEncryptedContent = Array.isArray(node.content) &&
+                    node.content.some((child) => child.tag === WA_MESSAGE_TAGS.ENC);
+                if (!node.attrs.from || !isGroupJid(node.attrs.from) || !hasEncryptedContent) {
                     return false;
                 }
                 return runtime.handleIncomingMessageNode(node);

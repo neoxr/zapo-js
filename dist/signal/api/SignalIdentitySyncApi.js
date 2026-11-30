@@ -1,14 +1,14 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.SignalIdentitySyncApi = void 0;
-const keys_1 = require("../../crypto/core/keys");
-const PromiseDedup_1 = require("../../infra/perf/PromiseDedup");
-const constants_1 = require("../../protocol/constants");
-const jid_1 = require("../../protocol/jid");
-const codec_1 = require("../api/codec");
-const constants_2 = require("../api/constants");
-const helpers_1 = require("../../transport/node/helpers");
-const query_1 = require("../../transport/node/query");
+const keys_1 = require("../../crypto/core/keys.js");
+const PromiseDedup_1 = require("../../infra/perf/PromiseDedup.js");
+const constants_1 = require("../../protocol/constants.js");
+const jid_1 = require("../../protocol/jid.js");
+const codec_1 = require("./codec.js");
+const constants_2 = require("./constants.js");
+const helpers_1 = require("../../transport/node/helpers.js");
+const query_1 = require("../../transport/node/query.js");
 /**
  * Fetches identity keys for a list of JIDs from the server and persists them
  * into the identity store. Concurrent calls for the same JID set are

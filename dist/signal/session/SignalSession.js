@@ -9,10 +9,10 @@ exports.calculateRatchet = calculateRatchet;
 exports.generateSerializedKeyPair = generateSerializedKeyPair;
 exports.toSerializedKeyPair = toSerializedKeyPair;
 exports.ecdh = ecdh;
-const _crypto_1 = require("../../crypto");
-const constants_1 = require("../constants");
-const encoding_1 = require("../session/encoding");
-const bytes_1 = require("../../util/bytes");
+const _crypto_1 = require("../../crypto/index.js");
+const constants_1 = require("../constants.js");
+const encoding_1 = require("./encoding.js");
+const bytes_1 = require("../../util/bytes.js");
 function snapshotToRecord(snapshot) {
     return {
         ...snapshot,

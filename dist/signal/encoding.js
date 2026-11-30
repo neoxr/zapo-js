@@ -2,8 +2,8 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.toSignalAddressParts = toSignalAddressParts;
 exports.decodeStoreCount = decodeStoreCount;
-const constants_1 = require("../protocol/constants");
-const coercion_1 = require("../util/coercion");
+const constants_1 = require("../protocol/constants.js");
+const coercion_1 = require("../util/coercion.js");
 /** Flattens a {@link SignalAddress} into plain fields, defaulting `server` to the host domain. */
 function toSignalAddressParts(address) {
     return {

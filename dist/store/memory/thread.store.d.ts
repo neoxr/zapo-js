@@ -1,4 +1,4 @@
-import type { WaThreadStore as Contract, WaStoredThreadRecord } from '../contracts/thread.store';
+import type { WaThreadStore as Contract, WaStoredThreadRecord } from '../contracts/thread.store.js';
 export interface WaThreadMemoryStoreOptions {
     readonly maxThreads?: number;
 }

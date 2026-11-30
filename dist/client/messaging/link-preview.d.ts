@@ -1,9 +1,9 @@
-import type { Logger } from '../../infra/log/types';
-import type { WaMediaTransferClient } from '../../media/transfer/WaMediaTransferClient';
-import type { WaMediaConn } from '../../media/types';
-import type { WaLinkPreviewThumbnailFields } from '../../message/addons/link-preview/builder';
-import type { WaLinkPreviewFetcher, WaLinkPreviewOptions, WaLinkPreviewOverride, WaLinkPreviewResolved } from '../../message/addons/link-preview/types';
-import type { ServerClock } from '../../util/clock';
+import type { Logger } from '../../infra/log/types.js';
+import type { WaMediaTransferClient } from '../../media/transfer/WaMediaTransferClient.js';
+import type { WaMediaConn } from '../../media/types.js';
+import type { WaLinkPreviewThumbnailFields } from '../../message/addons/link-preview/builder.js';
+import type { WaLinkPreviewFetcher, WaLinkPreviewOptions, WaLinkPreviewOverride, WaLinkPreviewResolved } from '../../message/addons/link-preview/types.js';
+import type { ServerClock } from '../../util/clock.js';
 /**
  * Where the preview is published. `chat` uploads the HQ thumbnail encrypted;
  * `newsletter` uploads it in the clear, since channel media is not encrypted.

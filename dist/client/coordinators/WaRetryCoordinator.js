@@ -1,24 +1,23 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.WaRetryCoordinator = void 0;
-const keys_1 = require("../../crypto/core/keys");
-const BoundedTaskQueue_1 = require("../../infra/perf/BoundedTaskQueue");
-const incoming_1 = require("../../message/primitives/incoming");
-const _proto_1 = require("../../proto");
-const constants_1 = require("../../protocol/constants");
-const jid_1 = require("../../protocol/jid");
-const constants_2 = require("../../retry/constants");
-const parse_1 = require("../../retry/parse");
-const reason_1 = require("../../retry/reason");
-const replay_1 = require("../../retry/replay");
-const keygen_1 = require("../../signal/registration/keygen");
-const global_1 = require("../../transport/node/builders/global");
-const retry_1 = require("../../transport/node/builders/retry");
-const helpers_1 = require("../../transport/node/helpers");
-const bytes_1 = require("../../util/bytes");
-const coercion_1 = require("../../util/coercion");
-const collections_1 = require("../../util/collections");
-const primitives_1 = require("../../util/primitives");
+const keys_1 = require("../../crypto/core/keys.js");
+const BoundedTaskQueue_1 = require("../../infra/perf/BoundedTaskQueue.js");
+const incoming_1 = require("../../message/primitives/incoming.js");
+const _proto_1 = require("../../proto.js");
+const constants_1 = require("../../protocol/constants.js");
+const jid_1 = require("../../protocol/jid.js");
+const constants_2 = require("../../retry/constants.js");
+const parse_1 = require("../../retry/parse.js");
+const reason_1 = require("../../retry/reason.js");
+const replay_1 = require("../../retry/replay.js");
+const keygen_1 = require("../../signal/registration/keygen.js");
+const global_1 = require("../../transport/node/builders/global.js");
+const retry_1 = require("../../transport/node/builders/retry.js");
+const bytes_1 = require("../../util/bytes.js");
+const coercion_1 = require("../../util/coercion.js");
+const collections_1 = require("../../util/collections.js");
+const primitives_1 = require("../../util/primitives.js");
 const RETRY_CLEANUP_INTERVAL_MS = 30000;
 const RETRY_SESSION_BASE_KEY_CACHE_MAX_ENTRIES = 8192;
 // Decrypt-failure handling runs off the inbound pipeline (keys-section builds
@@ -32,11 +31,13 @@ const PLACEHOLDER_RESEND_FALLBACK_MAX_AGE_DAYS = 14;
 const PLACEHOLDER_RESEND_IN_FLIGHT_MAX = 256;
 const PLACEHOLDER_RESEND_TIMEOUT_MS = 120000;
 const DAY_SECONDS = 24 * 60 * 60;
-const PLACEHOLDER_RESEND_SKIP_SUBTYPES = new Set([
-    'bot_unavailable_fanout',
-    'hosted_unavailable_fanout',
-    'view_once_unavailable_fanout'
-]);
+const PLACEHOLDER_RESEND_SKIP_SUBTYPE_BY_KIND = {
+    bot: 'bot_unavailable_fanout',
+    hosted: 'hosted_unavailable_fanout',
+    view_once: 'view_once_unavailable_fanout',
+    sender_drop: 'acp_unavailable_fanout'
+};
+const PLACEHOLDER_RESEND_SKIP_SUBTYPES = new Set(Object.values(PLACEHOLDER_RESEND_SKIP_SUBTYPE_BY_KIND));
 function getRetryReasonName(code) {
     if (code === undefined) {
         return undefined;
@@ -56,27 +57,16 @@ function getRemoteRetryReasonLogFields(reason) {
 }
 /**
  * Returns the placeholder subtype the primary never resends (bot fanout, hosted
- * account, consumed view-once), or `null` when the message is recoverable.
+ * account, consumed view-once, restricted chat), or `null` when the message is
+ * recoverable.
  */
 function resolvePlaceholderResendSkipSubtype(node) {
     const subtype = node.attrs.subtype;
     if (typeof subtype === 'string' && PLACEHOLDER_RESEND_SKIP_SUBTYPES.has(subtype)) {
         return subtype;
     }
-    const unavailable = (0, helpers_1.findNodeChild)(node, 'unavailable');
-    if (!unavailable) {
-        return null;
-    }
-    if ((0, helpers_1.findNodeChild)(node, 'bot')) {
-        return 'bot_unavailable_fanout';
-    }
-    if (unavailable.attrs.hosted === 'true') {
-        return 'hosted_unavailable_fanout';
-    }
-    if (unavailable.attrs.type === 'view_once') {
-        return 'view_once_unavailable_fanout';
-    }
-    return null;
+    const kind = (0, incoming_1.resolveUnavailableMessageKind)(node);
+    return kind === null || kind === 'other' ? null : PLACEHOLDER_RESEND_SKIP_SUBTYPE_BY_KIND[kind];
 }
 class WaRetryCoordinator {
     constructor(options) {

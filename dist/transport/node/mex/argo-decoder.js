@@ -1,8 +1,8 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.decodeMexArgoResponse = decodeMexArgoResponse;
-const argo_wire_1 = require("../../node/mex/argo-wire");
-const bytes_1 = require("../../../util/bytes");
+const argo_wire_1 = require("./argo-wire.js");
+const bytes_1 = require("../../../util/bytes.js");
 const FLAG_INLINE_EVERYTHING = 0x01;
 const FLAG_SELF_DESCRIBING = 0x02;
 const FLAG_OUT_OF_BAND_FIELD_ERRORS = 0x04;

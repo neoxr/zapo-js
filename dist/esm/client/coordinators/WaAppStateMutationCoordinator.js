@@ -1,5 +1,5 @@
 import { downloadExternalBlobReference } from '../../appstate/utils.js';
-import { encodeEnumValue, WA_APPSTATE_SCHEMAS } from '../../appstate-spec.js';
+import { encodeEnumValue, WA_APPSTATE_LEGACY_INDEX_ARGS, WA_APPSTATE_SCHEMAS } from '../../appstate-spec.js';
 import { parseAppStateMutationEvent } from '../events/appstate-mutation.js';
 import { proto } from '../../proto.js';
 import { WA_APP_STATE_COLLECTION_STATES } from '../../protocol/constants.js';
@@ -72,12 +72,14 @@ function buildSetMutationFromSchema(input) {
     };
 }
 function splitFlatInput(schema, input) {
+    var _a;
     const indexNames = new Set();
     for (const part of schema.indexParts) {
         if (part.type !== 'literal') {
             indexNames.add(part.name);
         }
     }
+    const legacy = WA_APPSTATE_LEGACY_INDEX_ARGS[input.schema];
     const indexArgs = {};
     const data = {};
     for (const key of Object.keys(input)) {
@@ -85,9 +87,15 @@ function splitFlatInput(schema, input) {
             continue;
         if (indexNames.has(key)) {
             indexArgs[key] = input[key];
+            continue;
         }
-        else {
-            data[key] = input[key];
+        if (legacy && Object.prototype.hasOwnProperty.call(legacy, key))
+            continue;
+        data[key] = input[key];
+    }
+    if (legacy) {
+        for (const legacyName of Object.keys(legacy)) {
+            indexArgs[_a = legacy[legacyName]] ?? (indexArgs[_a] = input[legacyName]);
         }
     }
     return { indexArgs, data };
@@ -841,14 +849,17 @@ export class WaAppStateMutationCoordinator {
      * await client.chat.set({
      *     schema: 'Contact',
      *     id: '5511999999999@s.whatsapp.net',
-     *     contactAction: { fullName: 'Maria Silva', firstName: 'Maria' }
+     *     fullName: 'Maria Silva',
+     *     firstName: 'Maria'
      * })
      *
      * // Create a chat label (color is a server-side palette index)
      * await client.chat.set({
      *     schema: 'LabelEdit',
-     *     id: 'label-1',
-     *     labelEditAction: { name: 'Pendente', color: 0, isActive: true }
+     *     labelId: 'label-1',
+     *     name: 'Pendente',
+     *     color: 0,
+     *     isActive: true
      * })
      *
      * // Apply that label to a chat
@@ -856,14 +867,15 @@ export class WaAppStateMutationCoordinator {
      *     schema: 'LabelJid',
      *     labelId: 'label-1',
      *     chatJid: '5511999999999@s.whatsapp.net',
-     *     labelAssociationAction: { labeled: true }
+     *     labeled: true
      * })
      *
      * // Save a business quick reply
      * await client.chat.set({
      *     schema: 'QuickReply',
      *     id: 'qr-greeting',
-     *     quickReplyAction: { shortcut: '/oi', message: 'Olá! Tudo bem?' }
+     *     shortcut: '/oi',
+     *     message: 'Olá! Tudo bem?'
      * })
      * ```
      */

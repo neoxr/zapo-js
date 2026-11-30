@@ -1,16 +1,16 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.SignalProtocol = void 0;
-const _crypto_1 = require("../../crypto");
-const ConsoleLogger_1 = require("../../infra/log/ConsoleLogger");
-const StoreLock_1 = require("../../infra/perf/StoreLock");
-const jid_1 = require("../../protocol/jid");
-const constants_1 = require("../constants");
-const encoding_1 = require("../session/encoding");
-const SignalRatchet_1 = require("../session/SignalRatchet");
-const SignalSerializer_1 = require("../session/SignalSerializer");
-const SignalSession_1 = require("../session/SignalSession");
-const bytes_1 = require("../../util/bytes");
+const _crypto_1 = require("../../crypto/index.js");
+const ConsoleLogger_1 = require("../../infra/log/ConsoleLogger.js");
+const StoreLock_1 = require("../../infra/perf/StoreLock.js");
+const jid_1 = require("../../protocol/jid.js");
+const constants_1 = require("../constants.js");
+const encoding_1 = require("./encoding.js");
+const SignalRatchet_1 = require("./SignalRatchet.js");
+const SignalSerializer_1 = require("./SignalSerializer.js");
+const SignalSession_1 = require("./SignalSession.js");
+const bytes_1 = require("../../util/bytes.js");
 function signalAddressLockKey(address) {
     return `signal:${(0, jid_1.signalAddressKey)(address)}`;
 }

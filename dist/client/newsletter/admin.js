@@ -1,11 +1,11 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.createAdminOps = createAdminOps;
-const mex_1 = require("../newsletter/mex");
-const parse_1 = require("../newsletter/parse");
-const tos_1 = require("../../transport/node/builders/tos");
-const query_1 = require("../../transport/node/query");
-const bytes_1 = require("../../util/bytes");
+const mex_1 = require("./mex.js");
+const parse_1 = require("./parse.js");
+const tos_1 = require("../../transport/node/builders/tos.js");
+const query_1 = require("../../transport/node/query.js");
+const bytes_1 = require("../../util/bytes.js");
 /** Builds the admin operation set. */
 function createAdminOps(deps) {
     return {
@@ -75,7 +75,11 @@ function createAdminOps(deps) {
             return (0, mex_1.runMex)(deps, 'FetchNewsletterInsights', {
                 input: {
                     newsletter_id: newsletterJid,
-                    metrics
+                    metrics: metrics.map((metric) => ({
+                        ...metric,
+                        id: String(metric.id),
+                        type: metric.type
+                    }))
                 }
             });
         },

@@ -35,7 +35,7 @@ var __importStar = (this && this.__importStar) || (function () {
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.PinoLogger = void 0;
 exports.createPinoLogger = createPinoLogger;
-const types_1 = require("../log/types");
+const types_1 = require("./types.js");
 const PINO_MODULE = 'pino';
 const PINO_PRETTY_MODULE = 'pino-pretty';
 async function loadPinoFactory() {

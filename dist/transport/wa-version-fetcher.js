@@ -2,8 +2,8 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.fetchLatestWaWebVersion = fetchLatestWaWebVersion;
 exports.fetchLatestWaMobileVersion = fetchLatestWaMobileVersion;
-const proxy_1 = require("./proxy");
-const primitives_1 = require("../util/primitives");
+const proxy_1 = require("./proxy.js");
+const primitives_1 = require("../util/primitives.js");
 const DEFAULT_USER_AGENT = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
 const DEFAULT_TIMEOUT_MS = 10000;
 const SW_JS_URL = 'https://web.whatsapp.com/sw.js';

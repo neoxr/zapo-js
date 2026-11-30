@@ -1,12 +1,12 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.WA_APPSTATE_SCHEMA_BY_ACTION_NAME = exports.WA_APPSTATE_SCHEMAS = exports.WA_APPSTATE_COLLECTIONS = void 0;
+exports.WA_APPSTATE_LEGACY_INDEX_ARGS = exports.WA_APPSTATE_SCHEMA_BY_ACTION_NAME = exports.WA_APPSTATE_SCHEMAS = exports.WA_APPSTATE_COLLECTIONS = void 0;
 exports.getAppstateSchemaByActionName = getAppstateSchemaByActionName;
 exports.resolveEnumObject = resolveEnumObject;
 exports.encodeEnumValue = encodeEnumValue;
 exports.decodeEnumValue = decodeEnumValue;
 exports.decodeIndexArgsFromSchema = decodeIndexArgsFromSchema;
-const _proto_1 = require("./proto");
+const _proto_1 = require("./proto.js");
 const appstate_1 = require("../spec/appstate");
 var appstate_2 = require("../spec/appstate");
 Object.defineProperty(exports, "WA_APPSTATE_COLLECTIONS", { enumerable: true, get: function () { return appstate_2.WA_APPSTATE_COLLECTIONS; } });
@@ -23,6 +23,14 @@ function getAppstateSchemaByActionName(actionName) {
     }
     return { key, schema: appstate_1.WA_APPSTATE_SCHEMAS[key] };
 }
+/**
+ * Index args the spec renamed, per schema: legacy name → current name. The
+ * legacy name is still accepted by `chat.set`/`chat.remove` and set on events.
+ */
+exports.WA_APPSTATE_LEGACY_INDEX_ARGS = Object.freeze({
+    LabelEdit: Object.freeze({ id: 'labelId' }),
+    BusinessBroadcastCampaign: Object.freeze({ campaign: 'campaignId' })
+});
 function resolveEnumObject(protoEnumPath) {
     const segments = protoEnumPath.split('.');
     let cursor = _proto_1.proto.SyncActionValue;
@@ -56,6 +64,7 @@ function decodeEnumValue(protoEnumPath, value) {
     }
     return null;
 }
+/** Decodes index parts into a fresh args object, or `null` when they do not fit `schema`. */
 function decodeIndexArgsFromSchema(schema, parts) {
     if (parts.length !== schema.indexParts.length) {
         return null;

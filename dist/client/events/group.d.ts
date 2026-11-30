@@ -1,5 +1,5 @@
-import type { WaGroupEvent, WaGroupEventParticipant, WaIncomingUnhandledStanzaEvent } from '../types';
-import type { BinaryNode } from '../../transport/types';
+import type { WaGroupEvent, WaGroupEventParticipant, WaIncomingUnhandledStanzaEvent } from '../types.js';
+import type { BinaryNode } from '../../transport/types.js';
 interface WaParseGroupNotificationResult {
     readonly events: readonly WaGroupEvent[];
     readonly unhandled: readonly WaIncomingUnhandledStanzaEvent[];

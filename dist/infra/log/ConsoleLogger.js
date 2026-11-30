@@ -1,7 +1,7 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.ConsoleLogger = void 0;
-const types_1 = require("../log/types");
+const types_1 = require("./types.js");
 const CONSOLE_WRITERS = {
     trace: (...args) => console.debug(...args),
     debug: (...args) => console.debug(...args),

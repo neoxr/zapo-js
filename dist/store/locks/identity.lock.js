@@ -1,7 +1,7 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.withIdentityLock = withIdentityLock;
-const SharedExclusiveGate_1 = require("../../infra/perf/SharedExclusiveGate");
+const SharedExclusiveGate_1 = require("../../infra/perf/SharedExclusiveGate.js");
 function withIdentityLock(store) {
     const gate = new SharedExclusiveGate_1.SharedExclusiveGate();
     const destroyStore = store;

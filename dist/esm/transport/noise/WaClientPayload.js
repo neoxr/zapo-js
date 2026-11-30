@@ -39,8 +39,7 @@ function defaultWebSubPlatform() {
     return proto.ClientPayload.WebInfo.WebSubPlatform.WEB_BROWSER;
 }
 export function resolveDevicePropsPlatformType(deviceBrowser, deviceUserAgentPlatform) {
-    if (deviceUserAgentPlatform === 'android' ||
-        deviceUserAgentPlatform === 'smb_android') {
+    if (deviceUserAgentPlatform === 'android' || deviceUserAgentPlatform === 'smb_android') {
         return proto.DeviceProps.PlatformType.ANDROID_PHONE;
     }
     const normalized = deviceBrowser?.trim().toLowerCase();

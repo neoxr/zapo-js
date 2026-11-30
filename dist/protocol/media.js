@@ -2,7 +2,7 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.WA_PREVIEW_MEDIA_HKDF_INFO = exports.WA_MEDIA_HKDF_INFO = void 0;
 exports.getWaMediaHkdfInfo = getWaMediaHkdfInfo;
-const bytes_1 = require("../util/bytes");
+const bytes_1 = require("../util/bytes.js");
 const IMAGE_KEYS = bytes_1.TEXT_ENCODER.encode('WhatsApp Image Keys');
 const VIDEO_KEYS = bytes_1.TEXT_ENCODER.encode('WhatsApp Video Keys');
 const AUDIO_KEYS = bytes_1.TEXT_ENCODER.encode('WhatsApp Audio Keys');
@@ -22,7 +22,8 @@ exports.WA_MEDIA_HKDF_INFO = Object.freeze({
     'group-history': bytes_1.TEXT_ENCODER.encode('Group History'),
     'sticker-pack': bytes_1.TEXT_ENCODER.encode('WhatsApp Sticker Pack Keys'),
     'thumbnail-sticker-pack': bytes_1.TEXT_ENCODER.encode('WhatsApp Sticker Pack Thumbnail Keys'),
-    'thumbnail-link': bytes_1.TEXT_ENCODER.encode('WhatsApp Link Thumbnail Keys')
+    'thumbnail-link': bytes_1.TEXT_ENCODER.encode('WhatsApp Link Thumbnail Keys'),
+    'chat-wallpaper-image': bytes_1.TEXT_ENCODER.encode('WhatsApp Chat Wallpaper Keys')
 });
 exports.WA_PREVIEW_MEDIA_HKDF_INFO = bytes_1.TEXT_ENCODER.encode('Messenger Preview Keys');
 /**

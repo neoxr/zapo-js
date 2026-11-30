@@ -1,11 +1,11 @@
-import { type WaUploadMediaSource } from '../media';
-import type { ResolvedLinkPreviewResult } from '../messaging/link-preview';
-import type { Logger } from '../../infra/log/types';
-import { type NewsletterMediaKind } from '../../media/constants';
-import type { WaMediaTransferClient } from '../../media/transfer/WaMediaTransferClient';
-import type { WaMediaConn } from '../../media/types';
-import { type WaSendContextInfo } from '../../message/context-info';
-import type { WaSendMessageContent, WaSendTextMessage } from '../../message/types';
+import { type WaUploadMediaSource } from '../media.js';
+import type { ResolvedLinkPreviewResult } from '../messaging/link-preview.js';
+import type { Logger } from '../../infra/log/types.js';
+import { type NewsletterMediaKind } from '../../media/constants.js';
+import type { WaMediaTransferClient } from '../../media/transfer/WaMediaTransferClient.js';
+import type { WaMediaConn } from '../../media/types.js';
+import { type WaSendContextInfo } from '../../message/context-info.js';
+import type { WaSendMessageContent, WaSendTextMessage } from '../../message/types.js';
 export type WaNewsletterUploadMedia = WaUploadMediaSource;
 export interface WaNewsletterUploadInput {
     readonly mediaKind: NewsletterMediaKind;

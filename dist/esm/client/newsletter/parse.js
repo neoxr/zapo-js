@@ -80,7 +80,7 @@ export function parsePendingInvites(data) {
     const invites = data?.xwa2_newsletter_admin?.pending_admin_invites ?? [];
     const result = [];
     for (const invite of invites) {
-        const id = invite?.user?.pn ?? invite?.user?.id;
+        const id = invite?.user?.id;
         if (id)
             result.push(id);
     }

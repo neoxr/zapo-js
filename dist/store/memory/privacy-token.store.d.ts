@@ -1,4 +1,4 @@
-import type { WaPrivacyTokenStore, WaStoredPrivacyTokenRecord } from '../contracts/privacy-token.store';
+import type { WaPrivacyTokenStore, WaStoredPrivacyTokenRecord } from '../contracts/privacy-token.store.js';
 export declare class WaPrivacyTokenMemoryStore implements WaPrivacyTokenStore {
     protected readonly records: Map<string, WaStoredPrivacyTokenRecord>;
     private readonly maxEntries;

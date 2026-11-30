@@ -15,8 +15,8 @@ var __exportStar = (this && this.__exportStar) || function(m, exports) {
 };
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.toUserJid = exports.splitJid = exports.signalAddressKey = exports.parseSignalAddressFromJid = exports.parsePhoneJid = exports.parseJidFull = exports.normalizeRecipientJid = exports.normalizeDeviceJid = exports.isUserJid = exports.isStatusBroadcastJid = exports.isNewsletterJid = exports.isLidJid = exports.isHostedServer = exports.isHostedDeviceJid = exports.isHostedDeviceId = exports.isGroupOrBroadcastJid = exports.isGroupJid = exports.isBroadcastJid = exports.isBotJid = exports.getLoginIdentity = exports.canonicalizeSignalServer = exports.canonicalizeSignalJid = exports.buildDeviceJid = exports.applyDeviceToJid = void 0;
-__exportStar(require("./constants"), exports);
-var jid_1 = require("./jid");
+__exportStar(require("./constants.js"), exports);
+var jid_1 = require("./jid.js");
 Object.defineProperty(exports, "applyDeviceToJid", { enumerable: true, get: function () { return jid_1.applyDeviceToJid; } });
 Object.defineProperty(exports, "buildDeviceJid", { enumerable: true, get: function () { return jid_1.buildDeviceJid; } });
 Object.defineProperty(exports, "canonicalizeSignalJid", { enumerable: true, get: function () { return jid_1.canonicalizeSignalJid; } });

@@ -1,6 +1,6 @@
 import { xeddsaVerify } from '../../crypto/index.js';
 import { proto } from '../../proto.js';
-import { ROOT_CA_PUBLIC_KEY_HEX, ROOT_CA_SERIAL } from '../noise/constants.js';
+import { ROOT_CA_PUBLIC_KEY_HEX, ROOT_CA_SERIAL } from './constants.js';
 import { assertByteLength, decodeProtoBytes, hexToBytes, uint8Equal } from '../../util/bytes.js';
 import { toSafeNumber } from '../../util/primitives.js';
 const PRODUCTION_ROOT_CA = {

@@ -1,4 +1,4 @@
-import type { Proto } from '../proto';
+import type { Proto } from '../proto.js';
 export interface WaSendContextInfo {
     readonly quotedMessageId?: string;
     readonly quotedParticipant?: string;
@@ -23,21 +23,31 @@ export interface WaQuoteRef {
     readonly message?: Proto.IMessage;
 }
 export declare function buildContextInfoProto(input: WaSendContextInfo): Proto.IContextInfo;
+/**
+ * Merges `ctx` into the `contextInfo` of the first content submessage. A message
+ * that arrives inside an envelope (`ephemeralMessage`, `audioStickerMessage`,
+ * ...) is written at the inner message, since the envelope has no `contextInfo`.
+ * The input is never mutated: only the path down to the target is copied.
+ */
 export declare function applyContextInfo(message: Proto.IMessage, ctx: WaSendContextInfo | null | undefined): Proto.IMessage;
 /**
  * Reads the disappearing-message TTL (`contextInfo.expiration`) from the first
- * submessage that carries it. Unwraps `ephemeralMessage` if present. Returns
- * `undefined` when no submessage has an `expiration` set.
+ * submessage that carries it, looking inside any envelope. Returns `undefined`
+ * when no submessage has an `expiration` set.
  */
 export declare function pickIncomingExpirationSeconds(message: Proto.IMessage | undefined): number | undefined;
 /**
  * Reads `contextInfo.ephemeralSettingTimestamp` (Unix seconds) from the first
  * submessage that carries it. Peers stamp it on every message in a disappearing
  * chat, which makes it the only continuously-refreshed source for the setting -
- * history sync and `EPHEMERAL_SETTING` are point-in-time.
+ * history sync and `EPHEMERAL_SETTING` are point-in-time. Looks inside any
+ * envelope.
  */
 export declare function pickIncomingEphemeralSettingTimestamp(message: Proto.IMessage | undefined): number | undefined;
-/** Reads the `contextInfo` off a message's first content submessage (null when absent). */
+/**
+ * Reads the `contextInfo` off a message's first content submessage, looking
+ * inside any envelope (null when absent).
+ */
 export declare function getContextInfo(message: Proto.IMessage): Proto.IContextInfo | null;
 /**
  * Anything that identifies a quoted message. Accepts a {@link WaQuoteRef}, a

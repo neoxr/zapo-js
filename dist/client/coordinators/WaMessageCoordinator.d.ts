@@ -1,20 +1,20 @@
 import type { Readable } from 'node:stream';
-import type { WaAbPropName } from '../../abprops-spec';
-import type { WaMessageDispatchCoordinator } from '../coordinators/WaMessageDispatchCoordinator';
-import type { WaTrustedContactTokenCoordinator } from '../coordinators/WaTrustedContactTokenCoordinator';
-import { type WaUploadMediaSource } from '../media';
-import { type UploadResult, type WaMediaMessageOptions } from '../messaging/messages';
-import type { WaDownloadMediaOptions, WaIncomingAddonEvent, WaIncomingMessageEvent, WaSendMessageOptions } from '../types';
-import type { Logger } from '../../infra/log/types';
-import type { WaMediaTransferClient } from '../../media/transfer/WaMediaTransferClient';
-import type { MediaKind } from '../../media/types';
-import type { WaMediaRetryRequest, WaMediaRetryRequester, WaMediaRetryResult } from '../../message/primitives/media-retry';
-import type { PeerDataOperationRequester } from '../../message/primitives/peer-data-operation';
-import type { WaMessagePublishResult, WaSendMessageContent, WaSendReceiptEventOptions, WaSendReceiptOptions } from '../../message/types';
-import { type Proto } from '../../proto';
-import type { WaMessageSecretStore } from '../../store/contracts/message-secret.store';
-import type { WaMessageStore } from '../../store/contracts/message.store';
-import { type WaMexQuerySocket } from '../../transport/node/mex/client';
+import type { WaAbPropName } from '../../abprops-spec.js';
+import type { WaMessageDispatchCoordinator } from './WaMessageDispatchCoordinator.js';
+import type { WaTrustedContactTokenCoordinator } from './WaTrustedContactTokenCoordinator.js';
+import { type WaUploadMediaSource } from '../media.js';
+import { type UploadResult, type WaMediaMessageOptions } from '../messaging/messages.js';
+import type { WaDownloadMediaOptions, WaIncomingAddonEvent, WaIncomingMessageEvent, WaSendMessageOptions } from '../types.js';
+import type { Logger } from '../../infra/log/types.js';
+import type { WaMediaTransferClient } from '../../media/transfer/WaMediaTransferClient.js';
+import type { MediaKind } from '../../media/types.js';
+import type { WaMediaRetryRequest, WaMediaRetryRequester, WaMediaRetryResult } from '../../message/primitives/media-retry.js';
+import type { PeerDataOperationRequester } from '../../message/primitives/peer-data-operation.js';
+import type { WaMessagePublishResult, WaSendMessageContent, WaSendReceiptEventOptions, WaSendReceiptOptions } from '../../message/types.js';
+import { type Proto } from '../../proto.js';
+import type { WaMessageSecretStore } from '../../store/contracts/message-secret.store.js';
+import type { WaMessageStore } from '../../store/contracts/message.store.js';
+import { type WaMexQuerySocket } from '../../transport/node/mex/client.js';
 export interface WaMessageCoordinatorDeps {
     readonly messageDispatch: WaMessageDispatchCoordinator;
     readonly mediaTransfer: WaMediaTransferClient;
@@ -137,7 +137,7 @@ export interface WaMessageCappingInfo {
  * Media kinds accepted by {@link WaMessageCoordinator.upload}. `gif` is a
  * GIF-playback video, `ptt` a voice note, `ptv` a round video note.
  */
-export type WaUploadMediaType = MediaKind | 'gif' | 'ptt';
+export type WaUploadMediaType = MediaKind | 'gif' | 'ptt' | 'chat-wallpaper-image';
 /** Options for {@link WaMessageCoordinator.upload}. */
 export interface WaUploadMediaOptions {
     /** Media type: sets the encryption context and CDN upload path. */

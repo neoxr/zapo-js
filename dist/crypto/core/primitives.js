@@ -16,7 +16,7 @@ exports.hmacSha512Sign = hmacSha512Sign;
 exports.pbkdf2Sha256 = pbkdf2Sha256;
 const node_crypto_1 = require("node:crypto");
 const node_util_1 = require("node:util");
-const bytes_1 = require("../../util/bytes");
+const bytes_1 = require("../../util/bytes.js");
 const AES_GCM_TAG_LENGTH = 16;
 const AES_CBC_BLOCK_SIZE = 16;
 /** Bounds the transient buffer `cipher.update` returns per call. */

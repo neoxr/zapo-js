@@ -1,4 +1,4 @@
-import { proto, type Proto } from './proto';
+import { proto, type Proto } from './proto.js';
 import { WA_APPSTATE_SCHEMAS as RAW_WA_APPSTATE_SCHEMAS, type WaAppstateActionKey, type WaAppstateSchema, type WaAppstateValueEnumFields } from '../spec/appstate';
 export { WA_APPSTATE_COLLECTIONS, WA_APPSTATE_SCHEMAS } from '../spec/appstate';
 export type { WaAppstateActionKey, WaAppstateCollection, WaAppstateIndexArgs, WaAppstateIndexPart, WaAppstateIndexValueOf, WaAppstateSchema, WaAppstateScope, WaAppstateValueEnumFields } from '../spec/appstate';
@@ -18,7 +18,25 @@ export declare function getAppstateSchemaByActionName(actionName: string): {
     readonly key: WaAppstateActionKey;
     readonly schema: WaAppstateSchema;
 } | null;
+/**
+ * Index args the spec renamed, per schema: legacy name → current name. The
+ * legacy name is still accepted by `chat.set`/`chat.remove` and set on events.
+ */
+export declare const WA_APPSTATE_LEGACY_INDEX_ARGS: Readonly<Partial<Record<WaAppstateActionKey, Readonly<Record<string, string>>>>>;
+interface WaAppstateLegacyIndexArgMap {
+    readonly LabelEdit: {
+        /** @deprecated Use `labelId`. */
+        readonly id: string;
+    };
+    readonly BusinessBroadcastCampaign: {
+        /** @deprecated Use `campaignId`. */
+        readonly campaign: string;
+    };
+}
+/** Legacy index args of `K`, or `unknown` when the schema has none. */
+export type WaAppstateLegacyIndexArgs<K extends WaAppstateActionKey> = K extends keyof WaAppstateLegacyIndexArgMap ? WaAppstateLegacyIndexArgMap[K] : unknown;
 export declare function resolveEnumObject(protoEnumPath: string): Record<string, number | string> | null;
 export declare function encodeEnumValue(protoEnumPath: string, name: string): number | null;
 export declare function decodeEnumValue(protoEnumPath: string, value: number): string | null;
-export declare function decodeIndexArgsFromSchema(schema: WaAppstateSchema, parts: readonly string[]): Readonly<Record<string, string | boolean | null>> | null;
+/** Decodes index parts into a fresh args object, or `null` when they do not fit `schema`. */
+export declare function decodeIndexArgsFromSchema(schema: WaAppstateSchema, parts: readonly string[]): Record<string, string | boolean | null> | null;

@@ -1,8 +1,8 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.installWaClientPlugins = installWaClientPlugins;
-const types_1 = require("../plugins/types");
-const primitives_1 = require("../../util/primitives");
+const types_1 = require("./types.js");
+const primitives_1 = require("../../util/primitives.js");
 const PLUGIN_REGISTRY = Symbol('waClientPluginRegistry');
 /**
  * Per-client store for exposed-plugin state that must survive a

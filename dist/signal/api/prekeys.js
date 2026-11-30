@@ -2,8 +2,8 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.buildSignedPreKeyRotateIq = exports.buildPreKeyUploadIq = exports.buildMissingPreKeysFetchIq = void 0;
 exports.parsePreKeyUploadFailure = parsePreKeyUploadFailure;
-const query_1 = require("../../transport/node/query");
-var prekeys_1 = require("../../transport/node/builders/prekeys");
+const query_1 = require("../../transport/node/query.js");
+var prekeys_1 = require("../../transport/node/builders/prekeys.js");
 Object.defineProperty(exports, "buildMissingPreKeysFetchIq", { enumerable: true, get: function () { return prekeys_1.buildMissingPreKeysFetchIq; } });
 Object.defineProperty(exports, "buildPreKeyUploadIq", { enumerable: true, get: function () { return prekeys_1.buildPreKeyUploadIq; } });
 Object.defineProperty(exports, "buildSignedPreKeyRotateIq", { enumerable: true, get: function () { return prekeys_1.buildSignedPreKeyRotateIq; } });

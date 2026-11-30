@@ -1,5 +1,5 @@
-import type { RegistrationInfo, SignedPreKeyRecord } from '../../signal/types';
-import type { WaSignalStore as WaSignalStoreContract } from '../contracts/signal.store';
+import type { RegistrationInfo, SignedPreKeyRecord } from '../../signal/types.js';
+import type { WaSignalStore as WaSignalStoreContract } from '../contracts/signal.store.js';
 export declare class WaSignalMemoryStore implements WaSignalStoreContract {
     private registrationInfo;
     private signedPreKey;

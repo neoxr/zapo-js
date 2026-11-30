@@ -1,5 +1,5 @@
-import type { PreKeyRecord } from '../../signal/types';
-import type { WaPreKeyStore as WaPreKeyStoreContract } from '../contracts/pre-key.store';
+import type { PreKeyRecord } from '../../signal/types.js';
+import type { WaPreKeyStore as WaPreKeyStoreContract } from '../contracts/pre-key.store.js';
 export interface WaPreKeyMemoryStoreOptions {
     readonly maxPreKeys?: number;
 }

@@ -3,10 +3,10 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.parseStreamControlNode = parseStreamControlNode;
 exports.parseCompanionEncStatic = parseCompanionEncStatic;
 exports.parseSuccessPersistAttributes = parseSuccessPersistAttributes;
-const constants_1 = require("../../protocol/constants");
-const helpers_1 = require("../node/helpers");
-const bytes_1 = require("../../util/bytes");
-const primitives_1 = require("../../util/primitives");
+const constants_1 = require("../../protocol/constants.js");
+const helpers_1 = require("../node/helpers.js");
+const bytes_1 = require("../../util/bytes.js");
+const primitives_1 = require("../../util/primitives.js");
 function parseStreamControlNode(node) {
     if (node.tag === constants_1.WA_STREAM_SIGNALING.XML_STREAM_END_TAG) {
         return { kind: 'xmlstreamend' };

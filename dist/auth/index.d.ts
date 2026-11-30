@@ -1,2 +1,2 @@
-export * from './types';
-export { WaAuthClient } from './WaAuthClient';
+export * from './types.js';
+export { WaAuthClient } from './WaAuthClient.js';

@@ -5,8 +5,8 @@ exports.buildShortcakeGetRefRequestNode = buildShortcakeGetRefRequestNode;
 exports.buildSetPasskeyPrologueRequestNode = buildSetPasskeyPrologueRequestNode;
 exports.buildSetCompanionNonceRequestNode = buildSetCompanionNonceRequestNode;
 exports.buildSetEncryptedPairingRequestRequestNode = buildSetEncryptedPairingRequestRequestNode;
-const constants_1 = require("../../../protocol/constants");
-const query_1 = require("../../node/query");
+const constants_1 = require("../../../protocol/constants.js");
+const query_1 = require("../query.js");
 /**
  * IQ builders for the WhatsApp "Shortcake" companion-linking protocol
  * (`xmlns="md"`). Wire shapes mirror the official client's

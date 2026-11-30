@@ -1,10 +1,10 @@
-import type { WaIncomingDecryptedPayloadEvent, WaIncomingMessageEvent, WaIncomingNewsletterMessageUpdateEvent, WaIncomingUnavailableMessageEvent, WaIncomingUnhandledStanzaEvent } from '../../client/types';
-import type { Logger } from '../../infra/log/types';
-import { proto } from '../../proto';
-import type { WaRetryDecryptFailureContext } from '../../retry/types';
-import type { SenderKeyManager } from '../../signal/group/SenderKeyManager';
-import type { SignalProtocol } from '../../signal/session/SignalProtocol';
-import type { BinaryNode } from '../../transport/types';
+import type { WaIncomingDecryptedPayloadEvent, WaIncomingMessageEvent, WaIncomingNewsletterMessageUpdateEvent, WaIncomingUnavailableMessageEvent, WaIncomingUnhandledStanzaEvent, WaUnavailableMessageKind } from '../../client/types.js';
+import type { Logger } from '../../infra/log/types.js';
+import { proto } from '../../proto.js';
+import type { WaRetryDecryptFailureContext } from '../../retry/types.js';
+import type { SenderKeyManager } from '../../signal/group/SenderKeyManager.js';
+import type { SignalProtocol } from '../../signal/session/SignalProtocol.js';
+import type { BinaryNode } from '../../transport/types.js';
 interface WaIncomingMessageAckHandlerOptions {
     readonly logger: Logger;
     readonly sendNode: (node: BinaryNode) => Promise<void>;
@@ -48,5 +48,10 @@ export declare function resolveWebMessageInfoAuthor(webMessageInfo: proto.IWebMe
  * participant and no `originalSelfAuthorUserJidString`.
  */
 export declare function buildRecoveredIncomingEvent(webMessageInfo: proto.IWebMessageInfo, meJid?: string | null): WaIncomingMessageEvent;
+/**
+ * Classifies a message stanza carrying `<unavailable/>`, or returns `null` when
+ * it has none. Priority: bot, hosted, then the `type` attribute.
+ */
+export declare function resolveUnavailableMessageKind(node: BinaryNode): WaUnavailableMessageKind | null;
 export declare function handleIncomingMessageAck(node: BinaryNode, options: WaIncomingMessageAckHandlerOptions): Promise<boolean>;
 export {};

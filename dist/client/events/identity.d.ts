@@ -1,4 +1,4 @@
-import type { BinaryNode } from '../../transport/types';
+import type { BinaryNode } from '../../transport/types.js';
 interface IdentityChangeNotification {
     readonly fromJid: string;
     readonly stanzaId: string;

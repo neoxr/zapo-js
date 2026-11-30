@@ -1,5 +1,10 @@
-import type { Proto } from '../../proto';
-import type { RegistrationInfo, SignedPreKeyRecord } from '../../signal/types';
+import type { Proto } from '../../proto.js';
+import type { RegistrationInfo, SignedPreKeyRecord } from '../../signal/types.js';
+/**
+ * Platform advertised in the client payload user agent. `web` is the WhatsApp
+ * Web shape (the default); `android` and `smb_android` emit a mobile-shaped
+ * handshake, where `android` also omits `webInfo`.
+ */
 export type WaUserAgentPlatform = 'web' | 'android' | 'smb_android';
 export interface WaPayloadCommonConfig {
     readonly passive?: boolean;

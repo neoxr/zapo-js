@@ -1,5 +1,5 @@
-import type { Logger } from '../../infra/log/types';
-import type { WaMessageSecretEntry, WaMessageSecretStore } from '../contracts/message-secret.store';
+import type { Logger } from '../../infra/log/types.js';
+import type { WaMessageSecretEntry, WaMessageSecretStore } from '../contracts/message-secret.store.js';
 export interface WaMessageSecretMemoryStoreOptions {
     readonly maxSecrets?: number;
     /**

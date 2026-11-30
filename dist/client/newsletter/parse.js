@@ -15,8 +15,8 @@ exports.parseDehydratedMetadata = parseDehydratedMetadata;
 exports.parseAdminInviteResult = parseAdminInviteResult;
 exports.parseReactionSenders = parseReactionSenders;
 exports.parsePollVoters = parsePollVoters;
-const newsletter_1 = require("../../protocol/newsletter");
-const coercion_1 = require("../../util/coercion");
+const newsletter_1 = require("../../protocol/newsletter.js");
+const coercion_1 = require("../../util/coercion.js");
 function asUndef(value) {
     return value === null ? undefined : value;
 }
@@ -97,7 +97,7 @@ function parsePendingInvites(data) {
     const invites = data?.xwa2_newsletter_admin?.pending_admin_invites ?? [];
     const result = [];
     for (const invite of invites) {
-        const id = invite?.user?.pn ?? invite?.user?.id;
+        const id = invite?.user?.id;
         if (id)
             result.push(id);
     }

@@ -1,5 +1,5 @@
-import type { SignalKeyPair } from '../../crypto/curves/types';
-import { proto } from '../../proto';
+import type { SignalKeyPair } from '../../crypto/curves/types.js';
+import { proto } from '../../proto.js';
 /**
  * Decoded `PrimaryEphemeralIdentity` the primary device returns: its ephemeral
  * X25519 public key (32B) and a 32B nonce used to derive the verification code.

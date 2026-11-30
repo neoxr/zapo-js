@@ -1,4 +1,4 @@
-import { generatePreKeyPair, generateRegistrationInfo, generateSignedPreKey } from '../registration/keygen.js';
+import { generatePreKeyPair, generateRegistrationInfo, generateSignedPreKey } from './keygen.js';
 /**
  * Bootstraps a fresh Signal identity: generates registration info, the first
  * signed prekey, and the first one-time prekey, then persists them in order

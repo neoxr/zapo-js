@@ -1,6 +1,6 @@
 import { hkdfSplit, toRawPubKey, toSerializedPubKey, X25519 } from '../../crypto/index.js';
 import { SIGNAL_PREFIX, WHISPER_RATCHET_INFO, WHISPER_TEXT_INFO } from '../constants.js';
-import { decodeSignalSessionSnapshot, encodeSignalSessionSnapshot } from '../session/encoding.js';
+import { decodeSignalSessionSnapshot, encodeSignalSessionSnapshot } from './encoding.js';
 import { concatBytes, uint8Equal } from '../../util/bytes.js';
 export function snapshotToRecord(snapshot) {
     return {

@@ -1,5 +1,5 @@
-import type { Logger } from '../infra/log/types';
-import type { SocketCloseInfo, SocketOpenInfo, WaSocketConfig, WaSocketHandlers } from './types';
+import type { Logger } from '../infra/log/types.js';
+import type { SocketCloseInfo, SocketOpenInfo, WaSocketConfig, WaSocketHandlers } from './types.js';
 /**
  * Thin wrapper around a `RawWebSocket` (or Node `ws` constructor) used by
  * {@link WaComms}. Iterates the configured URL list on failure and applies a

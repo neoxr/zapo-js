@@ -4,8 +4,8 @@ exports.parseCollectionName = parseCollectionName;
 exports.keyEpoch = keyEpoch;
 exports.pickActiveSyncKey = pickActiveSyncKey;
 exports.downloadExternalBlobReference = downloadExternalBlobReference;
-const constants_1 = require("../protocol/constants");
-const bytes_1 = require("../util/bytes");
+const constants_1 = require("../protocol/constants.js");
+const bytes_1 = require("../util/bytes.js");
 const APP_STATE_COLLECTION_NAMES = new Set(Object.values(constants_1.WA_APP_STATE_COLLECTIONS));
 /**
  * Returns `value` typed as a known {@link AppStateCollectionName}, or `null`

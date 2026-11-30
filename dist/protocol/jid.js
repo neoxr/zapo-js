@@ -26,7 +26,7 @@ exports.buildDeviceJid = buildDeviceJid;
 exports.getLoginIdentity = getLoginIdentity;
 exports.parsePhoneJid = parsePhoneJid;
 exports.signalAddressKey = signalAddressKey;
-const constants_1 = require("./constants");
+const constants_1 = require("./constants.js");
 /**
  * Ordered by how often each server actually shows up in traffic, because
  * {@link internServerAt} scans it in order and stops at the first match:

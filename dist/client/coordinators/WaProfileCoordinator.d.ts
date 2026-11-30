@@ -1,9 +1,9 @@
-import type { WaAppStateMutationCoordinator } from '../coordinators/WaAppStateMutationCoordinator';
-import type { Logger } from '../../infra/log/types';
-import type { SignalLidSyncResult } from '../../signal/api/SignalDeviceSyncApi';
-import { type WaProfilePictureType } from '../../transport/node/builders/profile';
-import { type WaMexQuerySocket } from '../../transport/node/mex/client';
-import type { BinaryNode } from '../../transport/types';
+import type { WaAppStateMutationCoordinator } from './WaAppStateMutationCoordinator.js';
+import type { Logger } from '../../infra/log/types.js';
+import type { SignalLidSyncResult } from '../../signal/api/SignalDeviceSyncApi.js';
+import { type WaProfilePictureType } from '../../transport/node/builders/profile.js';
+import { type WaMexQuerySocket } from '../../transport/node/mex/client.js';
+import type { BinaryNode } from '../../transport/types.js';
 export interface WaProfilePictureResult {
     readonly url?: string;
     readonly directPath?: string;
@@ -148,7 +148,12 @@ export interface WaProfileCoordinator {
     readonly setUsername: (input: WaSetUsernameInput) => Promise<boolean>;
     /** Deletes the current account's username. Returns `true` on success. */
     readonly deleteUsername: () => Promise<boolean>;
-    /** Fetches the "About" text for a single JID via MEX. */
+    /**
+     * Fetches the "About" text for a single JID through `getStatus` (WA Web
+     * dropped the MEX query this used). An empty status is `null` here and
+     * `''` from `getStatus`.
+     * @deprecated Use `getStatus`.
+     */
     readonly getAboutStatus: (jid: string) => Promise<string | null>;
     /** Checks whether a username is available and returns server suggestions. */
     readonly checkUsernameAvailability: (username: string) => Promise<WaUsernameAvailabilityResult>;

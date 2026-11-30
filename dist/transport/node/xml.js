@@ -1,7 +1,7 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.formatBinaryNodeAsXml = formatBinaryNodeAsXml;
-const bytes_1 = require("../../util/bytes");
+const bytes_1 = require("../../util/bytes.js");
 const XML_INDENT = '    ';
 function escapeXml(value) {
     let out = '';

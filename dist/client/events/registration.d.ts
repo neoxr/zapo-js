@@ -1,4 +1,4 @@
-import type { BinaryNode } from '../../transport/types';
+import type { BinaryNode } from '../../transport/types.js';
 interface ParsedRegistrationCode {
     readonly kind: 'registration_code';
     readonly code: string;

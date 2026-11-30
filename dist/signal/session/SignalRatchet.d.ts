@@ -1,4 +1,4 @@
-import type { ParsedPreKeySignalMessage, ParsedSignalMessage, SignalMessageKey, SignalRecvChain, SignalSessionRecord } from '../types';
+import type { ParsedPreKeySignalMessage, ParsedSignalMessage, SignalMessageKey, SignalRecvChain, SignalSessionRecord } from '../types.js';
 export interface DecryptOutcome {
     readonly updatedSession: SignalSessionRecord;
     readonly plaintext: Uint8Array;

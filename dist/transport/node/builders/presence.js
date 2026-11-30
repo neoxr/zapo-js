@@ -2,9 +2,9 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.buildPresenceNode = buildPresenceNode;
 exports.buildPresenceSubscribeNode = buildPresenceSubscribeNode;
-const jid_1 = require("../../../protocol/jid");
-const nodes_1 = require("../../../protocol/nodes");
-const presence_1 = require("../../../protocol/presence");
+const jid_1 = require("../../../protocol/jid.js");
+const nodes_1 = require("../../../protocol/nodes.js");
+const presence_1 = require("../../../protocol/presence.js");
 function buildPresenceNode(input) {
     const attrs = {};
     if (input?.type) {

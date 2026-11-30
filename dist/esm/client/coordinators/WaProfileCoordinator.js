@@ -1,4 +1,4 @@
-import { parseJidFull, parsePhoneJid } from '../../protocol/jid.js';
+import { parsePhoneJid, toUserJid } from '../../protocol/jid.js';
 import { WA_NODE_TAGS } from '../../protocol/nodes.js';
 import { isUsernameKey, normalizeUsername, splitUsernameHandle, validateUsernameLocally, WA_USERNAME_LIMITS } from '../../protocol/username.js';
 import { buildDeleteProfilePictureIq, buildGetDisappearingModeUsyncQueryNode, buildGetProfilePictureIq, buildGetStatusUsyncQueryNodes, buildGetTextStatusUsyncQueryNode, buildGetUsernameUsyncQueryNode, buildSetDisappearingModeIq, buildSetProfilePictureIq, buildSetStatusIq, buildUsernameLookupContactNode, buildUsernameLookupUsyncQueryNodes } from '../../transport/node/builders/profile.js';
@@ -203,9 +203,6 @@ function parseOwnUsernameMexResponse(data) {
 function isMexSetUsernameSuccess(data) {
     return data?.xwa2_username_set?.result === 'SUCCESS';
 }
-function parseAboutStatusMexResponse(data) {
-    return data?.xwa2_users_updates_since?.[0]?.updates?.[0]?.text ?? null;
-}
 function parseUsernameAvailabilityMexResponse(data) {
     const check = data?.xwa2_username_check;
     const suggestions = (Array.isArray(check?.suggestions) ? check.suggestions : []).filter((s) => typeof s === 'string');
@@ -240,6 +237,22 @@ function buildTextStatusMutationInput(input) {
 /** Builds a {@link WaProfileCoordinator} from its IQ/MEX/SID dependencies. */
 export function createProfileCoordinator(options) {
     const { queryWithContext, generateSid, mexSocket, queryLidsByPhoneJids, mutations, applyOwnPushName, resolvePrivacyTokenNode, logger } = options;
+    const getStatus = async (jid) => {
+        const sid = await generateSid();
+        const queryNodes = buildGetStatusUsyncQueryNodes();
+        const privacyTokenNode = await resolvePrivacyTokenNode(jid);
+        const usyncNode = buildUsyncIq({
+            sid,
+            queryProtocolNodes: [queryNodes[1]],
+            users: [{ jid, ...(privacyTokenNode ? { content: [privacyTokenNode] } : {}) }]
+        });
+        const result = await queryWithContext('profile.getStatus', usyncNode, undefined, {
+            jid
+        });
+        assertIqResult(result, 'profile.getStatus');
+        logUsyncProtocolErrors(parseUsyncResultEnvelope(result), logger, 'profile.getStatus');
+        return parseUsyncStatus(result);
+    };
     return {
         getProfilePicture: async (jid, type, existingId) => {
             const privacyTokenNode = (await resolvePrivacyTokenNode(jid)) ?? undefined;
@@ -267,22 +280,7 @@ export function createProfileCoordinator(options) {
             });
             assertIqResult(result, 'profile.deletePicture');
         },
-        getStatus: async (jid) => {
-            const sid = await generateSid();
-            const queryNodes = buildGetStatusUsyncQueryNodes();
-            const privacyTokenNode = await resolvePrivacyTokenNode(jid);
-            const usyncNode = buildUsyncIq({
-                sid,
-                queryProtocolNodes: [queryNodes[1]],
-                users: [{ jid, ...(privacyTokenNode ? { content: [privacyTokenNode] } : {}) }]
-            });
-            const result = await queryWithContext('profile.getStatus', usyncNode, undefined, {
-                jid
-            });
-            assertIqResult(result, 'profile.getStatus');
-            logUsyncProtocolErrors(parseUsyncResultEnvelope(result), logger, 'profile.getStatus');
-            return parseUsyncStatus(result);
-        },
+        getStatus,
         setStatus: async (text) => {
             const node = buildSetStatusIq(text);
             const result = await queryWithContext('profile.setStatus', node, undefined, undefined, {
@@ -436,12 +434,7 @@ export function createProfileCoordinator(options) {
             const data = await runMexQuery(mexSocket, 'SetUsername', {});
             return isMexSetUsernameSuccess(data);
         },
-        getAboutStatus: async (jid) => {
-            const data = await runMexQuery(mexSocket, 'FetchAboutStatus', {
-                user: { user_id: parseJidFull(jid).address.user }
-            });
-            return parseAboutStatusMexResponse(data);
-        },
+        getAboutStatus: async (jid) => (await getStatus(toUserJid(jid, { canonicalizeSignalServer: true }))).status || null,
         checkUsernameAvailability: async (username) => {
             const data = await runMexQuery(mexSocket, 'UsernameAvailability', {
                 input: username

@@ -1,10 +1,10 @@
-import { parseBusinessNotificationEvents } from '../events/business.js';
-import { parseCallNode } from '../events/call.js';
-import { parseGroupNotificationEvents } from '../events/group.js';
-import { parseMexNotification } from '../events/mex-notification.js';
-import { parsePictureNotificationEvents } from '../events/picture.js';
-import { extractReceiptIds } from '../events/receipt.js';
-import { parseRegistrationNotification } from '../events/registration.js';
+import { parseBusinessNotificationEvents } from './business.js';
+import { parseCallNode } from './call.js';
+import { parseGroupNotificationEvents } from './group.js';
+import { parseMexNotification } from './mex-notification.js';
+import { parsePictureNotificationEvents } from './picture.js';
+import { extractReceiptIds } from './receipt.js';
+import { parseRegistrationNotification } from './registration.js';
 import { WA_CALL_NODE_ATTRS, WA_CALL_RECEIPT_PAYLOAD_TAGS, WA_DISCONNECT_REASONS, WA_MESSAGE_TAGS, WA_MESSAGE_TYPES, WA_NODE_TAGS, WA_NOTIFICATION_TYPES } from '../../protocol/constants.js';
 import { isLidJid, normalizeDeviceJid, toUserJid } from '../../protocol/jid.js';
 import { normalizeUsername } from '../../protocol/username.js';

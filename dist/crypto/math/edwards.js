@@ -2,9 +2,9 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.scalarMultBase = scalarMultBase;
 exports.encodeExtendedPoint = encodeExtendedPoint;
-const constants_1 = require("../math/constants");
-const fe_1 = require("../math/fe");
-const mod_1 = require("../math/mod");
+const constants_1 = require("./constants.js");
+const fe_1 = require("./fe.js");
+const mod_1 = require("./mod.js");
 // Pre-allocated temporaries for point operations (safe: JS is single-threaded)
 const _a = (0, fe_1.fe)();
 const _b = (0, fe_1.fe)();

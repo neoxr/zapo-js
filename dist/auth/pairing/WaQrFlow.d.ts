@@ -1,5 +1,5 @@
-import type { WaAuthCredentials } from '../types';
-import type { Logger } from '../../infra/log/types';
+import type { WaAuthCredentials } from '../types.js';
+import type { Logger } from '../../infra/log/types.js';
 export declare class WaQrFlow {
     private readonly logger;
     private readonly getCredentials;

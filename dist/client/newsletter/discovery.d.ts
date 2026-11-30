@@ -1,6 +1,6 @@
-import { type WaNewsletterMexDeps } from '../newsletter/mex';
-import type { WaNewsletterDehydratedMetadata, WaNewsletterDirectoryCategoriesPreviewOptions, WaNewsletterDirectoryCategoryPreview, WaNewsletterDirectoryListOptions, WaNewsletterDirectoryResults, WaNewsletterDirectorySearchOptions, WaNewsletterFetchOptions, WaNewsletterMetadata, WaNewsletterRecommendedOptions, WaNewsletterSimilarOptions } from '../newsletter/types';
-import { WA_NEWSLETTER_VIEW_ROLES } from '../../protocol/newsletter';
+import { type WaNewsletterMexDeps } from './mex.js';
+import type { WaNewsletterDehydratedMetadata, WaNewsletterDirectoryCategoriesPreviewOptions, WaNewsletterDirectoryCategoryPreview, WaNewsletterDirectoryListOptions, WaNewsletterDirectoryResults, WaNewsletterDirectorySearchOptions, WaNewsletterFetchOptions, WaNewsletterMetadata, WaNewsletterRecommendedOptions, WaNewsletterSimilarOptions } from './types.js';
+import { WA_NEWSLETTER_VIEW_ROLES } from '../../protocol/newsletter.js';
 /** Discovery-side newsletter operations (lookup, search, recommendations). */
 export interface WaNewsletterDiscoveryOps {
     /** Fetches the full metadata for a newsletter by JID. */

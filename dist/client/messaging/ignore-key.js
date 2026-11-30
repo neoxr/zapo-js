@@ -4,9 +4,9 @@ exports.validateIgnoreKey = validateIgnoreKey;
 exports.extractIgnoreKeyContext = extractIgnoreKeyContext;
 exports.matchesIgnoreKey = matchesIgnoreKey;
 exports.createIgnoreKeyFilter = createIgnoreKeyFilter;
-const jid_1 = require("../../protocol/jid");
-const message_1 = require("../../protocol/message");
-const nodes_1 = require("../../protocol/nodes");
+const jid_1 = require("../../protocol/jid.js");
+const message_1 = require("../../protocol/message.js");
+const nodes_1 = require("../../protocol/nodes.js");
 const TAG_TO_KIND = {
     [message_1.WA_MESSAGE_TAGS.MESSAGE]: 'message',
     [message_1.WA_MESSAGE_TAGS.RECEIPT]: 'receipt',

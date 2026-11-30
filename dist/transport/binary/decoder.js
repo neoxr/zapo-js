@@ -4,10 +4,10 @@ exports.decodeBinaryNode = decodeBinaryNode;
 exports.decodeBinaryNodeStanza = decodeBinaryNodeStanza;
 const node_util_1 = require("node:util");
 const node_zlib_1 = require("node:zlib");
-const constants_1 = require("../../protocol/constants");
-const constants_2 = require("../binary/constants");
-const tokens_1 = require("../binary/tokens");
-const bytes_1 = require("../../util/bytes");
+const constants_1 = require("../../protocol/constants.js");
+const constants_2 = require("./constants.js");
+const tokens_1 = require("./tokens.js");
+const bytes_1 = require("../../util/bytes.js");
 const unzipAsync = (0, node_util_1.promisify)(node_zlib_1.unzip);
 const inflateRawAsync = (0, node_util_1.promisify)(node_zlib_1.inflateRaw);
 class ByteReader {

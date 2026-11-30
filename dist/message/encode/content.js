@@ -16,6 +16,7 @@ exports.isSendTypedMessage = isSendTypedMessage;
 exports.isSendAddonCryptoMessage = isSendAddonCryptoMessage;
 exports.supportsViewOnce = supportsViewOnce;
 exports.wrapAsViewOnce = wrapAsViewOnce;
+exports.unwrapMessageOnce = unwrapMessageOnce;
 exports.unwrapMessage = unwrapMessage;
 exports.resolveMessageTypeAttr = resolveMessageTypeAttr;
 exports.resolveDecryptFailAttr = resolveDecryptFailAttr;
@@ -25,8 +26,8 @@ exports.resolveEncMediaType = resolveEncMediaType;
 exports.resolveButtonAddonKind = resolveButtonAddonKind;
 exports.resolveOutboundMessageAttrs = resolveOutboundMessageAttrs;
 exports.resolveMetaAttrs = resolveMetaAttrs;
-const _proto_1 = require("../../proto");
-const constants_1 = require("../../protocol/constants");
+const _proto_1 = require("../../proto.js");
+const constants_1 = require("../../protocol/constants.js");
 /**
  * Content keys that carry a payload but do not end in `Message`, so the
  * substring match below would miss them.
@@ -182,20 +183,32 @@ function wrapAsViewOnce(message) {
     }
     return message;
 }
+/** Inner message of a single envelope layer, or `null` when `msg` is not wrapped. */
+function unwrapMessageOnce(msg) {
+    return (msg.ephemeralMessage?.message ??
+        msg.groupMentionedMessage?.message ??
+        msg.botInvokeMessage?.message ??
+        msg.deviceSentMessage?.message ??
+        msg.viewOnceMessage?.message ??
+        msg.viewOnceMessageV2?.message ??
+        msg.documentWithCaptionMessage?.message ??
+        msg.groupStatusMessage?.message ??
+        msg.groupStatusMessageV2?.message ??
+        msg.botForwardedMessage?.message ??
+        msg.lottieStickerMessage?.message ??
+        msg.audioStickerMessage?.message ??
+        null);
+}
+/**
+ * Descends every envelope layer (`ephemeralMessage`, `viewOnceMessage`,
+ * `lottieStickerMessage`, `audioStickerMessage`, ...) and returns the message
+ * that carries the content.
+ */
 function unwrapMessage(message) {
     let msg = message;
     for (;;) {
-        const inner = msg.ephemeralMessage?.message ??
-            msg.groupMentionedMessage?.message ??
-            msg.botInvokeMessage?.message ??
-            msg.deviceSentMessage?.message ??
-            msg.viewOnceMessage?.message ??
-            msg.viewOnceMessageV2?.message ??
-            msg.documentWithCaptionMessage?.message ??
-            msg.groupStatusMessage?.message ??
-            msg.groupStatusMessageV2?.message ??
-            msg.botForwardedMessage?.message;
-        if (!inner)
+        const inner = unwrapMessageOnce(msg);
+        if (inner === null)
             return msg;
         msg = inner;
     }
@@ -346,12 +359,17 @@ function resolveEncMediaType(message) {
     return resolveEncMediaTypeFrom(unwrapMessage(message));
 }
 function resolveEncMediaTypeFrom(msg) {
+    if (msg.protocolMessage?.type === _proto_1.proto.Message.ProtocolMessage.Type.CHAT_THEME_SETTING) {
+        return constants_1.WA_ENC_MEDIA_TYPES.CHAT_THEME;
+    }
     if (msg.imageMessage)
         return constants_1.WA_ENC_MEDIA_TYPES.IMAGE;
     if (msg.stickerMessage)
         return constants_1.WA_ENC_MEDIA_TYPES.STICKER;
     if (msg.stickerPackMessage)
         return constants_1.WA_ENC_MEDIA_TYPES.STICKER_PACK;
+    if (msg.lottieStickerMessage || msg.audioStickerMessage)
+        return constants_1.WA_ENC_MEDIA_TYPES.STICKER;
     if (msg.locationMessage) {
         return msg.locationMessage.isLive
             ? constants_1.WA_ENC_MEDIA_TYPES.LIVE_LOCATION
@@ -394,6 +412,8 @@ function resolveEncMediaTypeFrom(msg) {
     if (msg.extendedTextMessage?.matchedText && msg.extendedTextMessage.matchedText.trim() !== '') {
         return constants_1.WA_ENC_MEDIA_TYPES.URL;
     }
+    if (msg.musicMessage)
+        return constants_1.WA_ENC_MEDIA_TYPES.MUSIC;
     return null;
 }
 function resolveButtonAddonKind(message) {

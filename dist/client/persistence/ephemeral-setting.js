@@ -2,11 +2,11 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.persistIncomingEphemeralSetting = persistIncomingEphemeralSetting;
 exports.createEphemeralObserver = createEphemeralObserver;
-const PromiseDedup_1 = require("../../infra/perf/PromiseDedup");
-const context_info_1 = require("../../message/context-info");
-const jid_1 = require("../../protocol/jid");
-const message_1 = require("../../protocol/message");
-const primitives_1 = require("../../util/primitives");
+const PromiseDedup_1 = require("../../infra/perf/PromiseDedup.js");
+const context_info_1 = require("../../message/context-info.js");
+const jid_1 = require("../../protocol/jid.js");
+const message_1 = require("../../protocol/message.js");
+const primitives_1 = require("../../util/primitives.js");
 /**
  * Persists a 1:1 `EPHEMERAL_SETTING` protocol message so outgoing sends pick up
  * the peer's change without waiting for history sync. Groups are skipped –

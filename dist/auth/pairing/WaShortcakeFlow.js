@@ -1,15 +1,15 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.WaShortcakeFlow = void 0;
-const shortcake_crypto_1 = require("../pairing/shortcake-crypto");
-const _crypto_1 = require("../../crypto");
-const _proto_1 = require("../../proto");
-const constants_1 = require("../../protocol/constants");
-const global_1 = require("../../transport/node/builders/global");
-const shortcake_1 = require("../../transport/node/builders/shortcake");
-const helpers_1 = require("../../transport/node/helpers");
-const query_1 = require("../../transport/node/query");
-const bytes_1 = require("../../util/bytes");
+const shortcake_crypto_1 = require("./shortcake-crypto.js");
+const _crypto_1 = require("../../crypto/index.js");
+const _proto_1 = require("../../proto.js");
+const constants_1 = require("../../protocol/constants.js");
+const global_1 = require("../../transport/node/builders/global.js");
+const shortcake_1 = require("../../transport/node/builders/shortcake.js");
+const helpers_1 = require("../../transport/node/helpers.js");
+const query_1 = require("../../transport/node/query.js");
+const bytes_1 = require("../../util/bytes.js");
 /** HKDF info for the pairing handoff HMAC key (derived from the ADV secret). */
 const HANDOFF_KEY_INFO = bytes_1.TEXT_ENCODER.encode('shortcake-passkey-handoff-v1');
 const HANDOFF_KEY_TTL_MS = 5 * 60 * 1000;

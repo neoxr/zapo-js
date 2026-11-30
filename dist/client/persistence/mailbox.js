@@ -1,10 +1,10 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.persistIncomingMailboxEntities = persistIncomingMailboxEntities;
-const content_1 = require("../../message/encode/content");
-const _proto_1 = require("../../proto");
-const jid_1 = require("../../protocol/jid");
-const primitives_1 = require("../../util/primitives");
+const content_1 = require("../../message/encode/content.js");
+const _proto_1 = require("../../proto.js");
+const jid_1 = require("../../protocol/jid.js");
+const primitives_1 = require("../../util/primitives.js");
 function pairLidPn(a, b) {
     if (!a || !b)
         return null;

@@ -1,9 +1,9 @@
-import type { WaAbPropName } from '../../abprops-spec';
-import type { WriteBehindPersistence } from '../persistence/WriteBehindPersistence';
-import type { WaClientEventMap } from '../types';
-import type { Logger } from '../../infra/log/types';
-import type { WaMediaTransferClient } from '../../media/transfer/WaMediaTransferClient';
-import { type Proto } from '../../proto';
+import type { WaAbPropName } from '../../abprops-spec.js';
+import type { WriteBehindPersistence } from './WriteBehindPersistence.js';
+import type { WaClientEventMap } from '../types.js';
+import type { Logger } from '../../infra/log/types.js';
+import type { WaMediaTransferClient } from '../../media/transfer/WaMediaTransferClient.js';
+import { type Proto } from '../../proto.js';
 export interface WaGroupHistoryBundleInput {
     /** The `messageHistoryBundle` payload carried by the incoming message. */
     readonly bundle: Proto.Message.IMessageHistoryBundle;

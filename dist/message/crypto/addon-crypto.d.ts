@@ -1,8 +1,8 @@
-import type { WaAddonKind } from '../../client/types';
-import { WA_USE_CASE_SECRET_MODIFICATION_TYPES } from '../crypto/use-case-secret';
-import { type Proto } from '../../proto';
-import type { WaMessageSecretEntry, WaMessageSecretStore } from '../../store/contracts/message-secret.store';
-import type { WaMessageStore } from '../../store/contracts/message.store';
+import type { WaAddonKind } from '../../client/types.js';
+import { WA_USE_CASE_SECRET_MODIFICATION_TYPES } from './use-case-secret.js';
+import { type Proto } from '../../proto.js';
+import type { WaMessageSecretEntry, WaMessageSecretStore } from '../../store/contracts/message-secret.store.js';
+import type { WaMessageStore } from '../../store/contracts/message.store.js';
 type WaAddonBytes = Uint8Array | ArrayBuffer | ArrayBufferView;
 type ModificationType = (typeof WA_USE_CASE_SECRET_MODIFICATION_TYPES)[keyof typeof WA_USE_CASE_SECRET_MODIFICATION_TYPES];
 /** Returns `true` when an addon kind binds its AES-GCM ciphertext to additional data (polls + event responses). */

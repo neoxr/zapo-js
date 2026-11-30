@@ -1,12 +1,12 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.WaTrustedContactTokenCoordinator = void 0;
-const cs_token_1 = require("../tokens/cs-token");
-const tc_token_1 = require("../tokens/tc-token");
-const PromiseDedup_1 = require("../../infra/perf/PromiseDedup");
-const privacy_token_1 = require("../../protocol/privacy-token");
-const privacy_token_2 = require("../../transport/node/builders/privacy-token");
-const primitives_1 = require("../../util/primitives");
+const cs_token_1 = require("../tokens/cs-token.js");
+const tc_token_1 = require("../tokens/tc-token.js");
+const PromiseDedup_1 = require("../../infra/perf/PromiseDedup.js");
+const privacy_token_1 = require("../../protocol/privacy-token.js");
+const privacy_token_2 = require("../../transport/node/builders/privacy-token.js");
+const primitives_1 = require("../../util/primitives.js");
 const NCT_SALT_SENTINEL_JID = '__nct_salt__';
 class WaTrustedContactTokenCoordinator {
     constructor(options) {

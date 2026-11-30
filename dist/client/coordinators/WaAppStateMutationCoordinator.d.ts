@@ -1,21 +1,22 @@
-import type { WaAppStateSyncClient } from '../../appstate/sync/WaAppStateSyncClient';
-import type { WaAppStateSyncOptions, WaAppStateSyncResult } from '../../appstate/types';
-import { type DataForKey, type WaAppstateActionKey, type WaAppstateIndexArgs } from '../../appstate-spec';
-import type { WaAppStateMessageKey, WaAppStateMutationEvent, WaClearChatOptions, WaDeleteChatOptions, WaDeleteMessageForMeOptions } from '../types';
-import type { Logger } from '../../infra/log/types';
-import type { WaMediaTransferClient } from '../../media/transfer/WaMediaTransferClient';
-import { proto, type Proto } from '../../proto';
-import type { WaStoredContactRecord } from '../../store/contracts/contact.store';
-import type { WaMessageStore } from '../../store/contracts/message.store';
-import type { ServerClock } from '../../util/clock';
+import type { WaAppStateSyncClient } from '../../appstate/sync/WaAppStateSyncClient.js';
+import type { WaAppStateSyncOptions, WaAppStateSyncResult } from '../../appstate/types.js';
+import { type DataForKey, type WaAppstateActionKey, type WaAppstateIndexArgs, type WaAppstateLegacyIndexArgs } from '../../appstate-spec.js';
+import type { WaAppStateMessageKey, WaAppStateMutationEvent, WaClearChatOptions, WaDeleteChatOptions, WaDeleteMessageForMeOptions } from '../types.js';
+import type { Logger } from '../../infra/log/types.js';
+import type { WaMediaTransferClient } from '../../media/transfer/WaMediaTransferClient.js';
+import { proto, type Proto } from '../../proto.js';
+import type { WaStoredContactRecord } from '../../store/contracts/contact.store.js';
+import type { WaMessageStore } from '../../store/contracts/message.store.js';
+import type { ServerClock } from '../../util/clock.js';
 type StatusDistributionMode = Proto.SyncActionValue.StatusPrivacyAction.StatusDistributionMode;
 type StatusDistributionModeKey = keyof typeof proto.SyncActionValue.StatusPrivacyAction.StatusDistributionMode;
+type IndexArgsInputFor<K extends WaAppstateActionKey> = WaAppstateIndexArgs<K> | (unknown extends WaAppstateLegacyIndexArgs<K> ? never : WaAppstateLegacyIndexArgs<K>);
 type SetMutationInputFor<K extends WaAppstateActionKey> = K extends K ? {
     readonly schema: K;
-} & WaAppstateIndexArgs<K> & Partial<DataForKey<K>> : never;
+} & IndexArgsInputFor<K> & Partial<DataForKey<K>> : never;
 type RemoveMutationInputFor<K extends WaAppstateActionKey> = K extends K ? {
     readonly schema: K;
-} & WaAppstateIndexArgs<K> : never;
+} & IndexArgsInputFor<K> : never;
 export interface WaSetMutationInputMap {
     readonly _: SetMutationInputFor<WaAppstateActionKey>;
 }
@@ -203,14 +204,17 @@ export declare class WaAppStateMutationCoordinator {
      * await client.chat.set({
      *     schema: 'Contact',
      *     id: '5511999999999@s.whatsapp.net',
-     *     contactAction: { fullName: 'Maria Silva', firstName: 'Maria' }
+     *     fullName: 'Maria Silva',
+     *     firstName: 'Maria'
      * })
      *
      * // Create a chat label (color is a server-side palette index)
      * await client.chat.set({
      *     schema: 'LabelEdit',
-     *     id: 'label-1',
-     *     labelEditAction: { name: 'Pendente', color: 0, isActive: true }
+     *     labelId: 'label-1',
+     *     name: 'Pendente',
+     *     color: 0,
+     *     isActive: true
      * })
      *
      * // Apply that label to a chat
@@ -218,14 +222,15 @@ export declare class WaAppStateMutationCoordinator {
      *     schema: 'LabelJid',
      *     labelId: 'label-1',
      *     chatJid: '5511999999999@s.whatsapp.net',
-     *     labelAssociationAction: { labeled: true }
+     *     labeled: true
      * })
      *
      * // Save a business quick reply
      * await client.chat.set({
      *     schema: 'QuickReply',
      *     id: 'qr-greeting',
-     *     quickReplyAction: { shortcut: '/oi', message: 'Olá! Tudo bem?' }
+     *     shortcut: '/oi',
+     *     message: 'Olá! Tudo bem?'
      * })
      * ```
      */

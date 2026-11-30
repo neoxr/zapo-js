@@ -7,7 +7,7 @@ exports.toProxyDispatcher = toProxyDispatcher;
 exports.toProxyAgent = toProxyAgent;
 exports.toTcpProxyEndpoint = toTcpProxyEndpoint;
 exports.assertTcpProxySupported = assertTcpProxySupported;
-const bytes_1 = require("../util/bytes");
+const bytes_1 = require("../util/bytes.js");
 /** Type guard for an undici-style proxy dispatcher (has `dispatch` method). */
 function isProxyDispatcher(value) {
     return (typeof value === 'object' &&

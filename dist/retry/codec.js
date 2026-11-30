@@ -2,7 +2,7 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.encodeRetryReplayPayload = encodeRetryReplayPayload;
 exports.decodeRetryReplayPayload = decodeRetryReplayPayload;
-const bytes_1 = require("../util/bytes");
+const bytes_1 = require("../util/bytes.js");
 const RETRY_PAYLOAD_CODEC_MAGIC = 0x5a;
 const RETRY_PAYLOAD_CODEC_VERSION = 1;
 const RETRY_PAYLOAD_MODE = Object.freeze({

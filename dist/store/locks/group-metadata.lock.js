@@ -1,8 +1,8 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.withGroupMetadataLock = withGroupMetadataLock;
-const SharedExclusiveGate_1 = require("../../infra/perf/SharedExclusiveGate");
-const StoreLock_1 = require("../../infra/perf/StoreLock");
+const SharedExclusiveGate_1 = require("../../infra/perf/SharedExclusiveGate.js");
+const StoreLock_1 = require("../../infra/perf/StoreLock.js");
 const WA_GROUP_METADATA_CLEAR_KEY = 'group-metadata:clear';
 const WA_GROUP_METADATA_CLEANUP_KEY = 'group-metadata:cleanup';
 function withGroupMetadataLock(store) {

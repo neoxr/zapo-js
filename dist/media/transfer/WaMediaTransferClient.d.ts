@@ -1,5 +1,5 @@
 import type { Readable } from 'node:stream';
-import type { MediaCryptoType, WaMediaReadableDecryptionResult, WaMediaTransferClientOptions } from '../types';
+import type { MediaCryptoType, WaMediaReadableDecryptionResult, WaMediaTransferClientOptions } from '../types.js';
 interface StreamDownloadRequest {
     readonly url?: string;
     readonly directPath?: string;

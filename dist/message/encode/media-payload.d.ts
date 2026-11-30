@@ -1,5 +1,5 @@
-import type { MediaCryptoType } from '../../media/types';
-import type { Proto } from '../../proto';
+import type { MediaCryptoType } from '../../media/types.js';
+import type { Proto } from '../../proto.js';
 /**
  * Decrypted media metadata pulled out of a message, carrying everything a CDN
  * download needs (see `downloadMediaMessage`). Binary fields are raw

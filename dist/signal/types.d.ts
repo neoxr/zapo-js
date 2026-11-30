@@ -1,5 +1,5 @@
-import type { SignalKeyPair } from '../crypto/curves/types';
-import type { Proto } from '../proto';
+import type { SignalKeyPair } from '../crypto/curves/types.js';
+import type { Proto } from '../proto.js';
 export interface RegistrationInfo {
     readonly registrationId: number;
     readonly identityKeyPair: SignalKeyPair;

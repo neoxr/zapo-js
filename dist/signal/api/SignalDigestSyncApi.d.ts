@@ -1,8 +1,8 @@
-import type { Logger } from '../../infra/log/types';
-import type { RegistrationInfo, SignedPreKeyRecord } from '../types';
-import type { WaPreKeyStore } from '../../store/contracts/pre-key.store';
-import type { WaSignalStore } from '../../store/contracts/signal.store';
-import type { BinaryNode } from '../../transport/types';
+import type { Logger } from '../../infra/log/types.js';
+import type { RegistrationInfo, SignedPreKeyRecord } from '../types.js';
+import type { WaPreKeyStore } from '../../store/contracts/pre-key.store.js';
+import type { WaSignalStore } from '../../store/contracts/signal.store.js';
+import type { BinaryNode } from '../../transport/types.js';
 interface SignalDigestSyncApiOptions {
     readonly logger: Logger;
     readonly query: (node: BinaryNode, timeoutMs?: number) => Promise<BinaryNode>;

@@ -1,4 +1,4 @@
-import type { BinaryNode } from '../../types';
+import type { BinaryNode } from '../../types.js';
 export declare function buildAccountDevicesSyncIq(userJids: readonly string[], sid: string): BinaryNode;
 export declare function buildAccountPictureSyncIq(meJid: string): BinaryNode;
 export declare function buildAccountBlocklistSyncIq(): BinaryNode;

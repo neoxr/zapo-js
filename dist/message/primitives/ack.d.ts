@@ -1,4 +1,4 @@
-import type { BinaryNode } from '../../transport/types';
+import type { BinaryNode } from '../../transport/types.js';
 export declare function isAckOrReceiptNode(node: BinaryNode): boolean;
 export declare function isNegativeAckNode(node: BinaryNode): boolean;
 export declare function isRetryableNegativeAck(node: BinaryNode): boolean;

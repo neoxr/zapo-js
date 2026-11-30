@@ -2,8 +2,8 @@ import { toSerializedPubKey } from '../../crypto/core/keys.js';
 import { PromiseDedup } from '../../infra/perf/PromiseDedup.js';
 import { WA_DEFAULTS, WA_IQ_TYPES, WA_NODE_TAGS, WA_XMLNS } from '../../protocol/constants.js';
 import { canonicalizeSignalJid, parseSignalAddressFromJid } from '../../protocol/jid.js';
-import { decodeExactLength, parseUint } from '../api/codec.js';
-import { SIGNAL_KEY_BUNDLE_TYPE_LENGTH, SIGNAL_KEY_DATA_LENGTH } from '../api/constants.js';
+import { decodeExactLength, parseUint } from './codec.js';
+import { SIGNAL_KEY_BUNDLE_TYPE_LENGTH, SIGNAL_KEY_DATA_LENGTH } from './constants.js';
 import { findNodeChild, getNodeChildrenByTag } from '../../transport/node/helpers.js';
 import { assertIqResult } from '../../transport/node/query.js';
 /**

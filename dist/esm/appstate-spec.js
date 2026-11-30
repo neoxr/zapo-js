@@ -13,6 +13,14 @@ export function getAppstateSchemaByActionName(actionName) {
     }
     return { key, schema: RAW_WA_APPSTATE_SCHEMAS[key] };
 }
+/**
+ * Index args the spec renamed, per schema: legacy name → current name. The
+ * legacy name is still accepted by `chat.set`/`chat.remove` and set on events.
+ */
+export const WA_APPSTATE_LEGACY_INDEX_ARGS = Object.freeze({
+    LabelEdit: Object.freeze({ id: 'labelId' }),
+    BusinessBroadcastCampaign: Object.freeze({ campaign: 'campaignId' })
+});
 export function resolveEnumObject(protoEnumPath) {
     const segments = protoEnumPath.split('.');
     let cursor = proto.SyncActionValue;
@@ -46,6 +54,7 @@ export function decodeEnumValue(protoEnumPath, value) {
     }
     return null;
 }
+/** Decodes index parts into a fresh args object, or `null` when they do not fit `schema`. */
 export function decodeIndexArgsFromSchema(schema, parts) {
     if (parts.length !== schema.indexParts.length) {
         return null;

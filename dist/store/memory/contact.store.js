@@ -1,9 +1,9 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.WaContactMemoryStore = void 0;
-const jid_1 = require("../../protocol/jid");
-const coercion_1 = require("../../util/coercion");
-const collections_1 = require("../../util/collections");
+const jid_1 = require("../../protocol/jid.js");
+const coercion_1 = require("../../util/coercion.js");
+const collections_1 = require("../../util/collections.js");
 const DEFAULT_CONTACT_MEMORY_STORE_LIMITS = Object.freeze({
     contacts: 20000
 });

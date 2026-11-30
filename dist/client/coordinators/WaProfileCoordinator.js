@@ -1,17 +1,17 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.createProfileCoordinator = createProfileCoordinator;
-const jid_1 = require("../../protocol/jid");
-const nodes_1 = require("../../protocol/nodes");
-const username_1 = require("../../protocol/username");
-const profile_1 = require("../../transport/node/builders/profile");
-const usync_1 = require("../../transport/node/builders/usync");
-const helpers_1 = require("../../transport/node/helpers");
-const client_1 = require("../../transport/node/mex/client");
-const query_1 = require("../../transport/node/query");
-const usync_2 = require("../../transport/node/usync");
-const coercion_1 = require("../../util/coercion");
-const primitives_1 = require("../../util/primitives");
+const jid_1 = require("../../protocol/jid.js");
+const nodes_1 = require("../../protocol/nodes.js");
+const username_1 = require("../../protocol/username.js");
+const profile_1 = require("../../transport/node/builders/profile.js");
+const usync_1 = require("../../transport/node/builders/usync.js");
+const helpers_1 = require("../../transport/node/helpers.js");
+const client_1 = require("../../transport/node/mex/client.js");
+const query_1 = require("../../transport/node/query.js");
+const usync_2 = require("../../transport/node/usync.js");
+const coercion_1 = require("../../util/coercion.js");
+const primitives_1 = require("../../util/primitives.js");
 function parseProfilePicture(result) {
     const pictureNode = (0, helpers_1.findNodeChild)(result, nodes_1.WA_NODE_TAGS.PICTURE);
     if (!pictureNode) {
@@ -206,9 +206,6 @@ function parseOwnUsernameMexResponse(data) {
 function isMexSetUsernameSuccess(data) {
     return data?.xwa2_username_set?.result === 'SUCCESS';
 }
-function parseAboutStatusMexResponse(data) {
-    return data?.xwa2_users_updates_since?.[0]?.updates?.[0]?.text ?? null;
-}
 function parseUsernameAvailabilityMexResponse(data) {
     const check = data?.xwa2_username_check;
     const suggestions = (Array.isArray(check?.suggestions) ? check.suggestions : []).filter((s) => typeof s === 'string');
@@ -243,6 +240,22 @@ function buildTextStatusMutationInput(input) {
 /** Builds a {@link WaProfileCoordinator} from its IQ/MEX/SID dependencies. */
 function createProfileCoordinator(options) {
     const { queryWithContext, generateSid, mexSocket, queryLidsByPhoneJids, mutations, applyOwnPushName, resolvePrivacyTokenNode, logger } = options;
+    const getStatus = async (jid) => {
+        const sid = await generateSid();
+        const queryNodes = (0, profile_1.buildGetStatusUsyncQueryNodes)();
+        const privacyTokenNode = await resolvePrivacyTokenNode(jid);
+        const usyncNode = (0, usync_1.buildUsyncIq)({
+            sid,
+            queryProtocolNodes: [queryNodes[1]],
+            users: [{ jid, ...(privacyTokenNode ? { content: [privacyTokenNode] } : {}) }]
+        });
+        const result = await queryWithContext('profile.getStatus', usyncNode, undefined, {
+            jid
+        });
+        (0, query_1.assertIqResult)(result, 'profile.getStatus');
+        (0, usync_2.logUsyncProtocolErrors)((0, usync_1.parseUsyncResultEnvelope)(result), logger, 'profile.getStatus');
+        return parseUsyncStatus(result);
+    };
     return {
         getProfilePicture: async (jid, type, existingId) => {
             const privacyTokenNode = (await resolvePrivacyTokenNode(jid)) ?? undefined;
@@ -270,22 +283,7 @@ function createProfileCoordinator(options) {
             });
             (0, query_1.assertIqResult)(result, 'profile.deletePicture');
         },
-        getStatus: async (jid) => {
-            const sid = await generateSid();
-            const queryNodes = (0, profile_1.buildGetStatusUsyncQueryNodes)();
-            const privacyTokenNode = await resolvePrivacyTokenNode(jid);
-            const usyncNode = (0, usync_1.buildUsyncIq)({
-                sid,
-                queryProtocolNodes: [queryNodes[1]],
-                users: [{ jid, ...(privacyTokenNode ? { content: [privacyTokenNode] } : {}) }]
-            });
-            const result = await queryWithContext('profile.getStatus', usyncNode, undefined, {
-                jid
-            });
-            (0, query_1.assertIqResult)(result, 'profile.getStatus');
-            (0, usync_2.logUsyncProtocolErrors)((0, usync_1.parseUsyncResultEnvelope)(result), logger, 'profile.getStatus');
-            return parseUsyncStatus(result);
-        },
+        getStatus,
         setStatus: async (text) => {
             const node = (0, profile_1.buildSetStatusIq)(text);
             const result = await queryWithContext('profile.setStatus', node, undefined, undefined, {
@@ -439,12 +437,7 @@ function createProfileCoordinator(options) {
             const data = await (0, client_1.runMexQuery)(mexSocket, 'SetUsername', {});
             return isMexSetUsernameSuccess(data);
         },
-        getAboutStatus: async (jid) => {
-            const data = await (0, client_1.runMexQuery)(mexSocket, 'FetchAboutStatus', {
-                user: { user_id: (0, jid_1.parseJidFull)(jid).address.user }
-            });
-            return parseAboutStatusMexResponse(data);
-        },
+        getAboutStatus: async (jid) => (await getStatus((0, jid_1.toUserJid)(jid, { canonicalizeSignalServer: true }))).status || null,
         checkUsernameAvailability: async (username) => {
             const data = await (0, client_1.runMexQuery)(mexSocket, 'UsernameAvailability', {
                 input: username

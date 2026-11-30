@@ -1,4 +1,4 @@
-import { type SignalKeyPair } from '../curves/types';
+import { type SignalKeyPair } from './types.js';
 /**
  * Applies the standard curve25519 scalar clamping in place and returns the
  * same buffer for chaining. Throws on non-32-byte inputs.

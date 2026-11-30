@@ -1,4 +1,4 @@
-import { WaNoiseSocket } from '../noise/WaNoiseSocket';
+import { WaNoiseSocket } from './WaNoiseSocket.js';
 /**
  * Implements the Noise XX-style handshake state used by WaComms: tracks the
  * handshake hash, chaining key, derived cipher key, and nonce counter. Calls

@@ -1,14 +1,15 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.WaIncomingNodeCoordinator = void 0;
-const chatstate_1 = require("../events/chatstate");
-const incoming_1 = require("../events/incoming");
-const offline_1 = require("../events/offline");
-const presence_1 = require("../events/presence");
-const constants_1 = require("../../protocol/constants");
-const helpers_1 = require("../../transport/node/helpers");
-const parse_1 = require("../../transport/stream/parse");
-const primitives_1 = require("../../util/primitives");
+const chatstate_1 = require("../events/chatstate.js");
+const incoming_1 = require("../events/incoming.js");
+const offline_1 = require("../events/offline.js");
+const presence_1 = require("../events/presence.js");
+const constants_1 = require("../../protocol/constants.js");
+const jid_1 = require("../../protocol/jid.js");
+const helpers_1 = require("../../transport/node/helpers.js");
+const parse_1 = require("../../transport/stream/parse.js");
+const primitives_1 = require("../../util/primitives.js");
 const INFO_BULLETIN_CHILD_TAGS = new Set([
     'offline',
     'offline_preview',
@@ -247,10 +248,12 @@ class WaIncomingNodeCoordinator {
             handler: runtime.handleIncomingMessageNode
         });
         this.registerIncomingHandler({
-            tag: 'status',
+            tag: constants_1.WA_NODE_TAGS.STATUS,
+            // eslint-disable-next-line @typescript-eslint/require-await
             handler: async (node) => {
-                const hasEncryptedContent = Array.isArray(node.content) && node.content.some(child => child.tag === constants_1.WA_MESSAGE_TAGS.ENC);
-                if (!node.attrs.from?.endsWith('@g.us') || !hasEncryptedContent) {
+                const hasEncryptedContent = Array.isArray(node.content) &&
+                    node.content.some((child) => child.tag === constants_1.WA_MESSAGE_TAGS.ENC);
+                if (!node.attrs.from || !(0, jid_1.isGroupJid)(node.attrs.from) || !hasEncryptedContent) {
                     return false;
                 }
                 return runtime.handleIncomingMessageNode(node);

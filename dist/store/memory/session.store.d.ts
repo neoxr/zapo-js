@@ -1,5 +1,5 @@
-import type { SignalAddress, SignalSessionRecord } from '../../signal/types';
-import type { WaSessionStore as WaSessionStoreContract } from '../contracts/session.store';
+import type { SignalAddress, SignalSessionRecord } from '../../signal/types.js';
+import type { WaSessionStore as WaSessionStoreContract } from '../contracts/session.store.js';
 export interface WaSessionMemoryStoreOptions {
     readonly maxSessions?: number;
 }

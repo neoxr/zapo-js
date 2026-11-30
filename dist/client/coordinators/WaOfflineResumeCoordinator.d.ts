@@ -1,6 +1,6 @@
-import type { WaOfflineResumeEvent } from '../types';
-import type { Logger } from '../../infra/log/types';
-import type { BinaryNode } from '../../transport/types';
+import type { WaOfflineResumeEvent } from '../types.js';
+import type { Logger } from '../../infra/log/types.js';
+import type { BinaryNode } from '../../transport/types.js';
 interface WaOfflineResumeRuntime {
     readonly sendNode: (node: BinaryNode) => Promise<void>;
     readonly emitOfflineResume: (event: WaOfflineResumeEvent) => void;

@@ -4,7 +4,7 @@ exports.toSerializedPubKey = toSerializedPubKey;
 exports.toRawPubKey = toRawPubKey;
 exports.prependVersion = prependVersion;
 exports.readVersionedContent = readVersionedContent;
-const bytes_1 = require("../../util/bytes");
+const bytes_1 = require("../../util/bytes.js");
 const SERIALIZED_PUB_KEY_PREFIX = 5;
 /**
  * Converts a 32-byte raw public key to 33-byte serialized format (with 0x05 prefix)

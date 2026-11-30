@@ -1,6 +1,6 @@
 import { WA_DEFAULTS, WA_IQ_TYPES, WA_NODE_TAGS, WA_USYNC_CONTEXTS, WA_USYNC_DEFAULTS, WA_USYNC_MODES, WA_XMLNS } from '../../../protocol/constants.js';
-import { findNodeChild, getNodeChildrenByTag } from '../../node/helpers.js';
-import { buildIqNode } from '../../node/query.js';
+import { findNodeChild, getNodeChildrenByTag } from '../helpers.js';
+import { buildIqNode } from '../query.js';
 import { parseOptionalInt } from '../../../util/primitives.js';
 export function buildUsyncUserNode(input) {
     return {

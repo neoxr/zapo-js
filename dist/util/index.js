@@ -1,9 +1,9 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.isBunRuntime = exports.toSafeNumber = exports.toError = exports.setBoundedMapEntry = exports.normalizeQueryLimit = exports.tryAsNumber = exports.toBoolOrUndef = exports.resolvePositive = exports.resolveOptionalPositive = exports.asString = exports.asOptionalString = exports.asOptionalNumber = exports.asOptionalBytes = exports.asNumber = exports.asBytes = exports.uint8TimingSafeEqual = exports.uint8Equal = exports.toBytesView = exports.TEXT_ENCODER = exports.TEXT_DECODER = exports.hexToBytes = exports.EMPTY_BYTES = exports.decodeBase64Url = exports.concatBytes = exports.bytesToHex = exports.bytesToBase64UrlSafe = exports.bytesToBase64 = exports.base64ToBytes = exports.delay = void 0;
-var async_1 = require("./async");
+var async_1 = require("./async.js");
 Object.defineProperty(exports, "delay", { enumerable: true, get: function () { return async_1.delay; } });
-var bytes_1 = require("./bytes");
+var bytes_1 = require("./bytes.js");
 Object.defineProperty(exports, "base64ToBytes", { enumerable: true, get: function () { return bytes_1.base64ToBytes; } });
 Object.defineProperty(exports, "bytesToBase64", { enumerable: true, get: function () { return bytes_1.bytesToBase64; } });
 Object.defineProperty(exports, "bytesToBase64UrlSafe", { enumerable: true, get: function () { return bytes_1.bytesToBase64UrlSafe; } });
@@ -17,7 +17,7 @@ Object.defineProperty(exports, "TEXT_ENCODER", { enumerable: true, get: function
 Object.defineProperty(exports, "toBytesView", { enumerable: true, get: function () { return bytes_1.toBytesView; } });
 Object.defineProperty(exports, "uint8Equal", { enumerable: true, get: function () { return bytes_1.uint8Equal; } });
 Object.defineProperty(exports, "uint8TimingSafeEqual", { enumerable: true, get: function () { return bytes_1.uint8TimingSafeEqual; } });
-var coercion_1 = require("./coercion");
+var coercion_1 = require("./coercion.js");
 Object.defineProperty(exports, "asBytes", { enumerable: true, get: function () { return coercion_1.asBytes; } });
 Object.defineProperty(exports, "asNumber", { enumerable: true, get: function () { return coercion_1.asNumber; } });
 Object.defineProperty(exports, "asOptionalBytes", { enumerable: true, get: function () { return coercion_1.asOptionalBytes; } });
@@ -28,11 +28,11 @@ Object.defineProperty(exports, "resolveOptionalPositive", { enumerable: true, ge
 Object.defineProperty(exports, "resolvePositive", { enumerable: true, get: function () { return coercion_1.resolvePositive; } });
 Object.defineProperty(exports, "toBoolOrUndef", { enumerable: true, get: function () { return coercion_1.toBoolOrUndef; } });
 Object.defineProperty(exports, "tryAsNumber", { enumerable: true, get: function () { return coercion_1.tryAsNumber; } });
-var collections_1 = require("./collections");
+var collections_1 = require("./collections.js");
 Object.defineProperty(exports, "normalizeQueryLimit", { enumerable: true, get: function () { return collections_1.normalizeQueryLimit; } });
 Object.defineProperty(exports, "setBoundedMapEntry", { enumerable: true, get: function () { return collections_1.setBoundedMapEntry; } });
-var primitives_1 = require("./primitives");
+var primitives_1 = require("./primitives.js");
 Object.defineProperty(exports, "toError", { enumerable: true, get: function () { return primitives_1.toError; } });
 Object.defineProperty(exports, "toSafeNumber", { enumerable: true, get: function () { return primitives_1.toSafeNumber; } });
-var runtime_1 = require("./runtime");
+var runtime_1 = require("./runtime.js");
 Object.defineProperty(exports, "isBunRuntime", { enumerable: true, get: function () { return runtime_1.isBunRuntime; } });

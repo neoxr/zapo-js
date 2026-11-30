@@ -1,8 +1,8 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.WaMessageSecretMemoryStore = void 0;
-const coercion_1 = require("../../util/coercion");
-const collections_1 = require("../../util/collections");
+const coercion_1 = require("../../util/coercion.js");
+const collections_1 = require("../../util/collections.js");
 const DEFAULTS = Object.freeze({
     ttlMs: 30 * 60 * 1000,
     maxSecrets: 10000

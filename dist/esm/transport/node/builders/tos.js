@@ -1,6 +1,6 @@
 import { WA_DEFAULTS } from '../../../protocol/defaults.js';
 import { WA_IQ_TYPES, WA_XMLNS } from '../../../protocol/nodes.js';
-import { buildIqNode } from '../../node/query.js';
+import { buildIqNode } from '../query.js';
 import { parseOptionalInt } from '../../../util/primitives.js';
 function noticeNodes(noticeIds) {
     return noticeIds.map((id) => ({

@@ -1,6 +1,6 @@
-import type { Logger } from '../../infra/log/types';
-import type { BinaryNode } from '../types';
-import type { WaComms } from '../WaComms';
+import type { Logger } from '../../infra/log/types.js';
+import type { BinaryNode } from '../types.js';
+import type { WaComms } from '../WaComms.js';
 interface WaKeepAliveOptions {
     readonly logger: Logger;
     readonly nodeOrchestrator: {

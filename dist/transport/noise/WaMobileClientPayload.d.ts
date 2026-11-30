@@ -1,4 +1,4 @@
-import { type Proto } from '../../proto';
+import { type Proto } from '../../proto.js';
 /**
  * Distribution channel advertised by an iOS login (`UserAgent.distributionChannel`).
  * iOS-only – Android leaves the field unset. `appstore` is the normal

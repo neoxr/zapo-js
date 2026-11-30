@@ -1,4 +1,4 @@
-import type { BinaryNode } from '../../transport/types';
+import type { BinaryNode } from '../../transport/types.js';
 export declare function decodeExactLength(value: BinaryNode['content'], field: string, expectedLength: number): Uint8Array;
 export declare function parseUint(bytes: Uint8Array, field: string): number;
 export interface ParsedSignalKeyBundleNode {

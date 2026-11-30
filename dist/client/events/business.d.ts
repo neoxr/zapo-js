@@ -1,5 +1,5 @@
-import type { WaBusinessEvent, WaBusinessProfileResult, WaIncomingUnhandledStanzaEvent, WaVerifiedNameResult } from '../types';
-import type { BinaryNode } from '../../transport/types';
+import type { WaBusinessEvent, WaBusinessProfileResult, WaIncomingUnhandledStanzaEvent, WaVerifiedNameResult } from '../types.js';
+import type { BinaryNode } from '../../transport/types.js';
 interface WaParseBusinessNotificationResult {
     readonly events: readonly WaBusinessEvent[];
     readonly unhandled: readonly WaIncomingUnhandledStanzaEvent[];

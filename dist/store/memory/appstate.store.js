@@ -1,11 +1,11 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.WaAppStateMemoryStore = void 0;
-const constants_1 = require("../../appstate/constants");
-const utils_1 = require("../../appstate/utils");
-const bytes_1 = require("../../util/bytes");
-const coercion_1 = require("../../util/coercion");
-const collections_1 = require("../../util/collections");
+const constants_1 = require("../../appstate/constants.js");
+const utils_1 = require("../../appstate/utils.js");
+const bytes_1 = require("../../util/bytes.js");
+const coercion_1 = require("../../util/coercion.js");
+const collections_1 = require("../../util/collections.js");
 const DEFAULT_APPSTATE_MEMORY_STORE_LIMITS = Object.freeze({
     syncKeys: 4096,
     collectionEntries: 50000

@@ -1,4 +1,4 @@
-import { proto } from '../proto';
+import { proto } from '../proto.js';
 export declare const WA_BOT_MSG_EDIT_TYPES: Readonly<{
     readonly FIRST: "first";
     readonly INNER: "inner";

@@ -1,5 +1,5 @@
-import type { BinaryNode } from '../../transport/types';
-export { buildMissingPreKeysFetchIq, buildPreKeyUploadIq, buildSignedPreKeyRotateIq } from '../../transport/node/builders/prekeys';
+import type { BinaryNode } from '../../transport/types.js';
+export { buildMissingPreKeysFetchIq, buildPreKeyUploadIq, buildSignedPreKeyRotateIq } from '../../transport/node/builders/prekeys.js';
 /**
  * Extracts the numeric error code and text from a failed `prekey` upload IQ
  * response. Use after a non-success status to decide whether to retry.

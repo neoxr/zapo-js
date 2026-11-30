@@ -2,7 +2,7 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.WaStreamableScanner = void 0;
 exports.scanStreamable = scanStreamable;
-const constants_1 = require("./constants");
+const constants_1 = require("./constants.js");
 const BOX_HEADER_SIZE = 8;
 const LARGE_BOX_HEADER_SIZE = 16;
 const LARGE_BOX_SIZE_MARKER = 1;

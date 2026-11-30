@@ -1,8 +1,8 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.parseAbPropsIqResult = parseAbPropsIqResult;
-const helpers_1 = require("../../transport/node/helpers");
-const primitives_1 = require("../../util/primitives");
+const helpers_1 = require("../../transport/node/helpers.js");
+const primitives_1 = require("../../util/primitives.js");
 function parseAbPropsIqResult(node) {
     const propsNode = (0, helpers_1.findNodeChild)(node, 'props');
     if (!propsNode) {

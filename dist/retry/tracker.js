@@ -1,10 +1,10 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.createOutboundRetryTracker = createOutboundRetryTracker;
-const jid_1 = require("../protocol/jid");
-const codec_1 = require("./codec");
-const constants_1 = require("./constants");
-const primitives_1 = require("../util/primitives");
+const jid_1 = require("../protocol/jid.js");
+const codec_1 = require("./codec.js");
+const constants_1 = require("./constants.js");
+const primitives_1 = require("../util/primitives.js");
 /** Builds an {@link OutboundRetryTracker} backed by a {@link WaRetryStore}. */
 function createOutboundRetryTracker(options) {
     const { retryStore, logger } = options;

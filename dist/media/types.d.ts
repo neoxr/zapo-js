@@ -1,8 +1,8 @@
 import type { Readable } from 'node:stream';
-import type { Logger } from '../infra/log/types';
-import type { WaProxyAgent } from '../transport/types';
+import type { Logger } from '../infra/log/types.js';
+import type { WaProxyAgent } from '../transport/types.js';
 export type MediaKind = 'image' | 'video' | 'audio' | 'document' | 'sticker' | 'ptv';
-export type MediaCryptoType = MediaKind | 'ptt' | 'gif' | 'history' | 'group-history' | 'md-app-state' | 'md-msg-hist' | 'xma-image' | 'sticker-pack' | 'thumbnail-sticker-pack' | 'thumbnail-link';
+export type MediaCryptoType = MediaKind | 'ptt' | 'gif' | 'history' | 'group-history' | 'md-app-state' | 'md-msg-hist' | 'xma-image' | 'sticker-pack' | 'thumbnail-sticker-pack' | 'thumbnail-link' | 'chat-wallpaper-image';
 export interface WaMediaConnHost {
     readonly hostname: string;
     readonly isFallback: boolean;

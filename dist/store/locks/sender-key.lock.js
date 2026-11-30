@@ -1,9 +1,9 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.withSenderKeyLock = withSenderKeyLock;
-const SharedExclusiveGate_1 = require("../../infra/perf/SharedExclusiveGate");
-const StoreLock_1 = require("../../infra/perf/StoreLock");
-const jid_1 = require("../../protocol/jid");
+const SharedExclusiveGate_1 = require("../../infra/perf/SharedExclusiveGate.js");
+const StoreLock_1 = require("../../infra/perf/StoreLock.js");
+const jid_1 = require("../../protocol/jid.js");
 const WA_SENDER_KEY_CLEAR_KEY = 'senderKey:clear';
 function senderKeyLockKey(groupId, sender) {
     return `senderKey:${groupId}:${(0, jid_1.signalAddressKey)(sender)}`;

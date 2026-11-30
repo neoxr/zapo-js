@@ -1,7 +1,7 @@
-import type { WaSendContextInfo } from '../../message/context-info';
-import type { WaMessagePublishResult } from '../../message/types';
-import type { WaMexOperationResponses } from '../../mex';
-import type { WA_NEWSLETTER_VIEW_ROLES, WaNewsletterRole, WaNewsletterStateType } from '../../protocol/newsletter';
+import type { WaSendContextInfo } from '../../message/context-info.js';
+import type { WaMessagePublishResult } from '../../message/types.js';
+import type { WaMexOperationResponses } from '../../mex.js';
+import type { WA_NEWSLETTER_VIEW_ROLES, WaNewsletterRole, WaNewsletterStateType } from '../../protocol/newsletter.js';
 export type WaNewsletterCapability = NonNullable<NonNullable<WaMexOperationResponses['FetchNewsletterAdminCapabilities']['xwa2_newsletter_admin']>['capabilities']>[number];
 export interface WaNewsletterPicture {
     readonly url?: string;
@@ -34,11 +34,15 @@ export interface WaNewsletterFetchOptions {
     readonly viewRole?: keyof typeof WA_NEWSLETTER_VIEW_ROLES;
 }
 export interface WaNewsletterInsightMetricRequest {
-    readonly id: number;
+    /** Sent as a string on the wire; numbers are stringified. */
+    readonly id: number | string;
+    /** `FOLLOWER`, `FOLLOWS`, `NET_FOLLOWS` or `UNFOLLOWS`. */
     readonly type: string;
     readonly group_by?: {
         readonly number_of_days?: number;
+        readonly country?: boolean;
     };
+    readonly limit?: number;
 }
 export interface WaNewsletterDirectorySearchOptions {
     readonly searchText?: string;

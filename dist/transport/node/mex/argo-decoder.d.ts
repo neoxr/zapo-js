@@ -1,4 +1,4 @@
-import { type WaArgoWire } from '../../node/mex/argo-wire';
+import { type WaArgoWire } from './argo-wire.js';
 export interface WaMexArgoErrorLocation {
     readonly line: number;
     readonly column: number;

@@ -1,4 +1,4 @@
-import type { BinaryNode } from '../../types';
+import type { BinaryNode } from '../../types.js';
 interface NewsletterMessageBaseInput {
     readonly to: string;
     readonly additionalAttributes?: Readonly<Record<string, string>>;

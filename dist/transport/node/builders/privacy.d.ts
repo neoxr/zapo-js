@@ -1,5 +1,5 @@
-import { type WaPrivacyCategory, type WaPrivacyListAction, type WaPrivacyValue } from '../../../protocol/privacy';
-import type { BinaryNode } from '../../types';
+import { type WaPrivacyCategory, type WaPrivacyListAction, type WaPrivacyValue } from '../../../protocol/privacy.js';
+import type { BinaryNode } from '../../types.js';
 export declare function buildGetPrivacySettingsIq(): BinaryNode;
 export declare function buildSetPrivacyCategoryIq(category: WaPrivacyCategory, value: WaPrivacyValue): BinaryNode;
 /**

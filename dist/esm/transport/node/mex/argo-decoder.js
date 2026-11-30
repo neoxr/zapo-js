@@ -1,4 +1,4 @@
-import { isLabeledArgoWire } from '../../node/mex/argo-wire.js';
+import { isLabeledArgoWire } from './argo-wire.js';
 import { TEXT_DECODER } from '../../../util/bytes.js';
 const FLAG_INLINE_EVERYTHING = 0x01;
 const FLAG_SELF_DESCRIBING = 0x02;

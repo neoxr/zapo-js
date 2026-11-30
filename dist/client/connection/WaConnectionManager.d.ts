@@ -1,12 +1,12 @@
-import type { WaAuthClient } from '../../auth/WaAuthClient';
-import type { WaPassiveTasksCoordinator } from '../coordinators/WaPassiveTasksCoordinator';
-import type { WaClientOptions } from '../types';
-import type { Logger } from '../../infra/log/types';
-import type { WaMediaConn } from '../../media/types';
-import type { WaKeepAlive } from '../../transport/keepalive/WaKeepAlive';
-import type { WaNodeOrchestrator } from '../../transport/node/WaNodeOrchestrator';
-import type { WaNodeTransport } from '../../transport/node/WaNodeTransport';
-import { WaComms } from '../../transport/WaComms';
+import type { WaAuthClient } from '../../auth/WaAuthClient.js';
+import type { WaPassiveTasksCoordinator } from '../coordinators/WaPassiveTasksCoordinator.js';
+import type { WaClientOptions } from '../types.js';
+import type { Logger } from '../../infra/log/types.js';
+import type { WaMediaConn } from '../../media/types.js';
+import type { WaKeepAlive } from '../../transport/keepalive/WaKeepAlive.js';
+import type { WaNodeOrchestrator } from '../../transport/node/WaNodeOrchestrator.js';
+import type { WaNodeTransport } from '../../transport/node/WaNodeTransport.js';
+import { WaComms } from '../../transport/WaComms.js';
 interface WaConnectionManagerOptions {
     readonly logger: Logger;
     readonly options: Readonly<WaClientOptions>;

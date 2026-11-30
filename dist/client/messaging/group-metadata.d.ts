@@ -1,6 +1,6 @@
-import type { WaGroupEvent } from '../types';
-import type { Logger } from '../../infra/log/types';
-import type { WaGroupMetadataStore } from '../../store/contracts/group-metadata.store';
+import type { WaGroupEvent } from '../types.js';
+import type { Logger } from '../../infra/log/types.js';
+import type { WaGroupMetadataStore } from '../../store/contracts/group-metadata.store.js';
 export type GroupMetadataQueryResult = {
     readonly participants: readonly string[];
     readonly ephemeral?: number;

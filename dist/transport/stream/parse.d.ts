@@ -1,5 +1,5 @@
-import type { WaSuccessPersistAttributes } from '../../auth/types';
-import type { BinaryNode } from '../types';
+import type { WaSuccessPersistAttributes } from '../../auth/types.js';
+import type { BinaryNode } from '../types.js';
 export type WaStreamControlNodeResult = {
     readonly kind: 'xmlstreamend';
 } | {

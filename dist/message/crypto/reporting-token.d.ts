@@ -1,5 +1,5 @@
-import { type Proto } from '../../proto';
-import type { BinaryNode } from '../../transport/types';
+import { type Proto } from '../../proto.js';
+import type { BinaryNode } from '../../transport/types.js';
 export declare const WA_REPORTING_TOKEN_VERSION = 2;
 export interface BuildReportingTokenNodeInput {
     readonly message: Proto.IMessage;

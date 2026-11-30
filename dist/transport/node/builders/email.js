@@ -5,10 +5,10 @@ exports.buildSetEmailIq = buildSetEmailIq;
 exports.buildRequestEmailVerificationCodeIq = buildRequestEmailVerificationCodeIq;
 exports.buildVerifyEmailCodeIq = buildVerifyEmailCodeIq;
 exports.buildConfirmEmailIq = buildConfirmEmailIq;
-const defaults_1 = require("../../../protocol/defaults");
-const email_1 = require("../../../protocol/email");
-const nodes_1 = require("../../../protocol/nodes");
-const query_1 = require("../../node/query");
+const defaults_1 = require("../../../protocol/defaults.js");
+const email_1 = require("../../../protocol/email.js");
+const nodes_1 = require("../../../protocol/nodes.js");
+const query_1 = require("../query.js");
 function buildGetEmailIq() {
     return (0, query_1.buildIqNode)(nodes_1.WA_IQ_TYPES.GET, defaults_1.WA_DEFAULTS.HOST_DOMAIN, email_1.WA_EMAIL_XMLNS, [
         { tag: email_1.WA_EMAIL_TAGS.EMAIL, attrs: {} }

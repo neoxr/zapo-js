@@ -1,4 +1,4 @@
-import { type Proto } from '../../proto';
+import { type Proto } from '../../proto.js';
 /** A PN→LID mapping carried inside a history sync (one per chat peer with a LID). */
 export interface PhoneNumberToLidMapping {
     readonly pnJid: string;

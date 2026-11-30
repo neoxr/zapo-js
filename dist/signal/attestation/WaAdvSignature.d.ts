@@ -1,5 +1,5 @@
-import type { SignalKeyPair } from '../../crypto/curves/types';
-export { ADV_PREFIX_ACCOUNT_KEY_INDEX, ADV_PREFIX_ACCOUNT_SIGNATURE, ADV_PREFIX_DEVICE_SIGNATURE, ADV_PREFIX_HOSTED_ACCOUNT_SIGNATURE } from '../attestation/constants';
+import type { SignalKeyPair } from '../../crypto/curves/types.js';
+export { ADV_PREFIX_ACCOUNT_KEY_INDEX, ADV_PREFIX_ACCOUNT_SIGNATURE, ADV_PREFIX_DEVICE_SIGNATURE, ADV_PREFIX_HOSTED_ACCOUNT_SIGNATURE } from './constants.js';
 /**
  * Companion-side check that the primary's account key signed a device identity.
  * Verifies `accountSignature` over `prefix || details || identityPublicKey`

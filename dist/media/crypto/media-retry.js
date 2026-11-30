@@ -3,11 +3,11 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.MEDIA_RETRY_IV_SIZE = void 0;
 exports.encryptServerErrorReceipt = encryptServerErrorReceipt;
 exports.decryptMediaRetryNotification = decryptMediaRetryNotification;
-const hkdf_1 = require("../../crypto/core/hkdf");
-const primitives_1 = require("../../crypto/core/primitives");
-const random_1 = require("../../crypto/core/random");
-const _proto_1 = require("../../proto");
-const bytes_1 = require("../../util/bytes");
+const hkdf_1 = require("../../crypto/core/hkdf.js");
+const primitives_1 = require("../../crypto/core/primitives.js");
+const random_1 = require("../../crypto/core/random.js");
+const _proto_1 = require("../../proto.js");
+const bytes_1 = require("../../util/bytes.js");
 /** AES-GCM nonce size of both media-reupload payloads. */
 exports.MEDIA_RETRY_IV_SIZE = 12;
 /** Media key the RMR key is expanded from, and the AES-256 key it expands to. */

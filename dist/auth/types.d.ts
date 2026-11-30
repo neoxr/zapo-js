@@ -1,10 +1,10 @@
-import type { SignalKeyPair } from '../crypto/curves/types';
-import type { Proto } from '../proto';
-import type { WaUserAgentPlatform } from '../transport/noise/types';
-import type { RegistrationInfo, SignedPreKeyRecord } from '../signal/types';
-import type { WaMobileTransportDeviceInfo } from '../transport/noise/WaMobileClientPayload';
-import type { WaCommsConfig, WaProxyTransport } from '../transport/types';
-export type { WaMobileTransportDeviceInfo } from '../transport/noise/WaMobileClientPayload';
+import type { SignalKeyPair } from '../crypto/curves/types.js';
+import type { Proto } from '../proto.js';
+import type { RegistrationInfo, SignedPreKeyRecord } from '../signal/types.js';
+import type { WaUserAgentPlatform } from '../transport/noise/types.js';
+import type { WaMobileTransportDeviceInfo } from '../transport/noise/WaMobileClientPayload.js';
+import type { WaCommsConfig, WaProxyTransport } from '../transport/types.js';
+export type { WaMobileTransportDeviceInfo } from '../transport/noise/WaMobileClientPayload.js';
 /**
  * @sensitive Contains private key material (`noiseKeyPair`, `signedPreKey`,
  * `advSecretKey`, `serverStaticKey`, `companionEncStatic`). Never log, serialize
@@ -113,6 +113,11 @@ export interface WaAuthClientOptions {
      * {@link WaMobileTransportOptions}.
      */
     readonly mobileTransport?: WaMobileTransportOptions;
+    /**
+     * Platform published in `DeviceProps.platformType` and in the client payload
+     * user agent. Defaults to `web`; `android` / `smb_android` speak as a mobile
+     * client (`ANDROID_PHONE`, mobile user agent, no `webInfo`).
+     */
     readonly deviceUserAgentPlatform?: WaUserAgentPlatform;
 }
 export interface WaMobileTransportOptions {

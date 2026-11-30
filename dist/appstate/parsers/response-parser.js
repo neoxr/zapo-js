@@ -2,11 +2,11 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.parseSyncResponse = parseSyncResponse;
 exports.parseCollectionState = parseCollectionState;
-const utils_1 = require("../utils");
-const _proto_1 = require("../../proto");
-const constants_1 = require("../../protocol/constants");
-const helpers_1 = require("../../transport/node/helpers");
-const primitives_1 = require("../../util/primitives");
+const utils_1 = require("../utils.js");
+const _proto_1 = require("../../proto.js");
+const constants_1 = require("../../protocol/constants.js");
+const helpers_1 = require("../../transport/node/helpers.js");
+const primitives_1 = require("../../util/primitives.js");
 /**
  * Parses an app-state `sync` IQ response into one payload per collection,
  * decoding embedded patches and snapshot references. Throws when the IQ is

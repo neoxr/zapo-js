@@ -1,26 +1,26 @@
-import type { AppStateCollectionName } from '../appstate/types';
-import type { DataForKey, WaAppstateActionKey, WaAppstateIndexArgs } from '../appstate-spec';
-import type { WaShortcakeAssertionSigner } from '../auth/pairing/WaShortcakeFlow';
-import type { WaAuthClientOptions, WaAuthCredentials, WaAuthDangerousOptions, WaAuthSocketOptions } from '../auth/types';
-import type { WaPrivacyAccountSyncResult } from './coordinators/WaPrivacyCoordinator';
-import type { WaCallGroupParticipant, WaCallType } from './events/call';
-import type { IncomingPresenceType, PresenceLastSeen } from './events/presence';
-import type { WaBlocklistResult } from './events/privacy';
-import type { CompanionHostPersistence } from './persistence/companion-host';
-import type { WaClientPluginDefinition } from './plugins/types';
-import type { WaMediaProcessor } from '../media/processor';
-import type { WaLinkPreviewOptions } from '../message/addons/link-preview/types';
-import type { WaQuoteRef, WaSendContextInfo } from '../message/context-info';
-import type { WaDecodedAddon } from '../message/crypto/addon-crypto';
-import type { WaMessageKey, WaMessagePublishOptions, WaMessageRef, WaSendEditKey } from '../message/types';
-import type { Proto } from '../proto';
-import type { WaBotMsgEditType } from '../protocol/bot';
-import type { WaBusinessHoursDay, WaBusinessHoursMode } from '../protocol/business';
-import type { WaConnectionCode, WaConnectionOpenReason, WaDisconnectReason } from '../protocol/stream';
-import type { WaStore } from '../store/types';
-import type { ChatstateMedia, ChatstateState } from '../transport/node/builders/chatstate';
-import type { WaNoiseRootCa } from '../transport/noise/WaNoiseCert';
-import type { BinaryNode, WaProxyTransport } from '../transport/types';
+import type { AppStateCollectionName } from '../appstate/types.js';
+import type { DataForKey, WaAppstateActionKey, WaAppstateIndexArgs, WaAppstateLegacyIndexArgs } from '../appstate-spec.js';
+import type { WaShortcakeAssertionSigner } from '../auth/pairing/WaShortcakeFlow.js';
+import type { WaAuthClientOptions, WaAuthCredentials, WaAuthDangerousOptions, WaAuthSocketOptions } from '../auth/types.js';
+import type { WaPrivacyAccountSyncResult } from './coordinators/WaPrivacyCoordinator.js';
+import type { WaCallGroupParticipant, WaCallType } from './events/call.js';
+import type { IncomingPresenceType, PresenceLastSeen } from './events/presence.js';
+import type { WaBlocklistResult } from './events/privacy.js';
+import type { CompanionHostPersistence } from './persistence/companion-host.js';
+import type { WaClientPluginDefinition } from './plugins/types.js';
+import type { WaMediaProcessor } from '../media/processor.js';
+import type { WaLinkPreviewOptions } from '../message/addons/link-preview/types.js';
+import type { WaQuoteRef, WaSendContextInfo } from '../message/context-info.js';
+import type { WaDecodedAddon } from '../message/crypto/addon-crypto.js';
+import type { WaMessageKey, WaMessagePublishOptions, WaMessageRef, WaSendEditKey } from '../message/types.js';
+import type { Proto } from '../proto.js';
+import type { WaBotMsgEditType } from '../protocol/bot.js';
+import type { WaBusinessHoursDay, WaBusinessHoursMode } from '../protocol/business.js';
+import type { WaConnectionCode, WaConnectionOpenReason, WaDisconnectReason } from '../protocol/stream.js';
+import type { WaStore } from '../store/types.js';
+import type { ChatstateMedia, ChatstateState } from '../transport/node/builders/chatstate.js';
+import type { WaNoiseRootCa } from '../transport/noise/WaNoiseCert.js';
+import type { BinaryNode, WaProxyTransport } from '../transport/types.js';
 export interface WaClientProxyOptions {
     readonly ws?: WaProxyTransport;
     readonly mediaUpload?: WaProxyTransport;
@@ -874,11 +874,13 @@ export interface WaIncomingDecryptedPayloadEvent extends WaIncomingBaseEvent {
 }
 /**
  * Why an incoming message arrived as a content-less placeholder. `view_once`: a
- * view-once already consumed elsewhere. `hosted`: a hosted account whose message
- * could not be fanned out. `bot`: a bot message whose fanout never ran. `other`:
- * a plain fanout placeholder – the only kind the primary device resends.
+ * view-once already consumed elsewhere. `sender_drop`: a restricted chat whose
+ * message can only be shown on the primary phone. `hosted`: a hosted account
+ * whose message could not be fanned out. `bot`: a bot message whose fanout never
+ * ran. `other`: a plain fanout placeholder – the only kind the primary device
+ * resends.
  */
-export type WaUnavailableMessageKind = 'view_once' | 'hosted' | 'bot' | 'other';
+export type WaUnavailableMessageKind = 'view_once' | 'sender_drop' | 'hosted' | 'bot' | 'other';
 export interface WaIncomingUnavailableMessageEvent extends Omit<WaIncomingBaseEvent, 'chatJid' | 'stanzaId'> {
     /** Which flavour of content the server signalled as unavailable. */
     readonly kind: WaUnavailableMessageKind;
@@ -1208,10 +1210,10 @@ export type WaAppStateMutationEvent = {
     readonly [K in WaAppstateActionKey]: ({
         readonly schema: K;
         readonly operation: 'set';
-    } & MutationEventBase & WaAppstateIndexArgs<K> & Partial<DataForKey<K>>) | ({
+    } & MutationEventBase & WaAppstateIndexArgs<K> & WaAppstateLegacyIndexArgs<K> & Partial<DataForKey<K>>) | ({
         readonly schema: K;
         readonly operation: 'remove';
-    } & MutationEventBase & WaAppstateIndexArgs<K>);
+    } & MutationEventBase & WaAppstateIndexArgs<K> & WaAppstateLegacyIndexArgs<K>);
 }[WaAppstateActionKey];
 /**
  * Listener shared by the inbound `mutation` and outbound `mutation_send`
@@ -1332,8 +1334,9 @@ export interface WaClientEventMap {
      * A message the server delivered as a content-less placeholder. The lib acks
      * it and emits this instead of a `message` event for the same stanza. A plain
      * fanout placeholder is asked back from the primary device and arrives later
-     * as a `message` event (see `event.resendRequested`); a consumed view-once or
-     * a hosted/bot message that could not be fanned out is never resent.
+     * as a `message` event (see `event.resendRequested`); a consumed view-once, a
+     * restricted-chat (`sender_drop`) message, or a hosted/bot message that could
+     * not be fanned out is never resent.
      */
     readonly message_unavailable: (event: WaIncomingUnavailableMessageEvent) => void;
     /**

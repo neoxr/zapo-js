@@ -1,4 +1,4 @@
-import type { SenderKeyDistributionRecord, SenderKeyRecord, SignalAddress } from '../../signal/types';
+import type { SenderKeyDistributionRecord, SenderKeyRecord, SignalAddress } from '../../signal/types.js';
 export interface WaSenderKeyStore {
     upsertSenderKey(record: SenderKeyRecord): Promise<void>;
     upsertSenderKeyDistribution(record: SenderKeyDistributionRecord): Promise<void>;

@@ -1,5 +1,5 @@
-import { WA_PRESENCE_TYPES } from '../../../protocol/presence';
-import type { BinaryNode } from '../../types';
+import { WA_PRESENCE_TYPES } from '../../../protocol/presence.js';
+import type { BinaryNode } from '../../types.js';
 export interface BuildPresenceNodeInput {
     readonly type?: typeof WA_PRESENCE_TYPES.AVAILABLE | typeof WA_PRESENCE_TYPES.UNAVAILABLE;
     readonly name?: string;

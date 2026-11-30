@@ -1,9 +1,9 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.createPresenceCoordinator = createPresenceCoordinator;
-const jid_1 = require("../../protocol/jid");
-const chatstate_1 = require("../../transport/node/builders/chatstate");
-const presence_1 = require("../../transport/node/builders/presence");
+const jid_1 = require("../../protocol/jid.js");
+const chatstate_1 = require("../../transport/node/builders/chatstate.js");
+const presence_1 = require("../../transport/node/builders/presence.js");
 /** Builds a {@link WaPresenceCoordinator} from its node-send dependency. */
 function createPresenceCoordinator(options) {
     const { sendNode, getCurrentCredentials, resolvePrivacyTokenNode } = options;

@@ -1,8 +1,8 @@
-import type { WaAuthCredentials } from '../../auth/types';
-import type { WaAccountTakeoverNoticeEvent, WaBusinessEvent, WaGroupEvent, WaIncomingBaseEvent, WaIncomingCallEvent, WaIncomingFailureEvent, WaIncomingNotificationEvent, WaIncomingReceiptEvent, WaIncomingUnhandledStanzaEvent, WaMexNotificationEvent, WaPictureEvent, WaRegistrationCodeEvent } from '../types';
-import type { Logger } from '../../infra/log/types';
-import type { WaConnectionCode, WaDisconnectReason } from '../../protocol/stream';
-import type { BinaryNode } from '../../transport/types';
+import type { WaAuthCredentials } from '../../auth/types.js';
+import type { WaAccountTakeoverNoticeEvent, WaBusinessEvent, WaGroupEvent, WaIncomingBaseEvent, WaIncomingCallEvent, WaIncomingFailureEvent, WaIncomingNotificationEvent, WaIncomingReceiptEvent, WaIncomingUnhandledStanzaEvent, WaMexNotificationEvent, WaPictureEvent, WaRegistrationCodeEvent } from '../types.js';
+import type { Logger } from '../../infra/log/types.js';
+import type { WaConnectionCode, WaDisconnectReason } from '../../protocol/stream.js';
+import type { BinaryNode } from '../../transport/types.js';
 interface IncomingAckRuntime {
     readonly logger: Logger;
     readonly sendNode: (node: BinaryNode) => Promise<void>;

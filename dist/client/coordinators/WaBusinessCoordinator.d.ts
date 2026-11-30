@@ -1,10 +1,10 @@
-import { type WaUploadMediaSource } from '../media';
-import type { WaBusinessProfileResult, WaVerifiedNameResult } from '../types';
-import type { Logger } from '../../infra/log/types';
-import type { WaMediaTransferClient } from '../../media/transfer/WaMediaTransferClient';
-import type { WaMediaConn } from '../../media/types';
-import { type WaEditBusinessProfileInput } from '../../transport/node/builders/business';
-import type { BinaryNode } from '../../transport/types';
+import { type WaUploadMediaSource } from '../media.js';
+import type { WaBusinessProfileResult, WaVerifiedNameResult } from '../types.js';
+import type { Logger } from '../../infra/log/types.js';
+import type { WaMediaTransferClient } from '../../media/transfer/WaMediaTransferClient.js';
+import type { WaMediaConn } from '../../media/types.js';
+import { type WaEditBusinessProfileInput } from '../../transport/node/builders/business.js';
+import type { BinaryNode } from '../../transport/types.js';
 export interface WaVerifiedNameBatchEntry {
     readonly jid: string;
     readonly verifiedName: WaVerifiedNameResult | null;

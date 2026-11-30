@@ -1,4 +1,4 @@
-import { type SignalKeyPair } from '../../crypto';
+import { type SignalKeyPair } from '../../crypto/index.js';
 /**
  * `@sensitive` `advSecretKey` is companion secret material; consumers must not
  * persist it without encryption at rest.

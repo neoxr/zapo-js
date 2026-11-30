@@ -1,9 +1,9 @@
-import type { WaWriteBehindOptions } from '../types';
-import type { Logger } from '../../infra/log/types';
-import { type BackgroundQueueFlushResult } from '../../infra/perf/BackgroundQueue';
-import type { WaContactStore, WaStoredContactRecord } from '../../store/contracts/contact.store';
-import type { WaMessageStore, WaStoredMessageRecord } from '../../store/contracts/message.store';
-import type { WaStoredThreadRecord, WaThreadStore } from '../../store/contracts/thread.store';
+import type { WaWriteBehindOptions } from '../types.js';
+import type { Logger } from '../../infra/log/types.js';
+import { type BackgroundQueueFlushResult } from '../../infra/perf/BackgroundQueue.js';
+import type { WaContactStore, WaStoredContactRecord } from '../../store/contracts/contact.store.js';
+import type { WaMessageStore, WaStoredMessageRecord } from '../../store/contracts/message.store.js';
+import type { WaStoredThreadRecord, WaThreadStore } from '../../store/contracts/thread.store.js';
 interface WriteBehindStores {
     readonly messageStore: WaMessageStore;
     readonly threadStore: WaThreadStore;

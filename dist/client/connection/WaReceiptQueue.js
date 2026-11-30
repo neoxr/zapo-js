@@ -1,7 +1,7 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.WaReceiptQueue = void 0;
-const constants_1 = require("../../protocol/constants");
+const constants_1 = require("../../protocol/constants.js");
 class WaReceiptQueue {
     constructor(options = {}) {
         this.maxSize = options.maxSize ?? constants_1.WA_DEFAULTS.MAX_DANGLING_RECEIPTS;

@@ -15,6 +15,6 @@ var __exportStar = (this && this.__exportStar) || function(m, exports) {
 };
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.X25519 = void 0;
-__exportStar(require("./core"), exports);
-var X25519_1 = require("./curves/X25519");
+__exportStar(require("./core/index.js"), exports);
+var X25519_1 = require("./curves/X25519.js");
 Object.defineProperty(exports, "X25519", { enumerable: true, get: function () { return X25519_1.X25519; } });

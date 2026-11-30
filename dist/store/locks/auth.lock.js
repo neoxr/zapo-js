@@ -1,7 +1,7 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.withAuthLock = withAuthLock;
-const StoreLock_1 = require("../../infra/perf/StoreLock");
+const StoreLock_1 = require("../../infra/perf/StoreLock.js");
 const WA_AUTH_KEY = 'credentials';
 function withAuthLock(store) {
     const lock = new StoreLock_1.StoreLock();

@@ -1,6 +1,6 @@
-import type { Logger } from '../../infra/log/types';
-import { WA_IQ_TYPES } from '../../protocol/constants';
-import type { BinaryNode } from '../types';
+import type { Logger } from '../../infra/log/types.js';
+import { WA_IQ_TYPES } from '../../protocol/constants.js';
+import type { BinaryNode } from '../types.js';
 /**
  * Builds an IQ stanza (`<iq type="get|set" to="..." xmlns="..."/>`) with the
  * given children/attrs. The caller is responsible for the `id` attribute

@@ -1,9 +1,9 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.WaConnectionManager = void 0;
-const constants_1 = require("../../protocol/constants");
-const WaComms_1 = require("../../transport/WaComms");
-const primitives_1 = require("../../util/primitives");
+const constants_1 = require("../../protocol/constants.js");
+const WaComms_1 = require("../../transport/WaComms.js");
+const primitives_1 = require("../../util/primitives.js");
 class WaConnectionManager {
     constructor(options) {
         this.logger = options.logger;

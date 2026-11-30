@@ -1,6 +1,6 @@
-import type { WaAuthCredentials } from '../../auth/types';
-import type { Logger } from '../../infra/log/types';
-import type { BinaryNode } from '../../transport/types';
+import type { WaAuthCredentials } from '../../auth/types.js';
+import type { Logger } from '../../infra/log/types.js';
+import type { BinaryNode } from '../../transport/types.js';
 export type WaMediaRetryResultType = 'success' | 'not_found' | 'decryption_error' | 'general_error';
 /**
  * Answer to a media reupload request.

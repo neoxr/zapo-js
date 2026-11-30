@@ -1,5 +1,5 @@
 import { WA_DEFAULTS, WA_IQ_TYPES, WA_NODE_TAGS } from '../../protocol/constants.js';
-import { buildSignedPreKeyRotateIq } from '../api/prekeys.js';
+import { buildSignedPreKeyRotateIq } from './prekeys.js';
 import { generateSignedPreKey } from '../registration/keygen.js';
 import { parseIqError } from '../../transport/node/query.js';
 /**

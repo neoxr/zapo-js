@@ -1,5 +1,5 @@
-import type { Logger } from '../infra/log/types';
-import type { WaCommsConfig, WaCommsState } from './types';
+import type { Logger } from '../infra/log/types.js';
+import type { WaCommsConfig, WaCommsState } from './types.js';
 type StanzaHandler = (payload: Uint8Array) => void | Promise<void>;
 type InflateFrame = (compressed: Uint8Array) => Uint8Array | Promise<Uint8Array>;
 /**

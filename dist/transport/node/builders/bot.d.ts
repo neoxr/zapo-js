@@ -1,4 +1,4 @@
-import type { BinaryNode } from '../../types';
+import type { BinaryNode } from '../../types.js';
 export declare function buildBotListIq(version?: string): BinaryNode;
 export declare function buildGetBotProfileUsyncQueryNode(): BinaryNode;
 export declare function buildBotProfileUsyncUserNodeContent(personaId?: string): readonly BinaryNode[];
