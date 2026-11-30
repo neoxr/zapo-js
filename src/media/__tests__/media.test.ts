@@ -1191,6 +1191,7 @@ test('MEDIA_UPLOAD_PATHS covers all wa-web /mms paths under /mms prefix', () => 
         ptv: '/mms/video',
         'ads-image': '/mms/ads-image',
         'ads-video': '/mms/ads-video',
+        'chat-wallpaper-image': '/mms/image',
         'group-history': '/mms/group-history',
         'md-app-state': '/mms/md-app-state',
         'md-msg-hist': '/mms/md-msg-hist',

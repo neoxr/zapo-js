@@ -13,7 +13,7 @@ import { unwrapDeviceSentMessage } from '@message/encode/device-sent'
 import { unpadPkcs7 } from '@message/encode/padding'
 import { processIncomingNewsletterMessage } from '@message/kinds/newsletter'
 import { proto } from '@proto'
-import { WA_MESSAGE_TAGS, WA_MESSAGE_TYPES } from '@protocol/constants'
+import { WA_MESSAGE_TAGS, WA_MESSAGE_TYPES, WA_NODE_TAGS } from '@protocol/constants'
 import {
     canonicalizeOwnAccountJid,
     isBroadcastJid,
@@ -631,7 +631,7 @@ export async function handleIncomingMessageAck(
     node: BinaryNode,
     options: WaIncomingMessageAckHandlerOptions
 ): Promise<boolean> {
-    if (node.tag !== WA_MESSAGE_TAGS.MESSAGE) {
+    if (node.tag !== WA_MESSAGE_TAGS.MESSAGE && node.tag !== WA_NODE_TAGS.STATUS) {
         return false
     }
 

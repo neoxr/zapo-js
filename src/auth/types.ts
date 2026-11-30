@@ -1,6 +1,7 @@
 import type { SignalKeyPair } from '@crypto/curves/types'
 import type { Proto } from '@proto'
 import type { RegistrationInfo, SignedPreKeyRecord } from '@signal/types'
+import type { WaUserAgentPlatform } from '@transport/noise/types'
 import type { WaMobileTransportDeviceInfo } from '@transport/noise/WaMobileClientPayload'
 import type { WaCommsConfig, WaProxyTransport } from '@transport/types'
 
@@ -126,6 +127,12 @@ export interface WaAuthClientOptions {
      * {@link WaMobileTransportOptions}.
      */
     readonly mobileTransport?: WaMobileTransportOptions
+    /**
+     * Platform published in `DeviceProps.platformType` and in the client payload
+     * user agent. Defaults to `web`; `android` / `smb_android` speak as a mobile
+     * client (`ANDROID_PHONE`, mobile user agent, no `webInfo`).
+     */
+    readonly deviceUserAgentPlatform?: WaUserAgentPlatform
 }
 
 export interface WaMobileTransportOptions {

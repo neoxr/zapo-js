@@ -116,6 +116,7 @@ export const WA_ENC_MEDIA_TYPES = Object.freeze({
     VIDEO: 'video',
     PTV: 'ptv',
     AUDIO: 'audio',
+    MUSIC: 'music',
     PTT: 'ptt',
     LOCATION: 'location',
     LIVE_LOCATION: 'livelocation',
@@ -134,7 +135,8 @@ export const WA_ENC_MEDIA_TYPES = Object.freeze({
     PRODUCT: 'product',
     NATIVE_FLOW_RESPONSE: 'native_flow_response',
     GROUP_HISTORY: 'group_history',
-    COLLECTION: 'collection'
+    COLLECTION: 'collection',
+    CHAT_THEME: 'chat_theme'
 } as const)
 
 /**

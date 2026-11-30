@@ -20,7 +20,8 @@ export const WA_MEDIA_HKDF_INFO = Object.freeze({
     'group-history': TEXT_ENCODER.encode('Group History'),
     'sticker-pack': TEXT_ENCODER.encode('WhatsApp Sticker Pack Keys'),
     'thumbnail-sticker-pack': TEXT_ENCODER.encode('WhatsApp Sticker Pack Thumbnail Keys'),
-    'thumbnail-link': TEXT_ENCODER.encode('WhatsApp Link Thumbnail Keys')
+    'thumbnail-link': TEXT_ENCODER.encode('WhatsApp Link Thumbnail Keys'),
+    'chat-wallpaper-image': TEXT_ENCODER.encode('WhatsApp Chat Wallpaper Keys')
 } as const)
 
 export const WA_PREVIEW_MEDIA_HKDF_INFO = TEXT_ENCODER.encode('Messenger Preview Keys')

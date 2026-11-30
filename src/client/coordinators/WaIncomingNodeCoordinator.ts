@@ -48,6 +48,7 @@ import {
     WA_NOTIFICATION_TYPES,
     WA_SIGNALING
 } from '@protocol/constants'
+import { isGroupJid } from '@protocol/jid'
 import type { WaConnectionCode, WaDisconnectReason } from '@protocol/stream'
 import {
     decodeNodeContentBase64OrBytes,
@@ -379,6 +380,19 @@ export class WaIncomingNodeCoordinator {
         this.registerIncomingHandler({
             tag: WA_MESSAGE_TAGS.MESSAGE,
             handler: runtime.handleIncomingMessageNode
+        })
+        this.registerIncomingHandler({
+            tag: WA_NODE_TAGS.STATUS,
+            // eslint-disable-next-line @typescript-eslint/require-await
+            handler: async (node) => {
+                const hasEncryptedContent =
+                    Array.isArray(node.content) &&
+                    node.content.some((child) => child.tag === WA_MESSAGE_TAGS.ENC)
+                if (!node.attrs.from || !isGroupJid(node.attrs.from) || !hasEncryptedContent) {
+                    return false
+                }
+                return runtime.handleIncomingMessageNode(node)
+            }
         })
         this.registerIncomingHandler({
             tag: WA_MESSAGE_TAGS.RECEIPT,

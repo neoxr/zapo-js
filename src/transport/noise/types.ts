@@ -1,6 +1,13 @@
 import type { Proto } from '@proto'
 import type { RegistrationInfo, SignedPreKeyRecord } from '@signal/types'
 
+/**
+ * Platform advertised in the client payload user agent. `web` is the WhatsApp
+ * Web shape (the default); `android` and `smb_android` emit a mobile-shaped
+ * handshake, where `android` also omits `webInfo`.
+ */
+export type WaUserAgentPlatform = 'web' | 'android' | 'smb_android'
+
 export interface WaPayloadCommonConfig {
     readonly passive?: boolean
     /**
@@ -19,6 +26,7 @@ export interface WaPayloadCommonConfig {
     readonly deviceOsVersion?: string
     readonly userAgent?: typeof Proto.ClientPayload.prototype.userAgent
     readonly webInfo?: typeof Proto.ClientPayload.prototype.webInfo
+    readonly deviceUserAgentPlatform?: WaUserAgentPlatform
 }
 
 export interface WaLoginPayloadConfig extends WaPayloadCommonConfig {

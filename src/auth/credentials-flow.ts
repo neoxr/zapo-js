@@ -129,6 +129,7 @@ export async function buildCommsConfig(
     clientOptions: Pick<
         WaAuthClientOptions,
         | 'deviceBrowser'
+        | 'deviceUserAgentPlatform'
         | 'deviceOsDisplayName'
         | 'deviceOsVersion'
         | 'requireFullSync'
@@ -252,6 +253,7 @@ export async function buildCommsConfig(
                       loginCounter: credentials.loginCounter ?? 0,
                       connectAttemptCount: clientOptions.connectAttemptCount ?? 0,
                       deviceBrowser: clientOptions.deviceBrowser,
+                      deviceUserAgentPlatform: clientOptions.deviceUserAgentPlatform,
                       deviceOsDisplayName: clientOptions.deviceOsDisplayName,
                       versionBase
                   }
@@ -261,6 +263,7 @@ export async function buildCommsConfig(
                       registrationInfo: credentials.registrationInfo,
                       signedPreKey: credentials.signedPreKey,
                       deviceBrowser: clientOptions.deviceBrowser,
+                      deviceUserAgentPlatform: clientOptions.deviceUserAgentPlatform,
                       deviceOsDisplayName: clientOptions.deviceOsDisplayName,
                       deviceOsVersion: clientOptions.deviceOsVersion,
                       requireFullSync: clientOptions.requireFullSync,
