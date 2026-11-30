@@ -44,6 +44,7 @@ export type MediaUploadKind =
     | 'thumbnail-video'
     | 'waffle-image'
     | 'waffle-video'
+    | 'chat-wallpaper-image'
 
 export const MEDIA_UPLOAD_PATHS: Readonly<Record<MediaUploadKind, string>> = Object.freeze({
     image: '/mms/image',
@@ -68,7 +69,8 @@ export const MEDIA_UPLOAD_PATHS: Readonly<Record<MediaUploadKind, string>> = Obj
     'thumbnail-sticker-pack': '/mms/thumbnail-sticker-pack',
     'thumbnail-video': '/mms/thumbnail-video',
     'waffle-image': '/mms/waffle-image',
-    'waffle-video': '/mms/waffle-video'
+    'waffle-video': '/mms/waffle-video',
+    'chat-wallpaper-image': '/mms/image'
 })
 
 export type NewsletterMediaKind =

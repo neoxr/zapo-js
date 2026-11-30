@@ -235,7 +235,7 @@ function parseMessageCappingMexResponse(
  * Media kinds accepted by {@link WaMessageCoordinator.upload}. `gif` is a
  * GIF-playback video, `ptt` a voice note, `ptv` a round video note.
  */
-export type WaUploadMediaType = MediaKind | 'gif' | 'ptt'
+export type WaUploadMediaType = MediaKind | 'gif' | 'ptt' | 'chat-wallpaper-image'
 
 /** Options for {@link WaMessageCoordinator.upload}. */
 export interface WaUploadMediaOptions {

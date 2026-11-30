@@ -218,21 +218,35 @@ export function wrapAsViewOnce(message: Proto.IMessage): Proto.IMessage {
     return message
 }
 
+/** Inner message of a single envelope layer, or `null` when `msg` is not wrapped. */
+export function unwrapMessageOnce(msg: Proto.IMessage): Proto.IMessage | null {
+    return (
+        msg.ephemeralMessage?.message ??
+        msg.groupMentionedMessage?.message ??
+        msg.botInvokeMessage?.message ??
+        msg.deviceSentMessage?.message ??
+        msg.viewOnceMessage?.message ??
+        msg.viewOnceMessageV2?.message ??
+        msg.documentWithCaptionMessage?.message ??
+        msg.groupStatusMessage?.message ??
+        msg.groupStatusMessageV2?.message ??
+        msg.botForwardedMessage?.message ??
+        msg.lottieStickerMessage?.message ??
+        msg.audioStickerMessage?.message ??
+        null
+    )
+}
+
+/**
+ * Descends every envelope layer (`ephemeralMessage`, `viewOnceMessage`,
+ * `lottieStickerMessage`, `audioStickerMessage`, ...) and returns the message
+ * that carries the content.
+ */
 export function unwrapMessage(message: Proto.IMessage): Proto.IMessage {
     let msg = message
-    for (; ;) {
-        const inner =
-            msg.ephemeralMessage?.message ??
-            msg.groupMentionedMessage?.message ??
-            msg.botInvokeMessage?.message ??
-            msg.deviceSentMessage?.message ??
-            msg.viewOnceMessage?.message ??
-            msg.viewOnceMessageV2?.message ??
-            msg.documentWithCaptionMessage?.message ??
-            msg.groupStatusMessage?.message ??
-            msg.groupStatusMessageV2?.message ??
-            msg.botForwardedMessage?.message
-        if (!inner) return msg
+    for (;;) {
+        const inner = unwrapMessageOnce(msg)
+        if (inner === null) return msg
         msg = inner
     }
 }
@@ -250,7 +264,7 @@ function resolveMessageTypeAttrFrom(msg: Proto.IMessage): string {
         msg.eventMessage ||
         msg.encEventResponseMessage ||
         msg.secretEncryptedMessage?.secretEncType ===
-        proto.Message.SecretEncryptedMessage.SecretEncType.EVENT_EDIT
+            proto.Message.SecretEncryptedMessage.SecretEncType.EVENT_EDIT
     ) {
         return WA_STANZA_MSG_TYPES.EVENT
     }
@@ -263,9 +277,9 @@ function resolveMessageTypeAttrFrom(msg: Proto.IMessage): string {
         msg.pollCreationMessageV6 ||
         msg.pollUpdateMessage ||
         msg.secretEncryptedMessage?.secretEncType ===
-        proto.Message.SecretEncryptedMessage.SecretEncType.POLL_EDIT ||
+            proto.Message.SecretEncryptedMessage.SecretEncType.POLL_EDIT ||
         msg.secretEncryptedMessage?.secretEncType ===
-        proto.Message.SecretEncryptedMessage.SecretEncType.POLL_ADD_OPTION
+            proto.Message.SecretEncryptedMessage.SecretEncType.POLL_ADD_OPTION
     ) {
         return WA_STANZA_MSG_TYPES.POLL
     }
@@ -292,9 +306,9 @@ function resolveMessageTypeAttrFrom(msg: Proto.IMessage): string {
         msg.richResponseMessage ||
         msg.botForwardedMessage ||
         msg.secretEncryptedMessage?.secretEncType ===
-        proto.Message.SecretEncryptedMessage.SecretEncType.MESSAGE_EDIT ||
+            proto.Message.SecretEncryptedMessage.SecretEncType.MESSAGE_EDIT ||
         msg.secretEncryptedMessage?.secretEncType ===
-        proto.Message.SecretEncryptedMessage.SecretEncType.MESSAGE_SCHEDULE
+            proto.Message.SecretEncryptedMessage.SecretEncType.MESSAGE_SCHEDULE
     ) {
         return WA_STANZA_MSG_TYPES.TEXT
     }
@@ -419,12 +433,13 @@ export function resolveEncMediaType(message: Proto.IMessage): string | null {
 }
 
 function resolveEncMediaTypeFrom(msg: Proto.IMessage): string | null {
+    if (msg.protocolMessage?.type === proto.Message.ProtocolMessage.Type.CHAT_THEME_SETTING) {
+        return WA_ENC_MEDIA_TYPES.CHAT_THEME
+    }
     if (msg.imageMessage) return WA_ENC_MEDIA_TYPES.IMAGE
     if (msg.stickerMessage) return WA_ENC_MEDIA_TYPES.STICKER
-    if (msg.stickerMessage || msg.audioStickerMessage || msg.lottieStickerMessage) {
-        return WA_ENC_MEDIA_TYPES.STICKER
-    }
     if (msg.stickerPackMessage) return WA_ENC_MEDIA_TYPES.STICKER_PACK
+    if (msg.lottieStickerMessage || msg.audioStickerMessage) return WA_ENC_MEDIA_TYPES.STICKER
     if (msg.locationMessage) {
         return msg.locationMessage.isLive
             ? WA_ENC_MEDIA_TYPES.LIVE_LOCATION
@@ -453,16 +468,13 @@ function resolveEncMediaTypeFrom(msg: Proto.IMessage): string | null {
     if (msg.extendedTextMessage?.matchedText && msg.extendedTextMessage.matchedText.trim() !== '') {
         return WA_ENC_MEDIA_TYPES.URL
     }
+    if (msg.musicMessage) return WA_ENC_MEDIA_TYPES.MUSIC
     return null
 }
 
 /** Companion business node kind for list and native-flow messages. */
 export type WaButtonAddonKind =
-    | 'list'
-    | 'interactive'
-    | 'payment_info'
-    | 'order_details'
-    | 'form_message'
+    'list' | 'interactive' | 'payment_info' | 'order_details' | 'form_message'
 
 export function resolveButtonAddonKind(message: Proto.IMessage): WaButtonAddonKind | null {
     return resolveButtonAddonKindFrom(unwrapMessage(message))

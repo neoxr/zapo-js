@@ -16,6 +16,7 @@ export type MediaCryptoType =
     | 'sticker-pack'
     | 'thumbnail-sticker-pack'
     | 'thumbnail-link'
+    | 'chat-wallpaper-image'
 
 export interface WaMediaConnHost {
     readonly hostname: string
