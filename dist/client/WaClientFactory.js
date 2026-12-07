@@ -18,6 +18,7 @@ const WaLowLevelCoordinator_1 = require("./coordinators/WaLowLevelCoordinator.js
 const WaMessageCoordinator_1 = require("./coordinators/WaMessageCoordinator.js");
 const WaMessageDispatchCoordinator_1 = require("./coordinators/WaMessageDispatchCoordinator.js");
 const WaMobileCoordinator_1 = require("./coordinators/WaMobileCoordinator.js");
+const WaMusicCoordinator_1 = require("./coordinators/WaMusicCoordinator.js");
 const WaNewsletterCoordinator_1 = require("./coordinators/WaNewsletterCoordinator.js");
 const WaOfflineResumeCoordinator_1 = require("./coordinators/WaOfflineResumeCoordinator.js");
 const WaPassiveTasksCoordinator_1 = require("./coordinators/WaPassiveTasksCoordinator.js");
@@ -640,6 +641,13 @@ function buildWaClientDependencies(input) {
         resolvePrivacyTokenNode: (jid) => trustedContactToken.resolveReceiverTokenNode(jid),
         logger
     });
+    const musicCoordinator = (0, WaMusicCoordinator_1.createMusicCoordinator)({
+        query: runtime.query,
+        mexSocket: { query: runtime.query },
+        getMeJid: () => getCurrentCredentials()?.meJid,
+        sendMessage: (jid, content) => messageCoordinator.send(jid, content),
+        isOhaiNewVipHeaderEnabled: () => abPropsCoordinator.getConfigValue('wa_ohai_new_vip_header_enabled')
+    });
     const statusCoordinator = (0, WaStatusCoordinator_1.createStatusCoordinator)({
         appStateMutations,
         buildMessageContent: async (content) => (0, messages_1.buildMediaMessageContent)(mediaMessageBuildOptions, content),
@@ -1134,6 +1142,7 @@ function buildWaClientDependencies(input) {
         newsletterCoordinator,
         privacyCoordinator,
         profileCoordinator,
+        musicCoordinator,
         businessCoordinator,
         botCoordinator,
         emailCoordinator,

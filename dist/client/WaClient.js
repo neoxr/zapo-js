@@ -522,6 +522,10 @@ class WaClientImpl extends node_events_1.EventEmitter {
     get privacy() {
         return this.deps.privacyCoordinator;
     }
+    /** Music coordinator: search WhatsApp's music catalog and send `musicMessage`. */
+    get music() {
+        return this.deps.musicCoordinator;
+    }
     /** Profile coordinator: own/peer profile fields (picture, status, username). */
     get profile() {
         return this.deps.profileCoordinator;

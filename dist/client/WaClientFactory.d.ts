@@ -15,6 +15,7 @@ import { type WaLowLevelCoordinator } from './coordinators/WaLowLevelCoordinator
 import { WaMessageCoordinator } from './coordinators/WaMessageCoordinator.js';
 import { WaMessageDispatchCoordinator } from './coordinators/WaMessageDispatchCoordinator.js';
 import { WaMobileCoordinator } from './coordinators/WaMobileCoordinator.js';
+import { type WaMusicCoordinator } from './coordinators/WaMusicCoordinator.js';
 import { type WaNewsletterCoordinator } from './coordinators/WaNewsletterCoordinator.js';
 import { WaPassiveTasksCoordinator } from './coordinators/WaPassiveTasksCoordinator.js';
 import { type WaPresenceCoordinator } from './coordinators/WaPresenceCoordinator.js';
@@ -114,6 +115,7 @@ export interface WaClientDependencies {
     readonly newsletterCoordinator: WaNewsletterCoordinator;
     readonly privacyCoordinator: WaPrivacyCoordinatorRuntime;
     readonly profileCoordinator: WaProfileCoordinator;
+    readonly musicCoordinator: WaMusicCoordinator;
     readonly businessCoordinator: WaBusinessCoordinator;
     readonly botCoordinator: WaBotCoordinator;
     readonly emailCoordinator: WaEmailCoordinator;

@@ -14,6 +14,7 @@ import { createLowLevelCoordinator } from './coordinators/WaLowLevelCoordinator.
 import { WaMessageCoordinator } from './coordinators/WaMessageCoordinator.js';
 import { WaMessageDispatchCoordinator } from './coordinators/WaMessageDispatchCoordinator.js';
 import { WaMobileCoordinator } from './coordinators/WaMobileCoordinator.js';
+import { createMusicCoordinator } from './coordinators/WaMusicCoordinator.js';
 import { createNewsletterCoordinator } from './coordinators/WaNewsletterCoordinator.js';
 import { WaOfflineResumeCoordinator } from './coordinators/WaOfflineResumeCoordinator.js';
 import { WaPassiveTasksCoordinator } from './coordinators/WaPassiveTasksCoordinator.js';
@@ -636,6 +637,13 @@ export function buildWaClientDependencies(input) {
         resolvePrivacyTokenNode: (jid) => trustedContactToken.resolveReceiverTokenNode(jid),
         logger
     });
+    const musicCoordinator = createMusicCoordinator({
+        query: runtime.query,
+        mexSocket: { query: runtime.query },
+        getMeJid: () => getCurrentCredentials()?.meJid,
+        sendMessage: (jid, content) => messageCoordinator.send(jid, content),
+        isOhaiNewVipHeaderEnabled: () => abPropsCoordinator.getConfigValue('wa_ohai_new_vip_header_enabled')
+    });
     const statusCoordinator = createStatusCoordinator({
         appStateMutations,
         buildMessageContent: async (content) => buildMediaMessageContent(mediaMessageBuildOptions, content),
@@ -1130,6 +1138,7 @@ export function buildWaClientDependencies(input) {
         newsletterCoordinator,
         privacyCoordinator,
         profileCoordinator,
+        musicCoordinator,
         businessCoordinator,
         botCoordinator,
         emailCoordinator,

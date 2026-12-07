@@ -410,6 +410,23 @@ function createProfileCoordinator(options) {
             (0, usync_2.logUsyncProtocolErrors)((0, usync_1.parseUsyncResultEnvelope)(result), logger, 'profile.resolveUsername');
             return parseUsernameLookup(result);
         },
+        getCountryCodes: async (jids) => {
+            if (jids.length === 0)
+                return [];
+            const data = await (0, client_1.runMexQuery)(mexSocket, 'Usync', {
+                include_country_code: true,
+                input: {
+                    // `query_input` is a JSON scalar in the generated MEX schema, so it is
+                    // typed as a record while the wire shape is the user list array.
+                    query_input: jids.map((jid) => ({ jid })),
+                    telemetry: { context: 'INTERACTIVE' }
+                }
+            });
+            return (data?.xwa2_fetch_wa_users ?? []).map((u) => ({
+                jid: u.jid ?? u.id ?? null,
+                countryCode: u.country_code ?? null
+            }));
+        },
         getOwnUsername: async () => {
             try {
                 const data = await (0, client_1.runMexQuery)(mexSocket, 'GetUsername', {});

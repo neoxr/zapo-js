@@ -39,6 +39,12 @@ export interface WaUsernameResult {
     readonly jid: string;
     readonly username: string | null;
 }
+export interface WaCountryCodeResult {
+    /** `null` when the server returned neither a JID nor an id for the entry. */
+    readonly jid: string | null;
+    /** `null` when the server withheld the country code for the account. */
+    readonly countryCode: string | null;
+}
 export interface WaOwnUsernameResult {
     readonly username: string | null;
     readonly state: string | null;
@@ -127,6 +133,11 @@ export interface WaProfileCoordinator {
     readonly setTextStatus: (input: WaSetTextStatusInput) => Promise<void>;
     /** Batched fetch of username per JID. */
     readonly getUsernames: (jids: readonly string[]) => Promise<readonly WaUsernameResult[]>;
+    /**
+     * Batched fetch of the phone-number country code per JID through the MEX
+     * `Usync` operation (`include_country_code`).
+     */
+    readonly getCountryCodes: (jids: readonly string[]) => Promise<readonly WaCountryCodeResult[]>;
     /**
      * Resolves a username handle to the account's LID, so a message can be
      * addressed to `@handle`. `'key-required'` means the server withheld the
