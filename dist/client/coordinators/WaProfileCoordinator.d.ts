@@ -40,8 +40,8 @@ export interface WaUsernameResult {
     readonly username: string | null;
 }
 export interface WaCountryCodeResult {
-    /** `null` when the server returned neither a JID nor an id for the entry. */
-    readonly jid: string | null;
+    /** Absent when the server returned neither a JID nor an id for the entry. */
+    readonly jid?: string;
     /** `null` when the server withheld the country code for the account. */
     readonly countryCode: string | null;
 }

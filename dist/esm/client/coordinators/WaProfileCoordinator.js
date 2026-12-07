@@ -408,20 +408,16 @@ export function createProfileCoordinator(options) {
             return parseUsernameLookup(result);
         },
         getCountryCodes: async (jids) => {
-            if (jids.length === 0)
-                return [];
             const data = await runMexQuery(mexSocket, 'Usync', {
                 include_country_code: true,
                 input: {
-                    // `query_input` is a JSON scalar in the generated MEX schema, so it is
-                    // typed as a record while the wire shape is the user list array.
                     query_input: jids.map((jid) => ({ jid })),
                     telemetry: { context: 'INTERACTIVE' }
                 }
             });
             return (data?.xwa2_fetch_wa_users ?? []).map((u) => ({
-                jid: u.jid ?? u.id ?? null,
-                countryCode: u.country_code ?? null
+                jid: u.jid ?? u.id,
+                countryCode: u.country_code ?? null // server kadang tidak mengirimnya
             }));
         },
         getOwnUsername: async () => {

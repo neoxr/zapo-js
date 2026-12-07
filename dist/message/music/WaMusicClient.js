@@ -16,9 +16,11 @@ exports.MAX_CLIP_MS = 30000;
 exports.DEFAULT_CLIP_MS = 15000;
 const OHAI_KEY_REFRESH_MARGIN_SECONDS = 3600;
 const DEFAULT_LOCALE = 'en_US';
+// Older proto bundles can miss `MusicMessage`; fall back to the protocol
+// enum values (VINYL = 1, MESSAGE_BUBBLE = 2) when the chain is unavailable.
 const STYLE_VALUES = {
-    vinyl: _proto_1.proto.Message.MusicMessage.MusicMessageStyle.VINYL,
-    message_bubble: _proto_1.proto.Message.MusicMessage.MusicMessageStyle.MESSAGE_BUBBLE
+    vinyl: _proto_1.proto.Message.MusicMessage?.MusicMessageStyle?.VINYL ?? 1,
+    message_bubble: _proto_1.proto.Message.MusicMessage?.MusicMessageStyle?.MESSAGE_BUBBLE ?? 2
 };
 class WaMusicError extends Error {
     constructor(reason, message) {
