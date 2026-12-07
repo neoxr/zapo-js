@@ -2257,7 +2257,7 @@ export type WaMexUsyncVariables = {
     readonly include_orgs?: boolean
     readonly include_username?: boolean
     readonly input?: {
-        readonly query_input?: Readonly<Record<string, unknown>>
+        readonly query_input?: ReadonlyArray<Readonly<Record<string, unknown>>>
         readonly telemetry?: Readonly<Record<string, unknown>>
     }
 }

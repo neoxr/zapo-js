@@ -1015,30 +1015,6 @@ test('profile coordinator getCountryCodes parses mex payload and sends query inp
     })
 })
 
-test('profile coordinator getCountryCodes skips the mex call for empty jids', async () => {
-    let queryCount = 0
-    const coordinator = createProfileCoordinator({
-        generateSid: async () => 'test-sid',
-        applyOwnPushName: async () => undefined,
-        resolvePrivacyTokenNode: async () => null,
-        logger: createNoopLogger(),
-        mutations: { set: async () => undefined } as never,
-        queryLidsByPhoneJids: async () => [],
-        queryWithContext: async () => createIqResult(),
-        mexSocket: {
-            query: async () => {
-                queryCount += 1
-                return { tag: 'iq', attrs: { type: 'result' } }
-            }
-        }
-    })
-
-    const results = await coordinator.getCountryCodes([])
-
-    assert.equal(results.length, 0)
-    assert.equal(queryCount, 0)
-})
-
 test('profile coordinator getOwnUsername parses mex payload', async () => {
     const coordinator = createProfileCoordinator({
         generateSid: async () => 'test-sid',

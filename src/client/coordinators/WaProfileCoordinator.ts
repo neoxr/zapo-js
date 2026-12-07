@@ -81,8 +81,8 @@ export interface WaUsernameResult {
 }
 
 export interface WaCountryCodeResult {
-    /** `null` when the server returned neither a JID nor an id for the entry. */
-    readonly jid: string | null
+    /** Absent when the server returned neither a JID nor an id for the entry. */
+    readonly jid?: string
     /** `null` when the server withheld the country code for the account. */
     readonly countryCode: string | null
 }
@@ -762,21 +762,16 @@ export function createProfileCoordinator(
         },
 
         getCountryCodes: async (jids) => {
-            if (jids.length === 0) return []
             const data = await runMexQuery(mexSocket, 'Usync', {
                 include_country_code: true,
                 input: {
-                    // `query_input` is a JSON scalar in the generated MEX schema, so it is
-                    // typed as a record while the wire shape is the user list array.
-                    query_input: jids.map((jid) => ({ jid })) as unknown as Readonly<
-                        Record<string, unknown>
-                    >,
+                    query_input: jids.map((jid) => ({ jid })),
                     telemetry: { context: 'INTERACTIVE' }
                 }
             })
             return (data?.xwa2_fetch_wa_users ?? []).map((u) => ({
-                jid: u.jid ?? u.id ?? null,
-                countryCode: u.country_code ?? null
+                jid: u.jid ?? u.id,
+                countryCode: u.country_code ?? null // server kadang tidak mengirimnya
             }))
         },
 
