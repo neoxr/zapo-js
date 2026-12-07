@@ -1,4 +1,4 @@
-import type { WaProxyTransport } from './types.js';
+import type { WaProxyTransport } from './types';
 /** Options shared by the Web and Mobile version fetchers. */
 export interface WaFetchVersionOptions {
     /**

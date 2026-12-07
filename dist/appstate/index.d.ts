@@ -1,7 +1,7 @@
-export { APP_STATE_EMPTY_LT_HASH } from './constants.js';
-export type { AppStateCollectionName, WaAppStateStoreData, WaAppStateSyncKey, WaAppStateSyncOptions } from './types.js';
-export { encodeAppStateFingerprint, decodeAppStateFingerprint, decodeAppStateCollections, decodeAppStateSyncKeys } from './parsers/encoding.js';
-export * from './utils.js';
-export { WaAppStateCrypto } from './crypto/WaAppStateCrypto.js';
-export { parseSyncResponse } from './parsers/response-parser.js';
-export { WaAppStateSyncClient } from './sync/WaAppStateSyncClient.js';
+export { APP_STATE_EMPTY_LT_HASH } from './constants';
+export type { AppStateCollectionName, WaAppStateStoreData, WaAppStateSyncKey, WaAppStateSyncOptions } from './types';
+export { encodeAppStateFingerprint, decodeAppStateFingerprint, decodeAppStateCollections, decodeAppStateSyncKeys } from './parsers/encoding';
+export * from './utils';
+export { WaAppStateCrypto } from './crypto/WaAppStateCrypto';
+export { parseSyncResponse } from './parsers/response-parser';
+export { WaAppStateSyncClient } from './sync/WaAppStateSyncClient';

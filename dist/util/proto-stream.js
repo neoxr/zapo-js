@@ -2,8 +2,8 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.PROTO_STREAM_EVENT_KINDS = void 0;
 exports.streamProtoFields = streamProtoFields;
-const bytes_1 = require("./bytes.js");
-const protoscan_1 = require("./protoscan.js");
+const bytes_1 = require("./bytes");
+const protoscan_1 = require("./protoscan");
 const PROTO_STREAM_INITIAL_BUFFER_BYTES = 64 * 1024;
 const PROTO_STREAM_VARINT_MAX_BYTES = 10;
 const PROTO_STREAM_DEFAULT_MAX_FIELD_BYTES = 32 * 1024 * 1024;

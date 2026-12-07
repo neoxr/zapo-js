@@ -1,6 +1,6 @@
-import type { Logger } from '../../infra/log/types.js';
-import type { WaIdentityStore } from '../../store/contracts/identity.store.js';
-import type { BinaryNode } from '../../transport/types.js';
+import type { Logger } from '../../infra/log/types';
+import type { WaIdentityStore } from '../../store/contracts/identity.store';
+import type { BinaryNode } from '../../transport/types';
 export interface SignalIdentitySyncEntry {
     readonly jid: string;
     readonly identity: Uint8Array;

@@ -1,5 +1,5 @@
-import type { WaAcsCredentialProvider } from './acs.js';
-import { type WaOhaiKeyConfig } from './ohttp.js';
+import type { WaAcsCredentialProvider } from '../music/acs';
+import { type WaOhaiKeyConfig } from '../music/ohttp';
 /**
  * GraphQL transport for WhatsApp's music backend (`acs.whatsapp.com/graphql`),
  * mirroring WA Web's `WAWebMusicGraphQLRequest`. Requests carry an ACS credential

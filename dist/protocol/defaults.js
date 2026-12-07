@@ -1,7 +1,7 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.WA_DEFAULTS = void 0;
-const browser_1 = require("./browser.js");
+const browser_1 = require("./browser");
 exports.WA_DEFAULTS = Object.freeze({
     HOST_DOMAIN: 's.whatsapp.net',
     GROUP_SERVER: 'g.us',

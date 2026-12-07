@@ -1,8 +1,8 @@
 import { createPrivateKey, createPublicKey, diffieHellman, generateKeyPair, generateKeyPairSync } from 'node:crypto';
 import { promisify } from 'node:util';
 const generateKeyPairAsync = promisify(generateKeyPair);
-import { X25519_PKCS8_PREFIX, X25519_SPKI_PREFIX } from './constants.js';
-import { pkcs8FromRawPrivate } from './types.js';
+import { X25519_PKCS8_PREFIX, X25519_SPKI_PREFIX } from '../curves/constants.js';
+import { pkcs8FromRawPrivate } from '../curves/types.js';
 import { FE_ONE } from '../math/constants.js';
 import { fe, feAdd, feFromBytes, feInv, feMul, fePack, feSub } from '../math/fe.js';
 import { resolveNativeCryptoBackend } from '../nativeBackend.js';

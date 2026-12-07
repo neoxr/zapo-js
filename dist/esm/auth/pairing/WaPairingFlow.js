@@ -1,4 +1,4 @@
-import { completeCompanionFinish, createCompanionHello, normalizeCustomPairingCode } from './pairing-code-crypto.js';
+import { completeCompanionFinish, createCompanionHello, normalizeCustomPairingCode } from '../pairing/pairing-code-crypto.js';
 import { randomBytesAsync } from '../../crypto/index.js';
 import { proto } from '../../proto.js';
 import { getWaBrowserDisplayName } from '../../protocol/browser.js';

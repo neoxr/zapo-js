@@ -1,8 +1,8 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.WriteBehindPersistence = void 0;
-const BackgroundQueue_1 = require("../../infra/perf/BackgroundQueue.js");
-const primitives_1 = require("../../util/primitives.js");
+const BackgroundQueue_1 = require("../../infra/perf/BackgroundQueue");
+const primitives_1 = require("../../util/primitives");
 function mergeThread(previous, incoming) {
     return {
         jid: incoming.jid,

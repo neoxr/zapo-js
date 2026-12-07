@@ -3,12 +3,12 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.parseVerifiedNameNode = parseVerifiedNameNode;
 exports.parseBusinessProfileNode = parseBusinessProfileNode;
 exports.parseBusinessNotificationEvents = parseBusinessNotificationEvents;
-const incoming_1 = require("./incoming.js");
-const _proto_1 = require("../../proto.js");
-const constants_1 = require("../../protocol/constants.js");
-const nodes_1 = require("../../protocol/nodes.js");
-const helpers_1 = require("../../transport/node/helpers.js");
-const primitives_1 = require("../../util/primitives.js");
+const incoming_1 = require("../events/incoming");
+const _proto_1 = require("../../proto");
+const constants_1 = require("../../protocol/constants");
+const nodes_1 = require("../../protocol/nodes");
+const helpers_1 = require("../../transport/node/helpers");
+const primitives_1 = require("../../util/primitives");
 const VN_ISSUER_API = 'ent:wa';
 const VN_ISSUER_SMB = 'smb:wa';
 function parseCertificateContent(contentBytes) {

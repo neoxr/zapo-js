@@ -1,10 +1,10 @@
-import type { Logger } from '../../infra/log/types.js';
-import type { SignalIdentitySyncApi } from '../api/SignalIdentitySyncApi.js';
-import type { SignalSessionSyncApi } from '../api/SignalSessionSyncApi.js';
-import type { SignalProtocol } from './SignalProtocol.js';
-import type { SignalAddress, SignalSessionRecord } from '../types.js';
-import type { WaIdentityStore } from '../../store/contracts/identity.store.js';
-import type { WaSessionStore } from '../../store/contracts/session.store.js';
+import type { Logger } from '../../infra/log/types';
+import type { SignalIdentitySyncApi } from '../api/SignalIdentitySyncApi';
+import type { SignalSessionSyncApi } from '../api/SignalSessionSyncApi';
+import type { SignalProtocol } from '../session/SignalProtocol';
+import type { SignalAddress, SignalSessionRecord } from '../types';
+import type { WaIdentityStore } from '../../store/contracts/identity.store';
+import type { WaSessionStore } from '../../store/contracts/session.store';
 export interface SignalResolvedSessionTarget {
     readonly jid: string;
     readonly address: SignalAddress;

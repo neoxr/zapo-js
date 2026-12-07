@@ -1,4 +1,4 @@
-import type { PreKeyRecord } from '../../signal/types.js';
+import type { PreKeyRecord } from '../../signal/types';
 export interface WaPreKeyStore {
     putPreKey(record: PreKeyRecord): Promise<void>;
     getOrGenPreKeys(count: number, generator: (keyId: number) => PreKeyRecord | Promise<PreKeyRecord>): Promise<readonly PreKeyRecord[]>;

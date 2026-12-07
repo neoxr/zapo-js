@@ -1,5 +1,5 @@
 import { aesGcmDecrypt, aesGcmEncrypt, hkdfSplit, sha256, writeNonceCounter } from '../../crypto/index.js';
-import { WaNoiseSocket } from './WaNoiseSocket.js';
+import { WaNoiseSocket } from '../noise/WaNoiseSocket.js';
 import { EMPTY_BYTES } from '../../util/bytes.js';
 /**
  * Implements the Noise XX-style handshake state used by WaComms: tracks the

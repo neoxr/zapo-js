@@ -1,8 +1,8 @@
-import type { WriteBehindPersistence } from './WriteBehindPersistence.js';
-import type { WaIncomingMessageEvent } from '../types.js';
-import type { Logger } from '../../infra/log/types.js';
-import type { Proto } from '../../proto.js';
-import type { WaChatMetadataStore } from '../../store/contracts/chat-metadata.store.js';
+import type { WriteBehindPersistence } from '../persistence/WriteBehindPersistence';
+import type { WaIncomingMessageEvent } from '../types';
+import type { Logger } from '../../infra/log/types';
+import type { Proto } from '../../proto';
+import type { WaChatMetadataStore } from '../../store/contracts/chat-metadata.store';
 export interface WaPersistIncomingEphemeralSettingOptions {
     readonly logger: Logger;
     readonly writeBehind: WriteBehindPersistence;

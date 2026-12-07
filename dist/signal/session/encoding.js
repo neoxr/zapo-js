@@ -8,9 +8,9 @@ exports.decodeSignalSessionSnapshot = decodeSignalSessionSnapshot;
 exports.encodeSignalSessionRecord = encodeSignalSessionRecord;
 exports.decodeSignalSessionRecord = decodeSignalSessionRecord;
 exports.decodeSignalRemoteIdentity = decodeSignalRemoteIdentity;
-const _proto_1 = require("../../proto.js");
-const bytes_1 = require("../../util/bytes.js");
-const coercion_1 = require("../../util/coercion.js");
+const _proto_1 = require("../../proto");
+const bytes_1 = require("../../util/bytes");
+const coercion_1 = require("../../util/coercion");
 function encodeSignalSessionSnapshot(session) {
     return {
         sessionVersion: 3,

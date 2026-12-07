@@ -1,9 +1,9 @@
-import { type WaBlocklistResult, type WaPrivacyDisallowedListResult, type WaPrivacySettings } from '../events/privacy.js';
-import type { Logger } from '../../infra/log/types.js';
-import { type WaPrivacyDisallowedListSettingName, type WaPrivacySettingName, type WaPrivacySettingValueMap } from '../../protocol/privacy.js';
-import type { SignalUserJidPair } from '../../signal/api/SignalDeviceSyncApi.js';
-import type { WaContactStore } from '../../store/contracts/contact.store.js';
-import type { BinaryNode } from '../../transport/types.js';
+import { type WaBlocklistResult, type WaPrivacyDisallowedListResult, type WaPrivacySettings } from '../events/privacy';
+import type { Logger } from '../../infra/log/types';
+import { type WaPrivacyDisallowedListSettingName, type WaPrivacySettingName, type WaPrivacySettingValueMap } from '../../protocol/privacy';
+import type { SignalUserJidPair } from '../../signal/api/SignalDeviceSyncApi';
+import type { WaContactStore } from '../../store/contracts/contact.store';
+import type { BinaryNode } from '../../transport/types';
 /** JIDs to add to / remove from a category's disallowed list. */
 export interface WaPrivacyDisallowedListInput {
     readonly add?: readonly string[];

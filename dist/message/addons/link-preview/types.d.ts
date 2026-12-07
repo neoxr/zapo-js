@@ -1,7 +1,7 @@
 import type { Readable } from 'node:stream';
-import type { Logger } from '../../../infra/log/types.js';
-import type { proto } from '../../../proto.js';
-import type { WaProxyTransport } from '../../../transport/types.js';
+import type { Logger } from '../../../infra/log/types';
+import type { proto } from '../../../proto';
+import type { WaProxyTransport } from '../../../transport/types';
 export type WaLinkPreviewType = proto.Message.ExtendedTextMessage.PreviewType;
 export interface WaLinkPreviewThumbnailBytes {
     readonly bytes: Uint8Array;

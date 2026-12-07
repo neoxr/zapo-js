@@ -1,6 +1,6 @@
 import type { Readable } from 'node:stream';
-export declare const TEXT_ENCODER: import("util").TextEncoder;
-export declare const TEXT_DECODER: import("util").TextDecoder;
+export declare const TEXT_ENCODER: import("../util").TextEncoder;
+export declare const TEXT_DECODER: import("../util").TextDecoder;
 export declare const ZERO_BYTES: Readonly<Uint8Array>;
 export declare const EMPTY_BYTES: Readonly<Uint8Array<ArrayBuffer>>;
 /**

@@ -3,8 +3,8 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.buildCompanionHelloRequestNode = buildCompanionHelloRequestNode;
 exports.buildGetCountryCodeRequestNode = buildGetCountryCodeRequestNode;
 exports.buildCompanionFinishRequestNode = buildCompanionFinishRequestNode;
-const constants_1 = require("../../../protocol/constants.js");
-const bytes_1 = require("../../../util/bytes.js");
+const constants_1 = require("../../../protocol/constants");
+const bytes_1 = require("../../../util/bytes");
 function buildCompanionHelloRequestNode(args) {
     return {
         tag: constants_1.WA_NODE_TAGS.IQ,

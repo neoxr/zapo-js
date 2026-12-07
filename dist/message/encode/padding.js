@@ -2,7 +2,7 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.writeRandomPadMax16 = writeRandomPadMax16;
 exports.unpadPkcs7 = unpadPkcs7;
-const _crypto_1 = require("../../crypto/index.js");
+const _crypto_1 = require("../../crypto");
 const RANDOM_PAD_MAX_16_MASK = 0x0f;
 const PAD_SEED_BATCH_SIZE = 1024;
 let padSeedBuffer = null;

@@ -4,7 +4,7 @@ exports.isLabeledArgoWire = isLabeledArgoWire;
 exports.registerMexArgoWireType = registerMexArgoWireType;
 exports.resolveMexArgoWireType = resolveMexArgoWireType;
 exports.listMexArgoWireTypeNames = listMexArgoWireTypeNames;
-const argo_wire_types_1 = require("./argo-wire-types.js");
+const argo_wire_types_1 = require("../../node/mex/argo-wire-types");
 /**
  * Whether the type writes its own leading label in the core.
  *

@@ -1,5 +1,5 @@
-import type { SignalAddress } from '../../signal/types.js';
-import type { WaIdentityStore as WaIdentityStoreContract } from '../contracts/identity.store.js';
+import type { SignalAddress } from '../../signal/types';
+import type { WaIdentityStore as WaIdentityStoreContract } from '../contracts/identity.store';
 export interface WaIdentityMemoryStoreOptions {
     readonly maxRemoteIdentities?: number;
 }

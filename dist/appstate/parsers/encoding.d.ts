@@ -1,4 +1,4 @@
-import type { WaAppStateStoreData, WaAppStateSyncKey } from '../types.js';
+import type { WaAppStateStoreData, WaAppStateSyncKey } from '../types';
 type StoreRow = Readonly<Record<string, unknown>>;
 /** Serializes an app-state sync key fingerprint to its protobuf bytes, or `null` when absent. */
 export declare function encodeAppStateFingerprint(fingerprint: WaAppStateSyncKey['fingerprint']): Uint8Array | null;

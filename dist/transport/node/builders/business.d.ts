@@ -1,5 +1,5 @@
-import { type WaBusinessHoursDay, type WaBusinessHoursMode } from '../../../protocol/constants.js';
-import type { BinaryNode } from '../../types.js';
+import { type WaBusinessHoursDay, type WaBusinessHoursMode } from '../../../protocol/constants';
+import type { BinaryNode } from '../../types';
 export declare const WA_BUSINESS_PROFILE_VERSION = 116;
 export interface WaEditBusinessProfileInput {
     readonly address?: string;

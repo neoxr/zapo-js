@@ -1,7 +1,7 @@
-import { type WaNewsletterMexDeps } from './mex.js';
-import type { WaNewsletterAdminInfo, WaNewsletterAdminInviteInput, WaNewsletterAdminInviteResult, WaNewsletterCapability, WaNewsletterCapabilityExposure, WaNewsletterCreateInput, WaNewsletterFollowersOptions, WaNewsletterFollowersPage, WaNewsletterInsightMetricRequest, WaNewsletterMetadata, WaNewsletterPollVoter, WaNewsletterReactionSenders, WaNewsletterUpdateInput } from './types.js';
-import type { WaMexOperationResponses } from '../../mex.js';
-import { type WaTosQueryResult } from '../../transport/node/builders/tos.js';
+import { type WaNewsletterMexDeps } from '../newsletter/mex';
+import type { WaNewsletterAdminInfo, WaNewsletterAdminInviteInput, WaNewsletterAdminInviteResult, WaNewsletterCapability, WaNewsletterCapabilityExposure, WaNewsletterCreateInput, WaNewsletterFollowersOptions, WaNewsletterFollowersPage, WaNewsletterInsightMetricRequest, WaNewsletterMetadata, WaNewsletterPollVoter, WaNewsletterReactionSenders, WaNewsletterUpdateInput } from '../newsletter/types';
+import type { WaMexOperationResponses } from '../../mex';
+import { type WaTosQueryResult } from '../../transport/node/builders/tos';
 /** Admin-side newsletter operations (create/update/delete + insights). */
 export interface WaNewsletterAdminOps {
     /**

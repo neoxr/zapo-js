@@ -1,10 +1,10 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.parseOwnUsernameNotification = parseOwnUsernameNotification;
-const incoming_1 = require("./incoming.js");
-const nodes_1 = require("../../protocol/nodes.js");
-const username_1 = require("../../protocol/username.js");
-const helpers_1 = require("../../transport/node/helpers.js");
+const incoming_1 = require("../events/incoming");
+const nodes_1 = require("../../protocol/nodes");
+const username_1 = require("../../protocol/username");
+const helpers_1 = require("../../transport/node/helpers");
 /**
  * Reads the `<username>` child of an `account_sync` notification, `null` when
  * there is none. The shapes are tried in WhatsApp Web's order, so

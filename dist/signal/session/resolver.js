@@ -1,11 +1,11 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.createSignalSessionResolver = createSignalSessionResolver;
-const keys_1 = require("../../crypto/core/keys.js");
-const PromiseDedup_1 = require("../../infra/perf/PromiseDedup.js");
-const jid_1 = require("../../protocol/jid.js");
-const bytes_1 = require("../../util/bytes.js");
-const primitives_1 = require("../../util/primitives.js");
+const keys_1 = require("../../crypto/core/keys");
+const PromiseDedup_1 = require("../../infra/perf/PromiseDedup");
+const jid_1 = require("../../protocol/jid");
+const bytes_1 = require("../../util/bytes");
+const primitives_1 = require("../../util/primitives");
 /** Builds a {@link SignalSessionResolver} backed by the given Signal APIs and stores. */
 function createSignalSessionResolver(options) {
     const { signalProtocol, sessionStore, identityStore, signalIdentitySync, signalSessionSync, logger } = options;

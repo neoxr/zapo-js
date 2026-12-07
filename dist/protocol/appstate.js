@@ -1,7 +1,7 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.WA_APP_STATE_KDF_INFO = exports.WA_APP_STATE_KEY_TYPES = exports.WA_APP_STATE_SYNC_DATA_TYPE = exports.WA_APP_STATE_ERROR_CODES = exports.WA_APP_STATE_COLLECTION_STATES = exports.WA_APP_STATE_COLLECTIONS = void 0;
-const bytes_1 = require("../util/bytes.js");
+const bytes_1 = require("../util/bytes");
 exports.WA_APP_STATE_COLLECTIONS = Object.freeze({
     REGULAR: 'regular',
     REGULAR_LOW: 'regular_low',

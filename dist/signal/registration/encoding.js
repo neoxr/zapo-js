@@ -3,7 +3,7 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.decodeSignalRegistrationRow = decodeSignalRegistrationRow;
 exports.decodeSignalPreKeyRow = decodeSignalPreKeyRow;
 exports.decodeSignalSignedPreKeyRow = decodeSignalSignedPreKeyRow;
-const coercion_1 = require("../../util/coercion.js");
+const coercion_1 = require("../../util/coercion");
 /** Decodes a stored signal-registration SQL row into a {@link RegistrationInfo}. */
 function decodeSignalRegistrationRow(row) {
     return {

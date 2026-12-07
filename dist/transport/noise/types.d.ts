@@ -1,5 +1,5 @@
-import type { Proto } from '../../proto.js';
-import type { RegistrationInfo, SignedPreKeyRecord } from '../../signal/types.js';
+import type { Proto } from '../../proto';
+import type { RegistrationInfo, SignedPreKeyRecord } from '../../signal/types';
 /**
  * Platform advertised in the client payload user agent. `web` is the WhatsApp
  * Web shape (the default); `android` and `smb_android` emit a mobile-shaped

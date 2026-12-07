@@ -1,3 +1,3 @@
-export * from './tokens.js';
-export * from './encoder.js';
-export * from './decoder.js';
+export * from '../binary/tokens';
+export * from '../binary/encoder';
+export * from '../binary/decoder';

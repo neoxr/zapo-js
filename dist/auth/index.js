@@ -15,6 +15,6 @@ var __exportStar = (this && this.__exportStar) || function(m, exports) {
 };
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.WaAuthClient = void 0;
-__exportStar(require("./types.js"), exports);
-var WaAuthClient_1 = require("./WaAuthClient.js");
+__exportStar(require("./types"), exports);
+var WaAuthClient_1 = require("./WaAuthClient");
 Object.defineProperty(exports, "WaAuthClient", { enumerable: true, get: function () { return WaAuthClient_1.WaAuthClient; } });

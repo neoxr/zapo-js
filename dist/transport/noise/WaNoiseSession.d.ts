@@ -1,5 +1,5 @@
-import type { Logger } from '../../infra/log/types.js';
-import type { WaNoiseConfig } from '../types.js';
+import type { Logger } from '../../infra/log/types';
+import type { WaNoiseConfig } from '../types';
 export declare class WaNoiseSession {
     private readonly sendWire;
     private readonly logger;

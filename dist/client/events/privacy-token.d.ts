@@ -1,4 +1,4 @@
-import type { BinaryNode } from '../../transport/types.js';
+import type { BinaryNode } from '../../transport/types';
 export interface ParsedPrivacyToken {
     readonly type: string;
     readonly tokenBytes: Uint8Array;

@@ -11,10 +11,10 @@ exports.buildSetGroupMemberLinkModeIq = buildSetGroupMemberLinkModeIq;
 exports.buildSetGroupMemberShareGroupHistoryModeIq = buildSetGroupMemberShareGroupHistoryModeIq;
 exports.buildSetGroupEphemeralIq = buildSetGroupEphemeralIq;
 exports.buildJoinLinkedGroupIq = buildJoinLinkedGroupIq;
-const defaults_1 = require("../../../protocol/defaults.js");
-const group_1 = require("../../../protocol/group.js");
-const nodes_1 = require("../../../protocol/nodes.js");
-const query_1 = require("../query.js");
+const defaults_1 = require("../../../protocol/defaults");
+const group_1 = require("../../../protocol/group");
+const nodes_1 = require("../../../protocol/nodes");
+const query_1 = require("../../node/query");
 function buildCreateGroupIq(input) {
     const children = input.participants.map((jid) => ({
         tag: 'participant',

@@ -8,10 +8,10 @@ exports.generateDeviceIdentityAccountSignature = generateDeviceIdentityAccountSi
 exports.verifyDeviceSignature = verifyDeviceSignature;
 exports.signKeyIndexList = signKeyIndexList;
 exports.verifyKeyIndexListSignature = verifyKeyIndexListSignature;
-const _crypto_1 = require("../../crypto/index.js");
-const constants_1 = require("./constants.js");
-const bytes_1 = require("../../util/bytes.js");
-var constants_2 = require("./constants.js");
+const _crypto_1 = require("../../crypto");
+const constants_1 = require("../attestation/constants");
+const bytes_1 = require("../../util/bytes");
+var constants_2 = require("../attestation/constants");
 Object.defineProperty(exports, "ADV_PREFIX_ACCOUNT_KEY_INDEX", { enumerable: true, get: function () { return constants_2.ADV_PREFIX_ACCOUNT_KEY_INDEX; } });
 Object.defineProperty(exports, "ADV_PREFIX_ACCOUNT_SIGNATURE", { enumerable: true, get: function () { return constants_2.ADV_PREFIX_ACCOUNT_SIGNATURE; } });
 Object.defineProperty(exports, "ADV_PREFIX_DEVICE_SIGNATURE", { enumerable: true, get: function () { return constants_2.ADV_PREFIX_DEVICE_SIGNATURE; } });

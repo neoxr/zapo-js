@@ -1,4 +1,4 @@
-import { type HpkeSenderContext } from './hpke.js';
+import { type HpkeSenderContext } from '../music/hpke';
 /**
  * Oblivious HTTP client used for WhatsApp's "OHAI" gateway: Binary HTTP
  * (RFC 9292, known-length) request/response framing + HPKE encapsulation

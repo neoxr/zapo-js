@@ -1,9 +1,9 @@
-import type { WaAppStateMissingKeysEvent, WaAppStateSyncKey, WaAppStateSyncOptions, WaAppStateSyncResult } from '../types.js';
-import type { Logger } from '../../infra/log/types.js';
-import { type Proto } from '../../proto.js';
-import type { WaAppStateStore } from '../../store/contracts/appstate.store.js';
-import type { BinaryNode } from '../../transport/types.js';
-import type { ServerClock } from '../../util/clock.js';
+import type { WaAppStateMissingKeysEvent, WaAppStateSyncKey, WaAppStateSyncOptions, WaAppStateSyncResult } from '../types';
+import type { Logger } from '../../infra/log/types';
+import { type Proto } from '../../proto';
+import type { WaAppStateStore } from '../../store/contracts/appstate.store';
+import type { BinaryNode } from '../../transport/types';
+import type { ServerClock } from '../../util/clock';
 /**
  * Minimal message-key context for incoming app-state key protocol messages.
  * Uses the proto `Proto.IMessageKey` attribute names so callers can pass an

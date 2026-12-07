@@ -1,4 +1,4 @@
-import { decapsulateResponse, encapsulateRequest, encodeBhttpRequest } from './ohttp.js';
+import { decapsulateResponse, encapsulateRequest, encodeBhttpRequest } from '../music/ohttp.js';
 /**
  * GraphQL transport for WhatsApp's music backend (`acs.whatsapp.com/graphql`),
  * mirroring WA Web's `WAWebMusicGraphQLRequest`. Requests carry an ACS credential

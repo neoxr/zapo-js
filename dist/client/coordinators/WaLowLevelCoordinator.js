@@ -1,8 +1,8 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.createLowLevelCoordinator = createLowLevelCoordinator;
-const constants_1 = require("../../protocol/constants.js");
-const primitives_1 = require("../../util/primitives.js");
+const constants_1 = require("../../protocol/constants");
+const primitives_1 = require("../../util/primitives");
 /** Builds a {@link WaLowLevelCoordinator} from its transport dependencies. */
 function createLowLevelCoordinator(options) {
     const { logger, nodeOrchestrator, incomingNode, receiptQueue, isConnected } = options;

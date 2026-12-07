@@ -2,9 +2,9 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.WaMobileTcpSocketCtor = exports.WaMobileTcpSocket = void 0;
 const node_net_1 = require("node:net");
-const constants_1 = require("../../protocol/constants.js");
-const proxy_1 = require("../proxy.js");
-const bytes_1 = require("../../util/bytes.js");
+const constants_1 = require("../../protocol/constants");
+const proxy_1 = require("../proxy");
+const bytes_1 = require("../../util/bytes");
 /**
  * `RawWebSocket`-shaped adapter over a raw Node TCP socket. Used by the
  * mobile transport to speak the WhatsApp Mobile binary protocol over

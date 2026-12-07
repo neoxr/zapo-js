@@ -1,11 +1,11 @@
-import type { WaAuthCredentials } from '../../auth/types.js';
-import type { WaIncomingBotChunkEvent, WaIncomingMessageEvent, WaSendMessageOptions } from '../types.js';
-import type { Logger } from '../../infra/log/types.js';
-import type { WaMessageBuildResult, WaMessagePublishResult, WaSendMessageContent } from '../../message/types.js';
-import { proto } from '../../proto.js';
-import type { WaMessageSecretStore } from '../../store/contracts/message-secret.store.js';
-import type { WaMessageStore } from '../../store/contracts/message.store.js';
-import type { BinaryNode } from '../../transport/types.js';
+import type { WaAuthCredentials } from '../../auth/types';
+import type { WaIncomingBotChunkEvent, WaIncomingMessageEvent, WaSendMessageOptions } from '../types';
+import type { Logger } from '../../infra/log/types';
+import type { WaMessageBuildResult, WaMessagePublishResult, WaSendMessageContent } from '../../message/types';
+import { proto } from '../../proto';
+import type { WaMessageSecretStore } from '../../store/contracts/message-secret.store';
+import type { WaMessageStore } from '../../store/contracts/message.store';
+import type { BinaryNode } from '../../transport/types';
 export interface WaBotInfo {
     readonly jid: string;
     readonly fbidJid: string;

@@ -1,4 +1,4 @@
-import type { BinaryNode } from '../../transport/types.js';
+import type { BinaryNode } from '../../transport/types';
 export declare class WaReceiptQueue {
     private readonly maxSize;
     private readonly danglingReceipts;

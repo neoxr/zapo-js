@@ -1,4 +1,4 @@
-import type { SignalAddress } from './types.js';
+import type { SignalAddress } from './types';
 export interface SignalAddressParts {
     readonly user: string;
     readonly server: string;

@@ -1,14 +1,14 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.SignalDeviceSyncApi = void 0;
-const PromiseDedup_1 = require("../../infra/perf/PromiseDedup.js");
-const constants_1 = require("../../protocol/constants.js");
-const jid_1 = require("../../protocol/jid.js");
-const usync_1 = require("../../transport/node/builders/usync.js");
-const helpers_1 = require("../../transport/node/helpers.js");
-const query_1 = require("../../transport/node/query.js");
-const usync_2 = require("../../transport/node/usync.js");
-const primitives_1 = require("../../util/primitives.js");
+const PromiseDedup_1 = require("../../infra/perf/PromiseDedup");
+const constants_1 = require("../../protocol/constants");
+const jid_1 = require("../../protocol/jid");
+const usync_1 = require("../../transport/node/builders/usync");
+const helpers_1 = require("../../transport/node/helpers");
+const query_1 = require("../../transport/node/query");
+const usync_2 = require("../../transport/node/usync");
+const primitives_1 = require("../../util/primitives");
 function toLidSyncError(errorNode) {
     const { code, text } = errorNode.attrs;
     return { ...(code !== undefined ? { code } : {}), ...(text !== undefined ? { text } : {}) };

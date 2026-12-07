@@ -27,7 +27,7 @@ exports.resolveNativeCryptoBackend = resolveNativeCryptoBackend;
  * escape hatches are honoured by the callers, not here.
  */
 const node_fs_1 = require("node:fs");
-const primitives_1 = require("../util/primitives.js");
+const primitives_1 = require("../util/primitives");
 const WASM_MODULE_SPECIFIER = '@zapo-js/native/wasm/pkg/zapo_native_wasm.js';
 const WASM_BINARY_SPECIFIER = '@zapo-js/native/wasm/pkg/zapo_native_wasm_bg.wasm';
 function loadWasmBackend() {

@@ -1,8 +1,8 @@
-import type { WaMusicCatalogPage, WaMusicSearchOptions, WaMusicTrack } from '../../message/music/catalog.js';
-import type { WaMusicClipUsage, WaMusicCreationReport } from '../../message/music/report.js';
-import { type WaMusicClientOptions, type WaMusicClipOptions } from '../../message/music/WaMusicClient.js';
-import type { Proto } from '../../proto.js';
-import { type WaMexQuerySocket } from '../../transport/node/mex/client.js';
+import type { WaMusicCatalogPage, WaMusicSearchOptions, WaMusicTrack } from '../../message/music/catalog';
+import type { WaMusicClipUsage, WaMusicCreationReport } from '../../message/music/report';
+import { type WaMusicClientOptions, type WaMusicClipOptions } from '../../message/music/WaMusicClient';
+import type { Proto } from '../../proto';
+import { type WaMexQuerySocket } from '../../transport/node/mex/client';
 export interface WaMusicCoordinatorOptions extends Pick<WaMusicClientOptions, 'query' | 'country' | 'locale' | 'httpFetch' | 'isBusiness' | 'ohaiProxyUrl'> {
     readonly mexSocket: WaMexQuerySocket;
     /** Current own JID (`meJid`), used to derive the country when `country` is unset. */

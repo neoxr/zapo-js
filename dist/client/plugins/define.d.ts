@@ -1,5 +1,5 @@
-import type { WaClientPluginContext, WaClientPluginDefinition } from './types.js';
-import type { WaClient } from '../WaClient.js';
+import type { WaClientPluginContext, WaClientPluginDefinition } from '../plugins/types';
+import type { WaClient } from '../WaClient';
 interface WaClientBehaviorPluginInput {
     readonly id: string;
     readonly setup: (ctx: WaClientPluginContext) => void;

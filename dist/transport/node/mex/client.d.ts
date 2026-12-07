@@ -1,5 +1,5 @@
-import { type WaMexOperationResponses, type WaMexOperationVariables } from '../../../mex.js';
-import type { BinaryNode } from '../../types.js';
+import { type WaMexOperationResponses, type WaMexOperationVariables } from '../../../mex';
+import type { BinaryNode } from '../../types';
 export interface WaMexQuerySocket {
     readonly query: (node: BinaryNode, timeoutMs: number) => Promise<BinaryNode>;
 }

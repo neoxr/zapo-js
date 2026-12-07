@@ -1,4 +1,4 @@
-import type { SenderKeyRecord, SenderMessageKey } from '../types.js';
+import type { SenderKeyRecord, SenderMessageKey } from '../types';
 export interface SenderKeyMessageKeyDerivation {
     readonly nextChainKey: Uint8Array;
     readonly messageKey: SenderMessageKey;

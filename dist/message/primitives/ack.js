@@ -4,7 +4,7 @@ exports.isAckOrReceiptNode = isAckOrReceiptNode;
 exports.isNegativeAckNode = isNegativeAckNode;
 exports.isRetryableNegativeAck = isRetryableNegativeAck;
 exports.describeAckNode = describeAckNode;
-const constants_1 = require("../../protocol/constants.js");
+const constants_1 = require("../../protocol/constants");
 function isAckOrReceiptNode(node) {
     return node.tag === constants_1.WA_MESSAGE_TAGS.ACK || node.tag === constants_1.WA_MESSAGE_TAGS.RECEIPT;
 }

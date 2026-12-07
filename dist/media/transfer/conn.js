@@ -1,10 +1,10 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.parseMediaConnResponse = parseMediaConnResponse;
-const constants_1 = require("../../protocol/constants.js");
-const helpers_1 = require("../../transport/node/helpers.js");
-const query_1 = require("../../transport/node/query.js");
-const primitives_1 = require("../../util/primitives.js");
+const constants_1 = require("../../protocol/constants");
+const helpers_1 = require("../../transport/node/helpers");
+const query_1 = require("../../transport/node/query");
+const primitives_1 = require("../../util/primitives");
 /**
  * Parses a `media_conn` IQ response into a {@link WaMediaConn} (auth token,
  * absolute expiry, and host list). Throws on missing auth/ttl/hosts.

@@ -7,8 +7,8 @@ exports.encodeBhttpRequest = encodeBhttpRequest;
 exports.decodeBhttpResponse = decodeBhttpResponse;
 exports.encapsulateRequest = encapsulateRequest;
 exports.decapsulateResponse = decapsulateResponse;
-const hpke_1 = require("./hpke.js");
-const bytes_1 = require("../../util/bytes.js");
+const hpke_1 = require("../music/hpke");
+const bytes_1 = require("../../util/bytes");
 /**
  * Oblivious HTTP client used for WhatsApp's "OHAI" gateway: Binary HTTP
  * (RFC 9292, known-length) request/response framing + HPKE encapsulation

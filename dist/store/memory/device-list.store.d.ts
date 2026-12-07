@@ -1,5 +1,5 @@
-import type { Logger } from '../../infra/log/types.js';
-import type { WaDeviceListSnapshot, WaDeviceListStore } from '../contracts/device-list.store.js';
+import type { Logger } from '../../infra/log/types';
+import type { WaDeviceListSnapshot, WaDeviceListStore } from '../contracts/device-list.store';
 export interface WaDeviceListMemoryStoreOptions {
     readonly maxUsers?: number;
     /**

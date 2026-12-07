@@ -1,15 +1,15 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.WaAuthClient = void 0;
-const credentials_flow_1 = require("./credentials-flow.js");
-const WaPairingFlow_1 = require("./pairing/WaPairingFlow.js");
-const WaQrFlow_1 = require("./pairing/WaQrFlow.js");
-const WaShortcakeFlow_1 = require("./pairing/WaShortcakeFlow.js");
-const constants_1 = require("../protocol/constants.js");
-const global_1 = require("../transport/node/builders/global.js");
-const WaClientPayload_1 = require("../transport/noise/WaClientPayload.js");
-const bytes_1 = require("../util/bytes.js");
-const primitives_1 = require("../util/primitives.js");
+const credentials_flow_1 = require("./credentials-flow");
+const WaPairingFlow_1 = require("./pairing/WaPairingFlow");
+const WaQrFlow_1 = require("./pairing/WaQrFlow");
+const WaShortcakeFlow_1 = require("./pairing/WaShortcakeFlow");
+const constants_1 = require("../protocol/constants");
+const global_1 = require("../transport/node/builders/global");
+const WaClientPayload_1 = require("../transport/noise/WaClientPayload");
+const bytes_1 = require("../util/bytes");
+const primitives_1 = require("../util/primitives");
 /**
  * Owns the auth/pairing lifecycle and persistence of {@link WaAuthCredentials}.
  * Exposed as `client.auth` on a {@link WaClient}.

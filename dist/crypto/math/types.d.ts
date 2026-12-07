@@ -1,4 +1,4 @@
-import type { Fe } from './fe.js';
+import type { Fe } from '../math/fe';
 export interface ExtendedPoint {
     readonly x: Fe;
     readonly y: Fe;

@@ -1,4 +1,4 @@
-import { aeadKeyLength, aeadOpen, hkdfExpand, hkdfExtract, HPKE_NONCE_LENGTH, setupBaseSender } from './hpke.js';
+import { aeadKeyLength, aeadOpen, hkdfExpand, hkdfExtract, HPKE_NONCE_LENGTH, setupBaseSender } from '../music/hpke.js';
 import { concatBytes, TEXT_ENCODER } from '../../util/bytes.js';
 /**
  * Oblivious HTTP client used for WhatsApp's "OHAI" gateway: Binary HTTP

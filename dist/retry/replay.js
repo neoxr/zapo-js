@@ -1,17 +1,17 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.WaRetryReplayService = void 0;
-const icdc_1 = require("../message/crypto/icdc.js");
-const device_sent_1 = require("../message/encode/device-sent.js");
-const padding_1 = require("../message/encode/padding.js");
-const _proto_1 = require("../proto.js");
-const constants_1 = require("../protocol/constants.js");
-const jid_1 = require("../protocol/jid.js");
-const codec_1 = require("./codec.js");
-const binary_1 = require("../transport/binary/index.js");
-const message_1 = require("../transport/node/builders/message.js");
-const helpers_1 = require("../transport/node/helpers.js");
-const primitives_1 = require("../util/primitives.js");
+const icdc_1 = require("../message/crypto/icdc");
+const device_sent_1 = require("../message/encode/device-sent");
+const padding_1 = require("../message/encode/padding");
+const _proto_1 = require("../proto");
+const constants_1 = require("../protocol/constants");
+const jid_1 = require("../protocol/jid");
+const codec_1 = require("./codec");
+const binary_1 = require("../transport/binary");
+const message_1 = require("../transport/node/builders/message");
+const helpers_1 = require("../transport/node/helpers");
+const primitives_1 = require("../util/primitives");
 /**
  * Replays a previously-sent outbound message in response to an incoming
  * retry receipt. Dispatches to plaintext/encrypted/opaque-node handlers

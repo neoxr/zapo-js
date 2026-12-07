@@ -1,5 +1,5 @@
 import { WA_ADDRESSING_MODES, WA_DEFAULTS, WA_IQ_TYPES, WA_NODE_TAGS, WA_XMLNS } from '../../../protocol/constants.js';
-import { buildIqNode } from '../query.js';
+import { buildIqNode } from '../../node/query.js';
 export function buildGetProfilePictureIq(targetJid, type = 'preview', existingId, privacyTokenNode) {
     const pictureAttrs = {
         type,

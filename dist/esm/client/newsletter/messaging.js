@@ -1,5 +1,5 @@
-import { buildNewsletterMessageContent } from './content.js';
-import { ensureTosAccepted, runMex } from './mex.js';
+import { buildNewsletterMessageContent } from '../newsletter/content.js';
+import { ensureTosAccepted, runMex } from '../newsletter/mex.js';
 import { WA_NEWSLETTER_MUTE_TYPES, WA_NEWSLETTER_MUTE_VALUES } from '../../protocol/newsletter.js';
 import { WA_NEWSLETTER_NOTIFICATION_TAGS } from '../../protocol/notification.js';
 import { buildNewsletterMessageNode, buildNewsletterMessagesIq, buildNewsletterMessageUpdatesIq, buildNewsletterSubscribeLiveUpdatesIq, buildNewsletterViewReceiptNode } from '../../transport/node/builders/newsletter.js';

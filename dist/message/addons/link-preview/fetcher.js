@@ -1,10 +1,10 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.createDefaultLinkPreviewFetcher = createDefaultLinkPreviewFetcher;
-const _proto_1 = require("../../../proto.js");
-const proxy_1 = require("../../../transport/proxy.js");
-const bytes_1 = require("../../../util/bytes.js");
-const primitives_1 = require("../../../util/primitives.js");
+const _proto_1 = require("../../../proto");
+const proxy_1 = require("../../../transport/proxy");
+const bytes_1 = require("../../../util/bytes");
+const primitives_1 = require("../../../util/primitives");
 const DEFAULT_USER_AGENT = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36';
 const DEFAULT_TIMEOUT_MS = 3000;
 const DEFAULT_HTML_BYTES = 65536;

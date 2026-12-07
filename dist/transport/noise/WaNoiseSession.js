@@ -1,17 +1,17 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.WaNoiseSession = void 0;
-const _crypto_1 = require("../../crypto/index.js");
-const ConsoleLogger_1 = require("../../infra/log/ConsoleLogger.js");
-const _proto_1 = require("../../proto.js");
-const constants_1 = require("../../protocol/constants.js");
-const constants_2 = require("./constants.js");
-const WaClientPayload_1 = require("./WaClientPayload.js");
-const WaFrameCodec_1 = require("./WaFrameCodec.js");
-const WaNoiseCert_1 = require("./WaNoiseCert.js");
-const WaNoiseHandshake_1 = require("./WaNoiseHandshake.js");
-const bytes_1 = require("../../util/bytes.js");
-const primitives_1 = require("../../util/primitives.js");
+const _crypto_1 = require("../../crypto");
+const ConsoleLogger_1 = require("../../infra/log/ConsoleLogger");
+const _proto_1 = require("../../proto");
+const constants_1 = require("../../protocol/constants");
+const constants_2 = require("../noise/constants");
+const WaClientPayload_1 = require("../noise/WaClientPayload");
+const WaFrameCodec_1 = require("../noise/WaFrameCodec");
+const WaNoiseCert_1 = require("../noise/WaNoiseCert");
+const WaNoiseHandshake_1 = require("../noise/WaNoiseHandshake");
+const bytes_1 = require("../../util/bytes");
+const primitives_1 = require("../../util/primitives");
 function resolvePayload(payload) {
     if (payload instanceof Uint8Array) {
         return Promise.resolve(payload);

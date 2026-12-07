@@ -1,7 +1,7 @@
 import { createPrivateKey, createPublicKey, generateKeyPair, sign as nodeSign, verify as nodeVerify } from 'node:crypto';
 import { promisify } from 'node:util';
-import { ED25519_PKCS8_PREFIX, ED25519_SPKI_PREFIX } from './constants.js';
-import { pkcs8FromRawPrivate } from './types.js';
+import { ED25519_PKCS8_PREFIX, ED25519_SPKI_PREFIX } from '../curves/constants.js';
+import { pkcs8FromRawPrivate } from '../curves/types.js';
 import { assertByteLength, concatBytes, decodeBase64Url, toBytesView } from '../../util/bytes.js';
 const generateKeyPairAsync = promisify(generateKeyPair);
 const signAsync = promisify(nodeSign);

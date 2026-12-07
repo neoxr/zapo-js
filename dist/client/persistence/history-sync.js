@@ -3,16 +3,16 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.CONVERSATION_FIELDS = exports.HISTORY_SYNC_FIELDS = void 0;
 exports.runHistorySyncNotification = runHistorySyncNotification;
 exports.processHistorySyncNotification = processHistorySyncNotification;
-const history_blob_1 = require("./history-blob.js");
-const incoming_1 = require("../../message/primitives/incoming.js");
-const _proto_1 = require("../../proto.js");
-const jid_1 = require("../../protocol/jid.js");
-const message_1 = require("../../protocol/message.js");
-const username_1 = require("../../protocol/username.js");
-const bytes_1 = require("../../util/bytes.js");
-const primitives_1 = require("../../util/primitives.js");
-const proto_stream_1 = require("../../util/proto-stream.js");
-const protoscan_1 = require("../../util/protoscan.js");
+const history_blob_1 = require("../persistence/history-blob");
+const incoming_1 = require("../../message/primitives/incoming");
+const _proto_1 = require("../../proto");
+const jid_1 = require("../../protocol/jid");
+const message_1 = require("../../protocol/message");
+const username_1 = require("../../protocol/username");
+const bytes_1 = require("../../util/bytes");
+const primitives_1 = require("../../util/primitives");
+const proto_stream_1 = require("../../util/proto-stream");
+const protoscan_1 = require("../../util/protoscan");
 const HANDLED_SYNC_TYPES = new Set([
     _proto_1.proto.Message.HistorySyncType.INITIAL_BOOTSTRAP,
     _proto_1.proto.Message.HistorySyncType.RECENT,

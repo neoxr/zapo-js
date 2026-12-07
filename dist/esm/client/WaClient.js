@@ -693,7 +693,7 @@ class WaClientImpl extends EventEmitter {
  *
  * @example
  * ```ts
- * import { createPinoLogger, createStore, WaClient } from 'zapo-js'
+ * import { createPinoLogger, createStore, WaClient } from '..'
  * import { createSqliteStore } from '@zapo-js/store-sqlite'
  *
  * const store = createStore({

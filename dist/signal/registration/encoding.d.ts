@@ -1,4 +1,4 @@
-import type { PreKeyRecord, RegistrationInfo, SignedPreKeyRecord } from '../types.js';
+import type { PreKeyRecord, RegistrationInfo, SignedPreKeyRecord } from '../types';
 export interface SignalRegistrationRow extends Record<string, unknown> {
     readonly registration_id: unknown;
     readonly identity_pub_key: unknown;

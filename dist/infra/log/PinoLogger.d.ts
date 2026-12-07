@@ -1,4 +1,4 @@
-import { type Logger, type LogLevel } from './types.js';
+import { type Logger, type LogLevel } from '../log/types';
 type PinoLikeLogger = {
     level: string;
     trace: (...args: unknown[]) => void;

@@ -1,7 +1,7 @@
-import type { WaAuthCredentials } from '../../auth/types.js';
-import { type BuildChatstateNodeInput } from '../../transport/node/builders/chatstate.js';
-import { type BuildPresenceSubscribeNodeInput } from '../../transport/node/builders/presence.js';
-import type { BinaryNode } from '../../transport/types.js';
+import type { WaAuthCredentials } from '../../auth/types';
+import { type BuildChatstateNodeInput } from '../../transport/node/builders/chatstate';
+import { type BuildPresenceSubscribeNodeInput } from '../../transport/node/builders/presence';
+import type { BinaryNode } from '../../transport/types';
 /**
  * Coordinates own presence broadcasts and peer presence subscriptions.
  * Accessed via {@link WaClient.presence}.

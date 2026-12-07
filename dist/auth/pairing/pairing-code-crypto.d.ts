@@ -1,4 +1,4 @@
-import type { SignalKeyPair } from '../../crypto/curves/types.js';
+import type { SignalKeyPair } from '../../crypto/curves/types';
 export declare const PBKDF2_ITERATIONS: number;
 export declare function encodeBytesToCrockford(bytes: Uint8Array): string;
 export declare function normalizeCustomPairingCode(input: string): string;

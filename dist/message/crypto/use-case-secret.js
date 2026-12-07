@@ -4,8 +4,8 @@ exports.WA_USE_CASE_SECRET_MODIFICATION_TYPES = exports.WA_MESSAGE_SECRET_BYTES 
 exports.assertMessageSecret = assertMessageSecret;
 exports.ensureMessageSecret = ensureMessageSecret;
 exports.createUseCaseSecret = createUseCaseSecret;
-const _crypto_1 = require("../../crypto/index.js");
-const bytes_1 = require("../../util/bytes.js");
+const _crypto_1 = require("../../crypto");
+const bytes_1 = require("../../util/bytes");
 exports.WA_MESSAGE_SECRET_BYTES = 32;
 exports.WA_USE_CASE_SECRET_MODIFICATION_TYPES = Object.freeze({
     POLL_VOTE: 'Poll Vote',

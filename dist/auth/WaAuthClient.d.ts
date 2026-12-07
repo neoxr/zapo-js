@@ -1,11 +1,11 @@
-import { type WaShortcakeAssertionSigner } from './pairing/WaShortcakeFlow.js';
-import type { WaAuthClientOptions, WaAuthCredentials, WaAuthSocketOptions, WaSuccessPersistAttributes } from './types.js';
-import type { Logger } from '../infra/log/types.js';
-import type { WaAuthStore } from '../store/contracts/auth.store.js';
-import type { WaPreKeyStore } from '../store/contracts/pre-key.store.js';
-import type { WaSignalStore } from '../store/contracts/signal.store.js';
-import type { WaNoiseRootCa } from '../transport/noise/WaNoiseCert.js';
-import type { BinaryNode, WaCommsConfig } from '../transport/types.js';
+import { type WaShortcakeAssertionSigner } from './pairing/WaShortcakeFlow';
+import type { WaAuthClientOptions, WaAuthCredentials, WaAuthSocketOptions, WaSuccessPersistAttributes } from './types';
+import type { Logger } from '../infra/log/types';
+import type { WaAuthStore } from '../store/contracts/auth.store';
+import type { WaPreKeyStore } from '../store/contracts/pre-key.store';
+import type { WaSignalStore } from '../store/contracts/signal.store';
+import type { WaNoiseRootCa } from '../transport/noise/WaNoiseCert';
+import type { BinaryNode, WaCommsConfig } from '../transport/types';
 type WaAuthClientDeps = Readonly<{
     readonly logger: Logger;
     readonly authStore: WaAuthStore;

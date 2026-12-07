@@ -1,7 +1,7 @@
 import { WA_DEFAULTS } from '../../../protocol/defaults.js';
 import { WA_GROUP_MEMBERSHIP_ACTION_TAGS } from '../../../protocol/group.js';
 import { WA_IQ_TYPES, WA_XMLNS } from '../../../protocol/nodes.js';
-import { buildIqNode } from '../query.js';
+import { buildIqNode } from '../../node/query.js';
 export function buildCreateGroupIq(input) {
     const children = input.participants.map((jid) => ({
         tag: 'participant',

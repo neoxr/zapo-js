@@ -1,6 +1,6 @@
-import { BASE_POINT, FE_TWO_D, IDENTITY_POINT } from './constants.js';
-import { fe, feAdd, feCopy, feInv, feMul, feNeg, fePack, feSub } from './fe.js';
-import { modGroup } from './mod.js';
+import { BASE_POINT, FE_TWO_D, IDENTITY_POINT } from '../math/constants.js';
+import { fe, feAdd, feCopy, feInv, feMul, feNeg, fePack, feSub } from '../math/fe.js';
+import { modGroup } from '../math/mod.js';
 // Pre-allocated temporaries for point operations (safe: JS is single-threaded)
 const _a = fe();
 const _b = fe();

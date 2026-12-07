@@ -1,17 +1,17 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.createProfileCoordinator = createProfileCoordinator;
-const jid_1 = require("../../protocol/jid.js");
-const nodes_1 = require("../../protocol/nodes.js");
-const username_1 = require("../../protocol/username.js");
-const profile_1 = require("../../transport/node/builders/profile.js");
-const usync_1 = require("../../transport/node/builders/usync.js");
-const helpers_1 = require("../../transport/node/helpers.js");
-const client_1 = require("../../transport/node/mex/client.js");
-const query_1 = require("../../transport/node/query.js");
-const usync_2 = require("../../transport/node/usync.js");
-const coercion_1 = require("../../util/coercion.js");
-const primitives_1 = require("../../util/primitives.js");
+const jid_1 = require("../../protocol/jid");
+const nodes_1 = require("../../protocol/nodes");
+const username_1 = require("../../protocol/username");
+const profile_1 = require("../../transport/node/builders/profile");
+const usync_1 = require("../../transport/node/builders/usync");
+const helpers_1 = require("../../transport/node/helpers");
+const client_1 = require("../../transport/node/mex/client");
+const query_1 = require("../../transport/node/query");
+const usync_2 = require("../../transport/node/usync");
+const coercion_1 = require("../../util/coercion");
+const primitives_1 = require("../../util/primitives");
 function parseProfilePicture(result) {
     const pictureNode = (0, helpers_1.findNodeChild)(result, nodes_1.WA_NODE_TAGS.PICTURE);
     if (!pictureNode) {
@@ -411,17 +411,54 @@ function createProfileCoordinator(options) {
             return parseUsernameLookup(result);
         },
         getCountryCodes: async (jids) => {
-            const data = await (0, client_1.runMexQuery)(mexSocket, 'Usync', {
-                include_country_code: true,
-                input: {
-                    query_input: jids.map((jid) => ({ jid })),
-                    telemetry: { context: 'INTERACTIVE' }
+            const unique = [...new Set(jids.map((j) => j.replace(/:\d+@/, '@')))];
+            if (unique.length === 0)
+                return [];
+            const toIso = (v) => {
+                const s = typeof v === 'string' ? v.trim().toUpperCase() : '';
+                return /^[A-Z]{2}$/.test(s) ? s : null;
+            };
+            const query = async (batch) => {
+                const data = await (0, client_1.runMexQuery)(mexSocket, 'Usync', {
+                    include_username: false,
+                    include_country_code: true,
+                    include_orgs: false,
+                    input: {
+                        query_input: batch.map((jid) => ({ jid })),
+                        telemetry: { context: 'INTERACTIVE' }
+                    }
+                });
+                const byJid = new Map();
+                for (const u of data?.xwa2_fetch_wa_users ?? []) {
+                    const jid = u.jid ?? u.id;
+                    if (jid)
+                        byJid.set(jid, toIso(u.country_code));
                 }
-            });
-            return (data?.xwa2_fetch_wa_users ?? []).map((u) => ({
-                jid: u.jid ?? u.id,
-                countryCode: u.country_code ?? null // server kadang tidak mengirimnya
-            }));
+                return byJid;
+            };
+            const out = new Map();
+            try {
+                const byJid = await query(unique);
+                for (const jid of unique) {
+                    out.set(jid, { jid, countryCode: byJid.get(jid) ?? null });
+                }
+            }
+            catch {
+                for (const jid of unique) {
+                    try {
+                        const byJid = await query([jid]);
+                        out.set(jid, { jid, countryCode: byJid.get(jid) ?? null });
+                    }
+                    catch (error) {
+                        out.set(jid, {
+                            jid,
+                            countryCode: null,
+                            error: error instanceof Error ? error.message : String(error)
+                        });
+                    }
+                }
+            }
+            return unique.map((jid) => out.get(jid)); // urutan sama dengan input
         },
         getOwnUsername: async () => {
             try {

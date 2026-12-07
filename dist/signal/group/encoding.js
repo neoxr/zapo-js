@@ -3,8 +3,8 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.encodeSenderKeyRecord = encodeSenderKeyRecord;
 exports.decodeSenderKeyRecord = decodeSenderKeyRecord;
 exports.decodeSenderKeyDistributionRow = decodeSenderKeyDistributionRow;
-const _proto_1 = require("../../proto.js");
-const coercion_1 = require("../../util/coercion.js");
+const _proto_1 = require("../../proto");
+const coercion_1 = require("../../util/coercion");
 /** Serializes a {@link SenderKeyRecord} into the Signal `SenderKeyRecordStructure` protobuf. */
 function encodeSenderKeyRecord(record) {
     return _proto_1.proto.SenderKeyRecordStructure.encode({

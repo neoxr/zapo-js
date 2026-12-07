@@ -3,9 +3,9 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.decodeExactLength = decodeExactLength;
 exports.parseUint = parseUint;
 exports.parseSignalKeyBundleFromNode = parseSignalKeyBundleFromNode;
-const constants_1 = require("../../protocol/constants.js");
-const constants_2 = require("./constants.js");
-const helpers_1 = require("../../transport/node/helpers.js");
+const constants_1 = require("../../protocol/constants");
+const constants_2 = require("../api/constants");
+const helpers_1 = require("../../transport/node/helpers");
 function decodeExactLength(value, field, expectedLength) {
     const bytes = (0, helpers_1.decodeNodeContentBase64OrBytes)(value, field);
     if (bytes.byteLength !== expectedLength) {

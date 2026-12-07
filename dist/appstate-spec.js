@@ -6,7 +6,7 @@ exports.resolveEnumObject = resolveEnumObject;
 exports.encodeEnumValue = encodeEnumValue;
 exports.decodeEnumValue = decodeEnumValue;
 exports.decodeIndexArgsFromSchema = decodeIndexArgsFromSchema;
-const _proto_1 = require("./proto.js");
+const _proto_1 = require("./proto");
 const appstate_1 = require("../spec/appstate");
 var appstate_2 = require("../spec/appstate");
 Object.defineProperty(exports, "WA_APPSTATE_COLLECTIONS", { enumerable: true, get: function () { return appstate_2.WA_APPSTATE_COLLECTIONS; } });

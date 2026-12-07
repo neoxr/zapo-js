@@ -12,13 +12,13 @@ exports.identifyEncryptedAddon = identifyEncryptedAddon;
 exports.decodeAddonPlaintext = decodeAddonPlaintext;
 exports.resolveParentMessageSecret = resolveParentMessageSecret;
 exports.resolvePollOptionNames = resolvePollOptionNames;
-const _crypto_1 = require("../../crypto/index.js");
-const use_case_secret_1 = require("./use-case-secret.js");
-const content_1 = require("../encode/content.js");
-const _proto_1 = require("../../proto.js");
-const jid_1 = require("../../protocol/jid.js");
-const bytes_1 = require("../../util/bytes.js");
-const primitives_1 = require("../../util/primitives.js");
+const _crypto_1 = require("../../crypto");
+const use_case_secret_1 = require("../crypto/use-case-secret");
+const content_1 = require("../encode/content");
+const _proto_1 = require("../../proto");
+const jid_1 = require("../../protocol/jid");
+const bytes_1 = require("../../util/bytes");
+const primitives_1 = require("../../util/primitives");
 const WA_ADDON_ENCRYPTION_NONCE_BYTES = 12;
 /** Returns `true` when an addon kind binds its AES-GCM ciphertext to additional data (polls + event responses). */
 function shouldUseAddonAdditionalData(modificationType) {

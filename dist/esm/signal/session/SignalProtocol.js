@@ -3,10 +3,10 @@ import { ConsoleLogger } from '../../infra/log/ConsoleLogger.js';
 import { StoreLock } from '../../infra/perf/StoreLock.js';
 import { signalAddressKey } from '../../protocol/jid.js';
 import { MAX_PREV_SESSIONS } from '../constants.js';
-import { encodeSignalSessionSnapshot } from './encoding.js';
-import { decryptMsg, decryptMsgFromSession, encryptMsg } from './SignalRatchet.js';
-import { deserializeMsg, deserializePkMsg, requirePreKey, requireSignedPreKey } from './SignalSerializer.js';
-import { findMatchingSession, generateSerializedKeyPair, initiateSessionIncoming, initiateSessionOutgoing, requireLocalIdentity, toSerializedKeyPair } from './SignalSession.js';
+import { encodeSignalSessionSnapshot } from '../session/encoding.js';
+import { decryptMsg, decryptMsgFromSession, encryptMsg } from '../session/SignalRatchet.js';
+import { deserializeMsg, deserializePkMsg, requirePreKey, requireSignedPreKey } from '../session/SignalSerializer.js';
+import { findMatchingSession, generateSerializedKeyPair, initiateSessionIncoming, initiateSessionOutgoing, requireLocalIdentity, toSerializedKeyPair } from '../session/SignalSession.js';
 import { uint8Equal } from '../../util/bytes.js';
 function signalAddressLockKey(address) {
     return `signal:${signalAddressKey(address)}`;

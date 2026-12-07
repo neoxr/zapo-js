@@ -1,9 +1,9 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.withAppStateLock = withAppStateLock;
-const SharedExclusiveGate_1 = require("../../infra/perf/SharedExclusiveGate.js");
-const StoreLock_1 = require("../../infra/perf/StoreLock.js");
-const bytes_1 = require("../../util/bytes.js");
+const SharedExclusiveGate_1 = require("../../infra/perf/SharedExclusiveGate");
+const StoreLock_1 = require("../../infra/perf/StoreLock");
+const bytes_1 = require("../../util/bytes");
 const WA_APPSTATE_CLEAR_KEY = 'appstate:clear';
 function withAppStateLock(store) {
     const lock = new StoreLock_1.StoreLock();

@@ -1,4 +1,4 @@
-import type { SignalAddress, SignalSessionRecord } from '../../signal/types.js';
+import type { SignalAddress, SignalSessionRecord } from '../../signal/types';
 export interface WaSessionStore {
     hasSession(address: SignalAddress): Promise<boolean>;
     hasSessions(addresses: readonly SignalAddress[]): Promise<readonly boolean[]>;

@@ -1,7 +1,7 @@
 import { toRawPubKey } from '../../../crypto/core/keys.js';
 import { WA_DEFAULTS, WA_IQ_TYPES, WA_NODE_TAGS, WA_XMLNS } from '../../../protocol/constants.js';
 import { SIGNAL_KEY_BUNDLE_TYPE_BYTES } from '../../../signal/api/constants.js';
-import { buildIqNode } from '../query.js';
+import { buildIqNode } from '../../node/query.js';
 import { intToBytes } from '../../../util/bytes.js';
 function buildSignedPreKeyNode(signedPreKey) {
     return {

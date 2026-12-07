@@ -1,15 +1,15 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.WaAppStateCrypto = void 0;
-const constants_1 = require("../constants.js");
-const hkdf_1 = require("../../crypto/core/hkdf.js");
-const primitives_1 = require("../../crypto/core/primitives.js");
-const random_1 = require("../../crypto/core/random.js");
-const _proto_1 = require("../../proto.js");
-const constants_2 = require("../../protocol/constants.js");
-const bytes_1 = require("../../util/bytes.js");
-const collections_1 = require("../../util/collections.js");
-const primitives_2 = require("../../util/primitives.js");
+const constants_1 = require("../constants");
+const hkdf_1 = require("../../crypto/core/hkdf");
+const primitives_1 = require("../../crypto/core/primitives");
+const random_1 = require("../../crypto/core/random");
+const _proto_1 = require("../../proto");
+const constants_2 = require("../../protocol/constants");
+const bytes_1 = require("../../util/bytes");
+const collections_1 = require("../../util/collections");
+const primitives_2 = require("../../util/primitives");
 const DEFAULT_DERIVED_KEYS_CACHE_MAX_SIZE = 256;
 /**
  * Implements the app-state mutation cryptography: HKDF key derivation (with

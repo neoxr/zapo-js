@@ -1,8 +1,8 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.WaPrivacyTokenMemoryStore = void 0;
-const coercion_1 = require("../../util/coercion.js");
-const collections_1 = require("../../util/collections.js");
+const coercion_1 = require("../../util/coercion");
+const collections_1 = require("../../util/collections");
 const DEFAULT_MAX_ENTRIES = 10000;
 class WaPrivacyTokenMemoryStore {
     constructor(maxEntries) {

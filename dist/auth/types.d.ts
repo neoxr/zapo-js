@@ -1,10 +1,10 @@
-import type { SignalKeyPair } from '../crypto/curves/types.js';
-import type { Proto } from '../proto.js';
-import type { RegistrationInfo, SignedPreKeyRecord } from '../signal/types.js';
-import type { WaUserAgentPlatform } from '../transport/noise/types.js';
-import type { WaMobileTransportDeviceInfo } from '../transport/noise/WaMobileClientPayload.js';
-import type { WaCommsConfig, WaProxyTransport } from '../transport/types.js';
-export type { WaMobileTransportDeviceInfo } from '../transport/noise/WaMobileClientPayload.js';
+import type { SignalKeyPair } from '../crypto/curves/types';
+import type { Proto } from '../proto';
+import type { RegistrationInfo, SignedPreKeyRecord } from '../signal/types';
+import type { WaUserAgentPlatform } from '../transport/noise/types';
+import type { WaMobileTransportDeviceInfo } from '../transport/noise/WaMobileClientPayload';
+import type { WaCommsConfig, WaProxyTransport } from '../transport/types';
+export type { WaMobileTransportDeviceInfo } from '../transport/noise/WaMobileClientPayload';
 /**
  * @sensitive Contains private key material (`noiseKeyPair`, `signedPreKey`,
  * `advSecretKey`, `serverStaticKey`, `companionEncStatic`). Never log, serialize

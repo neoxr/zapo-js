@@ -2,7 +2,7 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.WA_PREVIEW_MEDIA_HKDF_INFO = exports.WA_MEDIA_HKDF_INFO = void 0;
 exports.getWaMediaHkdfInfo = getWaMediaHkdfInfo;
-const bytes_1 = require("../util/bytes.js");
+const bytes_1 = require("../util/bytes");
 const IMAGE_KEYS = bytes_1.TEXT_ENCODER.encode('WhatsApp Image Keys');
 const VIDEO_KEYS = bytes_1.TEXT_ENCODER.encode('WhatsApp Video Keys');
 const AUDIO_KEYS = bytes_1.TEXT_ENCODER.encode('WhatsApp Audio Keys');

@@ -1,4 +1,4 @@
-import type { AppStateCollectionName } from './types.js';
+import type { AppStateCollectionName } from './types';
 export declare const APP_STATE_DERIVED_KEY_LENGTH = 160;
 export declare const APP_STATE_DERIVED_INDEX_KEY_END = 32;
 export declare const APP_STATE_DERIVED_VALUE_ENCRYPTION_KEY_END = 64;

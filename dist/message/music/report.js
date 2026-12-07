@@ -5,8 +5,8 @@ exports.buildCreationReportVariables = buildCreationReportVariables;
 exports.buildSongBatchVariables = buildSongBatchVariables;
 exports.parseCreationReport = parseCreationReport;
 exports.encodeCountryBlocklist = encodeCountryBlocklist;
-const catalog_1 = require("./catalog.js");
-const graphql_1 = require("./graphql.js");
+const catalog_1 = require("../music/catalog");
+const graphql_1 = require("../music/graphql");
 /** Creation reporting (WA Web: `WAWebMusicCreationReporter`): registers a clip and yields its media id. */
 exports.MUSIC_CREATION_REPORT_DOC_ID = '9431011343674518';
 /** GraphQL error code meaning the song is not available to the account. */

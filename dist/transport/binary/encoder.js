@@ -2,9 +2,9 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.encodeBinaryNode = encodeBinaryNode;
 exports.encodeBinaryNodeStanza = encodeBinaryNodeStanza;
-const constants_1 = require("../../protocol/constants.js");
-const constants_2 = require("./constants.js");
-const bytes_1 = require("../../util/bytes.js");
+const constants_1 = require("../../protocol/constants");
+const constants_2 = require("../binary/constants");
+const bytes_1 = require("../../util/bytes");
 class ByteWriter {
     constructor(initialCapacity = 256) {
         this.buffer = new Uint8Array(initialCapacity);

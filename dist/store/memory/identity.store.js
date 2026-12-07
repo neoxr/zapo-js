@@ -1,9 +1,9 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.WaIdentityMemoryStore = void 0;
-const jid_1 = require("../../protocol/jid.js");
-const coercion_1 = require("../../util/coercion.js");
-const collections_1 = require("../../util/collections.js");
+const jid_1 = require("../../protocol/jid");
+const coercion_1 = require("../../util/coercion");
+const collections_1 = require("../../util/collections");
 const DEFAULT_MAX_REMOTE_IDENTITIES = 8192;
 class WaIdentityMemoryStore {
     constructor(options = {}) {

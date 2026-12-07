@@ -1,9 +1,9 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.buildGetAbPropsIq = buildGetAbPropsIq;
-const abprops_1 = require("../../../protocol/abprops.js");
-const constants_1 = require("../../../protocol/constants.js");
-const query_1 = require("../query.js");
+const abprops_1 = require("../../../protocol/abprops");
+const constants_1 = require("../../../protocol/constants");
+const query_1 = require("../../node/query");
 function buildGetAbPropsIq(options) {
     const propsAttrs = {
         protocol: abprops_1.WA_ABPROPS_PROTOCOL_VERSION

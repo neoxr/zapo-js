@@ -8,8 +8,8 @@ exports.setupBaseSender = setupBaseSender;
 exports.aeadOpen = aeadOpen;
 exports.aeadKeyLength = aeadKeyLength;
 const node_crypto_1 = require("node:crypto");
-const X25519_1 = require("../../crypto/curves/X25519.js");
-const bytes_1 = require("../../util/bytes.js");
+const X25519_1 = require("../../crypto/curves/X25519");
+const bytes_1 = require("../../util/bytes");
 /**
  * Minimal RFC 9180 HPKE (base mode) for the single suite family WhatsApp's OHAI
  * gateway advertises: DHKEM(X25519, HKDF-SHA256) + HKDF-SHA256 with either

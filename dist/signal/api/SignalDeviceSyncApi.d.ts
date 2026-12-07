@@ -1,7 +1,7 @@
-import type { Logger } from '../../infra/log/types.js';
-import type { WaDeviceListStore } from '../../store/contracts/device-list.store.js';
-import { type WaUsyncSidGenerator } from '../../transport/node/usync.js';
-import type { BinaryNode } from '../../transport/types.js';
+import type { Logger } from '../../infra/log/types';
+import type { WaDeviceListStore } from '../../store/contracts/device-list.store';
+import { type WaUsyncSidGenerator } from '../../transport/node/usync';
+import type { BinaryNode } from '../../transport/types';
 interface SignalDeviceSyncApiOptions {
     readonly logger: Logger;
     readonly query: (node: BinaryNode, timeoutMs?: number) => Promise<BinaryNode>;

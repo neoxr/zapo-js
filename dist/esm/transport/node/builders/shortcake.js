@@ -1,5 +1,5 @@
 import { WA_DEFAULTS, WA_IQ_TYPES, WA_NODE_TAGS, WA_XMLNS } from '../../../protocol/constants.js';
-import { buildIqNode } from '../query.js';
+import { buildIqNode } from '../../node/query.js';
 /**
  * IQ builders for the WhatsApp "Shortcake" companion-linking protocol
  * (`xmlns="md"`). Wire shapes mirror the official client's

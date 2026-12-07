@@ -1,7 +1,7 @@
-import type { WaAuthCredentials } from '../../auth/types.js';
-import { type WaBlocklistResult } from './privacy.js';
-import type { Logger } from '../../infra/log/types.js';
-import type { BinaryNode } from '../../transport/types.js';
+import type { WaAuthCredentials } from '../../auth/types';
+import { type WaBlocklistResult } from '../events/privacy';
+import type { Logger } from '../../infra/log/types';
+import type { BinaryNode } from '../../transport/types';
 export interface WaDirtyBit {
     readonly type: string;
     readonly timestamp: number;

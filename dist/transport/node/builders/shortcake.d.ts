@@ -1,4 +1,4 @@
-import type { BinaryNode } from '../../types.js';
+import type { BinaryNode } from '../../types';
 /** `<iq type="get" xmlns="md"><passkey_request_options/></iq>` */
 export declare function buildGetPasskeyRequestOptionsRequestNode(): BinaryNode;
 /** `<iq type="get" xmlns="md"><ref/></iq>` */

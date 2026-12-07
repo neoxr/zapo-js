@@ -2,15 +2,15 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.xeddsaVerify = xeddsaVerify;
 exports.xeddsaSign = xeddsaSign;
-const primitives_1 = require("./primitives.js");
-const random_1 = require("./random.js");
-const Ed25519_1 = require("../curves/Ed25519.js");
-const X25519_1 = require("../curves/X25519.js");
-const edwards_1 = require("../math/edwards.js");
-const le_1 = require("../math/le.js");
-const mod_1 = require("../math/mod.js");
-const nativeBackend_1 = require("../nativeBackend.js");
-const bytes_1 = require("../../util/bytes.js");
+const primitives_1 = require("../core/primitives");
+const random_1 = require("../core/random");
+const Ed25519_1 = require("../curves/Ed25519");
+const X25519_1 = require("../curves/X25519");
+const edwards_1 = require("../math/edwards");
+const le_1 = require("../math/le");
+const mod_1 = require("../math/mod");
+const nativeBackend_1 = require("../nativeBackend");
+const bytes_1 = require("../../util/bytes");
 const PREFIX_SIGNATURE_RANDOM = new Uint8Array([
     0xfe, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
     0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff

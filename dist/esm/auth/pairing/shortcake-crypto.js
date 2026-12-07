@@ -1,4 +1,4 @@
-import { encodeBytesToCrockford } from './pairing-code-crypto.js';
+import { encodeBytesToCrockford } from '../pairing/pairing-code-crypto.js';
 import { aesGcmEncrypt, hkdf, randomBytesAsync, sha256 } from '../../crypto/index.js';
 import { X25519 } from '../../crypto/curves/X25519.js';
 import { proto } from '../../proto.js';

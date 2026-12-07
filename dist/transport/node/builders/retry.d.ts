@@ -1,5 +1,5 @@
-import type { WaRetryKeyBundle } from '../../../retry/types.js';
-import type { BinaryNode } from '../../types.js';
+import type { WaRetryKeyBundle } from '../../../retry/types';
+import type { BinaryNode } from '../../types';
 export declare function buildRetryReceiptNode(input: {
     readonly stanzaId: string;
     readonly to: string;

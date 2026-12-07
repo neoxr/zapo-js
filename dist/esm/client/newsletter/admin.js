@@ -1,5 +1,5 @@
-import { ensureTosAccepted, runMex } from './mex.js';
-import { parseAdminCapabilities, parseAdminInfo, parseAdminInviteResult, parseFollowers, parseNewsletterMetadata, parsePendingInvites, parsePollVoters, parseReactionSenders } from './parse.js';
+import { ensureTosAccepted, runMex } from '../newsletter/mex.js';
+import { parseAdminCapabilities, parseAdminInfo, parseAdminInviteResult, parseFollowers, parseNewsletterMetadata, parsePendingInvites, parsePollVoters, parseReactionSenders } from '../newsletter/parse.js';
 import { buildTosQueryIq, buildTosUpdateIq, parseTosQueryResponse } from '../../transport/node/builders/tos.js';
 import { assertIqResult } from '../../transport/node/query.js';
 import { bytesToBase64 } from '../../util/bytes.js';

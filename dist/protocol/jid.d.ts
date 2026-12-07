@@ -1,4 +1,4 @@
-import type { SignalAddress } from '../signal/types.js';
+import type { SignalAddress } from '../signal/types';
 /**
  * Splits a JID into `user` and `server` parts at the `@` separator.
  * Throws if the input does not contain a valid `user@server` shape.

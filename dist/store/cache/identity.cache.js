@@ -1,8 +1,8 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.withIdentityCache = withIdentityCache;
-const identity_store_1 = require("../memory/identity.store.js");
-const collections_1 = require("../../util/collections.js");
+const identity_store_1 = require("../memory/identity.store");
+const collections_1 = require("../../util/collections");
 /** L1 with idle expiry; hits keep it in access order, so the cap evicts the LRU entry. */
 class IdleIdentityMemoryStore extends identity_store_1.WaIdentityMemoryStore {
     constructor(maxRemoteIdentities, expiry) {

@@ -1,6 +1,6 @@
-import type { Logger } from '../../infra/log/types.js';
-import type { WaRetryOutboundMessageRecord, WaRetryOutboundState } from '../../retry/types.js';
-import type { WaRetryStore } from '../contracts/retry.store.js';
+import type { Logger } from '../../infra/log/types';
+import type { WaRetryOutboundMessageRecord, WaRetryOutboundState } from '../../retry/types';
+import type { WaRetryStore } from '../contracts/retry.store';
 export interface WaRetryMemoryStoreOptions {
     readonly maxOutboundMessages?: number;
     readonly maxInboundCounters?: number;

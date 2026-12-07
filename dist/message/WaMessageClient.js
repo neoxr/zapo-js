@@ -1,11 +1,11 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.WaMessageClient = void 0;
-const ack_1 = require("./primitives/ack.js");
-const constants_1 = require("../protocol/constants.js");
-const global_1 = require("../transport/node/builders/global.js");
-const async_1 = require("../util/async.js");
-const primitives_1 = require("../util/primitives.js");
+const ack_1 = require("./primitives/ack");
+const constants_1 = require("../protocol/constants");
+const global_1 = require("../transport/node/builders/global");
+const async_1 = require("../util/async");
+const primitives_1 = require("../util/primitives");
 const WA_RETRYABLE_PUBLISH_ERROR_RE = /timeout|socket|connection|closed/i;
 class MessagePublishNackError extends Error {
     constructor(message, retryable) {

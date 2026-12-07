@@ -1,9 +1,9 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.resolveWaDeviceIdentity = resolveWaDeviceIdentity;
-const browser_1 = require("./browser.js");
-const defaults_1 = require("./defaults.js");
-const runtime_1 = require("../util/runtime.js");
+const browser_1 = require("./browser");
+const defaults_1 = require("./defaults");
+const runtime_1 = require("../util/runtime");
 /**
  * Resolves the device identity from raw options, applying the shared defaults:
  * browser falls back to {@link WA_DEFAULTS}.DEVICE_BROWSER, OS name and version

@@ -1,24 +1,24 @@
 import { EventEmitter } from 'node:events';
-import type { WaAuthClient } from '../auth/WaAuthClient.js';
-import type { WaAppStateMutationCoordinator } from './coordinators/WaAppStateMutationCoordinator.js';
-import type { WaBotCoordinator } from './coordinators/WaBotCoordinator.js';
-import type { WaBroadcastListCoordinator } from './coordinators/WaBroadcastListCoordinator.js';
-import type { WaBusinessCoordinator } from './coordinators/WaBusinessCoordinator.js';
-import type { WaEmailCoordinator } from './coordinators/WaEmailCoordinator.js';
-import type { WaGroupCoordinator } from './coordinators/WaGroupCoordinator.js';
-import type { WaLowLevelCoordinator } from './coordinators/WaLowLevelCoordinator.js';
-import type { WaMessageCoordinator } from './coordinators/WaMessageCoordinator.js';
-import type { WaMobileCoordinator } from './coordinators/WaMobileCoordinator.js';
-import type { WaMusicCoordinator } from './coordinators/WaMusicCoordinator.js';
-import type { WaNewsletterCoordinator } from './coordinators/WaNewsletterCoordinator.js';
-import type { WaPresenceCoordinator } from './coordinators/WaPresenceCoordinator.js';
-import type { WaPrivacyCoordinator } from './coordinators/WaPrivacyCoordinator.js';
-import type { WaProfileCoordinator } from './coordinators/WaProfileCoordinator.js';
-import type { WaStatusCoordinator } from './coordinators/WaStatusCoordinator.js';
-import type { WaClientExposedFromPlugins, WaClientPluginDefinition, WaClientPluginEventsFromPlugins } from './plugins/types.js';
-import type { WaClientEventMap, WaClientOptions, WaIgnoreKey, WaIgnoreKeyPredicate } from './types.js';
-import type { Logger } from '../infra/log/types.js';
-import { type WaLogoutReason } from '../protocol/stream.js';
+import type { WaAuthClient } from '../auth/WaAuthClient';
+import type { WaAppStateMutationCoordinator } from './coordinators/WaAppStateMutationCoordinator';
+import type { WaBotCoordinator } from './coordinators/WaBotCoordinator';
+import type { WaBroadcastListCoordinator } from './coordinators/WaBroadcastListCoordinator';
+import type { WaBusinessCoordinator } from './coordinators/WaBusinessCoordinator';
+import type { WaEmailCoordinator } from './coordinators/WaEmailCoordinator';
+import type { WaGroupCoordinator } from './coordinators/WaGroupCoordinator';
+import type { WaLowLevelCoordinator } from './coordinators/WaLowLevelCoordinator';
+import type { WaMessageCoordinator } from './coordinators/WaMessageCoordinator';
+import type { WaMobileCoordinator } from './coordinators/WaMobileCoordinator';
+import type { WaMusicCoordinator } from './coordinators/WaMusicCoordinator';
+import type { WaNewsletterCoordinator } from './coordinators/WaNewsletterCoordinator';
+import type { WaPresenceCoordinator } from './coordinators/WaPresenceCoordinator';
+import type { WaPrivacyCoordinator } from './coordinators/WaPrivacyCoordinator';
+import type { WaProfileCoordinator } from './coordinators/WaProfileCoordinator';
+import type { WaStatusCoordinator } from './coordinators/WaStatusCoordinator';
+import type { WaClientExposedFromPlugins, WaClientPluginDefinition, WaClientPluginEventsFromPlugins } from './plugins/types';
+import type { WaClientEventMap, WaClientOptions, WaIgnoreKey, WaIgnoreKeyPredicate } from './types';
+import type { Logger } from '../infra/log/types';
+import { type WaLogoutReason } from '../protocol/stream';
 /** @internal Implementation backing the exported {@link WaClient}. */
 declare class WaClientImpl extends EventEmitter {
     private readonly options;
@@ -255,7 +255,7 @@ export interface WaClientConstructor {
  *
  * @example
  * ```ts
- * import { createPinoLogger, createStore, WaClient } from 'zapo-js'
+ * import { createPinoLogger, createStore, WaClient } from '..'
  * import { createSqliteStore } from '@zapo-js/store-sqlite'
  *
  * const store = createStore({

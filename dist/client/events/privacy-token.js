@@ -1,9 +1,9 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.parsePrivacyTokenNotification = parsePrivacyTokenNotification;
-const privacy_token_1 = require("../../protocol/privacy-token.js");
-const helpers_1 = require("../../transport/node/helpers.js");
-const coercion_1 = require("../../util/coercion.js");
+const privacy_token_1 = require("../../protocol/privacy-token");
+const helpers_1 = require("../../transport/node/helpers");
+const coercion_1 = require("../../util/coercion");
 function parsePrivacyTokenNotification(node) {
     const tokensNode = (0, helpers_1.findNodeChild)(node, privacy_token_1.WA_PRIVACY_TOKEN_TAGS.TOKENS);
     if (!tokensNode) {

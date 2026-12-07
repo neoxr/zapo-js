@@ -1,9 +1,9 @@
 import { WA_MEX_PERSIST_IDS } from '../../../mex.js';
 import { WA_DEFAULTS, WA_IQ_TYPES, WA_NODE_TAGS, WA_XMLNS } from '../../../protocol/constants.js';
-import { decodeNodeContentUtf8OrBytes, findNodeChild } from '../helpers.js';
-import { decodeMexArgoResponse } from './argo-decoder.js';
-import { resolveMexArgoWireType } from './argo-wire.js';
-import { assertIqResult } from '../query.js';
+import { decodeNodeContentUtf8OrBytes, findNodeChild } from '../../node/helpers.js';
+import { decodeMexArgoResponse } from '../../node/mex/argo-decoder.js';
+import { resolveMexArgoWireType } from '../../node/mex/argo-wire.js';
+import { assertIqResult } from '../../node/query.js';
 import { TEXT_DECODER } from '../../../util/bytes.js';
 import { toError } from '../../../util/primitives.js';
 const MEX_DEFAULT_TIMEOUT_MS = 32000;

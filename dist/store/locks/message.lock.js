@@ -1,8 +1,8 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.withMessageLock = withMessageLock;
-const SharedExclusiveGate_1 = require("../../infra/perf/SharedExclusiveGate.js");
-const StoreLock_1 = require("../../infra/perf/StoreLock.js");
+const SharedExclusiveGate_1 = require("../../infra/perf/SharedExclusiveGate");
+const StoreLock_1 = require("../../infra/perf/StoreLock");
 const WA_MESSAGE_CLEAR_KEY = 'message:clear';
 function withMessageLock(store) {
     const lock = new StoreLock_1.StoreLock();

@@ -1,4 +1,4 @@
-import { type Proto } from '../../proto.js';
+import { type Proto } from '../../proto';
 /** AES-GCM nonce size of both media-reupload payloads. */
 export declare const MEDIA_RETRY_IV_SIZE = 12;
 /** `<enc_p>` / `<enc_iv>` of a media-reupload payload (auth tag appended to the ciphertext). */

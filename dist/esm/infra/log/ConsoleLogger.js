@@ -1,4 +1,4 @@
-import { LOG_LEVEL_PRIORITY } from './types.js';
+import { LOG_LEVEL_PRIORITY } from '../log/types.js';
 const CONSOLE_WRITERS = {
     trace: (...args) => console.debug(...args),
     debug: (...args) => console.debug(...args),

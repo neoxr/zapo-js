@@ -1,12 +1,12 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.WaPassiveTasksCoordinator = void 0;
-const constants_1 = require("../../protocol/constants.js");
-const constants_2 = require("../../signal/api/constants.js");
-const prekeys_1 = require("../../signal/api/prekeys.js");
-const keygen_1 = require("../../signal/registration/keygen.js");
-const passive_1 = require("../../transport/node/builders/passive.js");
-const primitives_1 = require("../../util/primitives.js");
+const constants_1 = require("../../protocol/constants");
+const constants_2 = require("../../signal/api/constants");
+const prekeys_1 = require("../../signal/api/prekeys");
+const keygen_1 = require("../../signal/registration/keygen");
+const passive_1 = require("../../transport/node/builders/passive");
+const primitives_1 = require("../../util/primitives");
 class WaPassiveTasksCoordinator {
     constructor(options) {
         this.logger = options.logger;

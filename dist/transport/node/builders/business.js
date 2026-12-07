@@ -6,9 +6,9 @@ exports.buildEditBusinessProfileIq = buildEditBusinessProfileIq;
 exports.buildGetVerifiedNameIq = buildGetVerifiedNameIq;
 exports.buildGetBusinessUsyncQueryNode = buildGetBusinessUsyncQueryNode;
 exports.buildCoverPhotoIq = buildCoverPhotoIq;
-const constants_1 = require("../../../protocol/constants.js");
-const notification_1 = require("../../../protocol/notification.js");
-const query_1 = require("../query.js");
+const constants_1 = require("../../../protocol/constants");
+const notification_1 = require("../../../protocol/notification");
+const query_1 = require("../../node/query");
 exports.WA_BUSINESS_PROFILE_VERSION = 116;
 function buildGetBusinessProfileIq(jids, version = exports.WA_BUSINESS_PROFILE_VERSION) {
     return (0, query_1.buildIqNode)(constants_1.WA_IQ_TYPES.GET, constants_1.WA_DEFAULTS.HOST_DOMAIN, constants_1.WA_XMLNS.BUSINESS, [

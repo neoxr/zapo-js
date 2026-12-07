@@ -1,5 +1,5 @@
-import type { WaAuthCredentials } from '../../auth/types.js';
-import type { WaAuthStore } from '../contracts/auth.store.js';
+import type { WaAuthCredentials } from '../../auth/types';
+import type { WaAuthStore } from '../contracts/auth.store';
 /**
  * In-memory {@link WaAuthStore} implementation. Holds a single
  * {@link WaAuthCredentials} per instance in a field – nothing is persisted.

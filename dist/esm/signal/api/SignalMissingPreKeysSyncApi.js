@@ -1,9 +1,9 @@
 import { WA_DEFAULTS, WA_NODE_TAGS } from '../../protocol/constants.js';
 import { splitJid, toUserJid } from '../../protocol/jid.js';
-import { decodeExactLength, parseSignalKeyBundleFromNode, parseUint } from './codec.js';
-import { SIGNAL_REGISTRATION_ID_LENGTH } from './constants.js';
-import { buildMissingPreKeysFetchIq } from './prekeys.js';
-import { registerParsedResultByRawAndCanonicalKey } from './result-map.js';
+import { decodeExactLength, parseSignalKeyBundleFromNode, parseUint } from '../api/codec.js';
+import { SIGNAL_REGISTRATION_ID_LENGTH } from '../api/constants.js';
+import { buildMissingPreKeysFetchIq } from '../api/prekeys.js';
+import { registerParsedResultByRawAndCanonicalKey } from '../api/result-map.js';
 import { findNodeChild, getNodeChildrenByTag } from '../../transport/node/helpers.js';
 import { assertIqResult } from '../../transport/node/query.js';
 function isMissingPreKeysUserResultPreferred(result) {

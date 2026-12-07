@@ -1,9 +1,9 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.createGroupMetadataCache = createGroupMetadataCache;
-const PromiseDedup_1 = require("../../infra/perf/PromiseDedup.js");
-const jid_1 = require("../../protocol/jid.js");
-const primitives_1 = require("../../util/primitives.js");
+const PromiseDedup_1 = require("../../infra/perf/PromiseDedup");
+const jid_1 = require("../../protocol/jid");
+const primitives_1 = require("../../util/primitives");
 function createGroupMetadataCache(options) {
     const { groupMetadataStore, queryGroupMetadata, logger } = options;
     const dedup = new PromiseDedup_1.PromiseDedup();

@@ -1,8 +1,8 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.withRetryLock = withRetryLock;
-const SharedExclusiveGate_1 = require("../../infra/perf/SharedExclusiveGate.js");
-const StoreLock_1 = require("../../infra/perf/StoreLock.js");
+const SharedExclusiveGate_1 = require("../../infra/perf/SharedExclusiveGate");
+const StoreLock_1 = require("../../infra/perf/StoreLock");
 const WA_RETRY_CLEANUP_KEY = 'retry:cleanup';
 const WA_RETRY_CLEAR_KEY = 'retry:clear';
 function withRetryLock(store) {

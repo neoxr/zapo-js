@@ -5,13 +5,13 @@ exports.selectMessageKey = selectMessageKey;
 exports.encryptMsg = encryptMsg;
 exports.decryptMsg = decryptMsg;
 exports.decryptMsgFromSession = decryptMsgFromSession;
-const _crypto_1 = require("../../crypto/index.js");
-const _proto_1 = require("../../proto.js");
-const constants_1 = require("../constants.js");
-const encoding_1 = require("./encoding.js");
-const SignalSession_1 = require("./SignalSession.js");
-const bytes_1 = require("../../util/bytes.js");
-const primitives_1 = require("../../util/primitives.js");
+const _crypto_1 = require("../../crypto");
+const _proto_1 = require("../../proto");
+const constants_1 = require("../constants");
+const encoding_1 = require("../session/encoding");
+const SignalSession_1 = require("../session/SignalSession");
+const bytes_1 = require("../../util/bytes");
+const primitives_1 = require("../../util/primitives");
 const MAX_TRACKED_RECV_CHAINS = 4;
 function splitMsgKey(index, bytes) {
     if (bytes.length < 80) {

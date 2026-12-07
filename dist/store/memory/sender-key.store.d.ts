@@ -1,5 +1,5 @@
-import type { SenderKeyDistributionRecord, SenderKeyRecord, SignalAddress } from '../../signal/types.js';
-import type { WaSenderKeyStore as WaSenderKeyStoreContract } from '../contracts/sender-key.store.js';
+import type { SenderKeyDistributionRecord, SenderKeyRecord, SignalAddress } from '../../signal/types';
+import type { WaSenderKeyStore as WaSenderKeyStoreContract } from '../contracts/sender-key.store';
 export interface WaSenderKeyMemoryStoreOptions {
     readonly maxSenderKeys?: number;
     readonly maxSenderDistributions?: number;

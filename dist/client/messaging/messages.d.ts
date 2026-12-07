@@ -1,12 +1,12 @@
 import { Readable } from 'node:stream';
-import type { ResolvedLinkPreviewResult } from './link-preview.js';
-import type { WaMediaOptions } from '../types.js';
-import type { Logger } from '../../infra/log/types.js';
-import type { WaMediaTransferClient } from '../../media/transfer/WaMediaTransferClient.js';
-import type { MediaCryptoType, WaMediaConn } from '../../media/types.js';
-import type { WaMessageBuildResult, WaSendMessageContent, WaSendTextMessage } from '../../message/types.js';
-import type { BinaryNode } from '../../transport/types.js';
-import type { ServerClock } from '../../util/clock.js';
+import type { ResolvedLinkPreviewResult } from '../messaging/link-preview';
+import type { WaMediaOptions } from '../types';
+import type { Logger } from '../../infra/log/types';
+import type { WaMediaTransferClient } from '../../media/transfer/WaMediaTransferClient';
+import type { MediaCryptoType, WaMediaConn } from '../../media/types';
+import type { WaMessageBuildResult, WaSendMessageContent, WaSendTextMessage } from '../../message/types';
+import type { BinaryNode } from '../../transport/types';
+import type { ServerClock } from '../../util/clock';
 export interface WaMediaMessageOptions {
     readonly logger: Logger;
     readonly mediaTransfer: WaMediaTransferClient;

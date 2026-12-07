@@ -1,6 +1,6 @@
 import { WA_BUSINESS_HOURS_MODES, WA_DEFAULTS, WA_IQ_TYPES, WA_NODE_TAGS, WA_XMLNS } from '../../../protocol/constants.js';
 import { WA_BUSINESS_NOTIFICATION_TAGS } from '../../../protocol/notification.js';
-import { buildIqNode } from '../query.js';
+import { buildIqNode } from '../../node/query.js';
 export const WA_BUSINESS_PROFILE_VERSION = 116;
 export function buildGetBusinessProfileIq(jids, version = WA_BUSINESS_PROFILE_VERSION) {
     return buildIqNode(WA_IQ_TYPES.GET, WA_DEFAULTS.HOST_DOMAIN, WA_XMLNS.BUSINESS, [

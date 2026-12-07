@@ -1,4 +1,4 @@
-import { createIncomingBaseEvent } from './incoming.js';
+import { createIncomingBaseEvent } from '../events/incoming.js';
 import { WA_NODE_TAGS } from '../../protocol/nodes.js';
 import { normalizeUsername } from '../../protocol/username.js';
 import { findNodeChild } from '../../transport/node/helpers.js';

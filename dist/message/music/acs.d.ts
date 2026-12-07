@@ -1,4 +1,4 @@
-import type { BinaryNode } from '../../transport/types.js';
+import type { BinaryNode } from '../../transport/types';
 /**
  * Fetches and caches ACS anonymous credentials ("privacy pass" tokens) over the
  * `privatestats` IQ, mirroring WA Web's `WAWebFetchACSTokens` +

@@ -2,11 +2,11 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.parseParticipants = parseParticipants;
 exports.parseGroupNotificationEvents = parseGroupNotificationEvents;
-const incoming_1 = require("./incoming.js");
-const constants_1 = require("../../protocol/constants.js");
-const nodes_1 = require("../../protocol/nodes.js");
-const helpers_1 = require("../../transport/node/helpers.js");
-const primitives_1 = require("../../util/primitives.js");
+const incoming_1 = require("../events/incoming");
+const constants_1 = require("../../protocol/constants");
+const nodes_1 = require("../../protocol/nodes");
+const helpers_1 = require("../../transport/node/helpers");
+const primitives_1 = require("../../util/primitives");
 function parseParticipants(node) {
     const participants = [];
     for (const participantNode of (0, helpers_1.getNodeChildrenByTag)(node, nodes_1.WA_NODE_TAGS.PARTICIPANT)) {

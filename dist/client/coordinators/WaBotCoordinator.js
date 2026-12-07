@@ -2,20 +2,20 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.createBotCoordinator = createBotCoordinator;
 const node_crypto_1 = require("node:crypto");
-const context_info_1 = require("../../message/context-info.js");
-const addon_crypto_1 = require("../../message/crypto/addon-crypto.js");
-const content_1 = require("../../message/encode/content.js");
-const bot_1 = require("../../message/kinds/bot.js");
-const _proto_1 = require("../../proto.js");
-const bot_2 = require("../../protocol/bot.js");
-const constants_1 = require("../../protocol/constants.js");
-const jid_1 = require("../../protocol/jid.js");
-const bot_3 = require("../../transport/node/builders/bot.js");
-const usync_1 = require("../../transport/node/builders/usync.js");
-const helpers_1 = require("../../transport/node/helpers.js");
-const query_1 = require("../../transport/node/query.js");
-const usync_2 = require("../../transport/node/usync.js");
-const primitives_1 = require("../../util/primitives.js");
+const context_info_1 = require("../../message/context-info");
+const addon_crypto_1 = require("../../message/crypto/addon-crypto");
+const content_1 = require("../../message/encode/content");
+const bot_1 = require("../../message/kinds/bot");
+const _proto_1 = require("../../proto");
+const bot_2 = require("../../protocol/bot");
+const constants_1 = require("../../protocol/constants");
+const jid_1 = require("../../protocol/jid");
+const bot_3 = require("../../transport/node/builders/bot");
+const usync_1 = require("../../transport/node/builders/usync");
+const helpers_1 = require("../../transport/node/helpers");
+const query_1 = require("../../transport/node/query");
+const usync_2 = require("../../transport/node/usync");
+const primitives_1 = require("../../util/primitives");
 function deriveFbidJid(jid, personaId) {
     const mapped = (0, bot_2.resolveBotFbidJid)(jid);
     if (mapped)

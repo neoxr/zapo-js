@@ -5,11 +5,11 @@ exports.decodePrimaryEphemeralIdentity = decodePrimaryEphemeralIdentity;
 exports.deriveVerificationCode = deriveVerificationCode;
 exports.deriveEncryptionKey = deriveEncryptionKey;
 exports.encryptPairingRequest = encryptPairingRequest;
-const pairing_code_crypto_1 = require("./pairing-code-crypto.js");
-const _crypto_1 = require("../../crypto/index.js");
-const X25519_1 = require("../../crypto/curves/X25519.js");
-const _proto_1 = require("../../proto.js");
-const bytes_1 = require("../../util/bytes.js");
+const pairing_code_crypto_1 = require("../pairing/pairing-code-crypto");
+const _crypto_1 = require("../../crypto");
+const X25519_1 = require("../../crypto/curves/X25519");
+const _proto_1 = require("../../proto");
+const bytes_1 = require("../../util/bytes");
 /**
  * Cryptographic core of the WhatsApp "Shortcake" companion-linking protocol
  * (the device-link flow the official clients call CRSC / Shortcake).

@@ -1,5 +1,5 @@
 import { WA_IQ_TYPES, WA_XMLNS } from '../../../protocol/nodes.js';
-import { buildIqNode } from '../query.js';
+import { buildIqNode } from '../../node/query.js';
 export function buildLinkSubGroupsIq(input) {
     if (input.subGroups.length === 0) {
         throw new Error('linkSubGroups requires at least one subgroup');

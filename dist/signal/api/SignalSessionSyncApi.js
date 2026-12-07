@@ -1,13 +1,13 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.SignalSessionSyncApi = void 0;
-const constants_1 = require("../../protocol/constants.js");
-const jid_1 = require("../../protocol/jid.js");
-const codec_1 = require("./codec.js");
-const constants_2 = require("./constants.js");
-const result_map_1 = require("./result-map.js");
-const helpers_1 = require("../../transport/node/helpers.js");
-const query_1 = require("../../transport/node/query.js");
+const constants_1 = require("../../protocol/constants");
+const jid_1 = require("../../protocol/jid");
+const codec_1 = require("../api/codec");
+const constants_2 = require("../api/constants");
+const result_map_1 = require("../api/result-map");
+const helpers_1 = require("../../transport/node/helpers");
+const query_1 = require("../../transport/node/query");
 function isKeyBundleResultPreferred(result) {
     return 'bundle' in result;
 }

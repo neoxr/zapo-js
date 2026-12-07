@@ -1,6 +1,6 @@
-import type { WaAuthCredentials, WaAuthDangerousOptions } from '../types.js';
-import type { Logger } from '../../infra/log/types.js';
-import type { BinaryNode } from '../../transport/types.js';
+import type { WaAuthCredentials, WaAuthDangerousOptions } from '../types';
+import type { Logger } from '../../infra/log/types';
+import type { BinaryNode } from '../../transport/types';
 interface WaPairingFlowOptions {
     readonly logger: Logger;
     readonly auth: {

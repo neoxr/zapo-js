@@ -6,12 +6,12 @@ exports.montgomeryToEdwardsPublic = montgomeryToEdwardsPublic;
 const node_crypto_1 = require("node:crypto");
 const node_util_1 = require("node:util");
 const generateKeyPairAsync = (0, node_util_1.promisify)(node_crypto_1.generateKeyPair);
-const constants_1 = require("./constants.js");
-const types_1 = require("./types.js");
-const constants_2 = require("../math/constants.js");
-const fe_1 = require("../math/fe.js");
-const nativeBackend_1 = require("../nativeBackend.js");
-const bytes_1 = require("../../util/bytes.js");
+const constants_1 = require("../curves/constants");
+const types_1 = require("../curves/types");
+const constants_2 = require("../math/constants");
+const fe_1 = require("../math/fe");
+const nativeBackend_1 = require("../nativeBackend");
+const bytes_1 = require("../../util/bytes");
 const nativeX25519ScalarMult = (() => {
     if (process.env.ZAPO_X25519_FORCE_JS)
         return null;

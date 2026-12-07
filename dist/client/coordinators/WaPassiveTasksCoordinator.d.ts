@@ -1,11 +1,11 @@
-import type { WaAppStateSyncClient } from '../../appstate/sync/WaAppStateSyncClient.js';
-import type { WaAuthCredentials } from '../../auth/types.js';
-import type { Logger } from '../../infra/log/types.js';
-import type { SignalDigestSyncApi } from '../../signal/api/SignalDigestSyncApi.js';
-import type { SignalRotateKeyApi } from '../../signal/api/SignalRotateKeyApi.js';
-import type { WaPreKeyStore } from '../../store/contracts/pre-key.store.js';
-import type { WaSignalStore } from '../../store/contracts/signal.store.js';
-import type { BinaryNode } from '../../transport/types.js';
+import type { WaAppStateSyncClient } from '../../appstate/sync/WaAppStateSyncClient';
+import type { WaAuthCredentials } from '../../auth/types';
+import type { Logger } from '../../infra/log/types';
+import type { SignalDigestSyncApi } from '../../signal/api/SignalDigestSyncApi';
+import type { SignalRotateKeyApi } from '../../signal/api/SignalRotateKeyApi';
+import type { WaPreKeyStore } from '../../store/contracts/pre-key.store';
+import type { WaSignalStore } from '../../store/contracts/signal.store';
+import type { BinaryNode } from '../../transport/types';
 type WaPassiveTasksRuntime = {
     readonly queryWithContext: (context: string, node: BinaryNode, timeoutMs?: number, contextData?: Readonly<Record<string, unknown>>, options?: {
         readonly useSystemId?: boolean;

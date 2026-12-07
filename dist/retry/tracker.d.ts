@@ -1,7 +1,7 @@
-import type { Logger } from '../infra/log/types.js';
-import type { WaMessagePublishResult } from '../message/types.js';
-import type { WaRetryReplayPayload } from './types.js';
-import type { WaRetryStore } from '../store/contracts/retry.store.js';
+import type { Logger } from '../infra/log/types';
+import type { WaMessagePublishResult } from '../message/types';
+import type { WaRetryReplayPayload } from './types';
+import type { WaRetryStore } from '../store/contracts/retry.store';
 export type OutboundRetryTrackHint = {
     readonly messageIdHint?: string;
     readonly toJid?: string;

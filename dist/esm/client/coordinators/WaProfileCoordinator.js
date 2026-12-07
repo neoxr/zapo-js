@@ -408,17 +408,54 @@ export function createProfileCoordinator(options) {
             return parseUsernameLookup(result);
         },
         getCountryCodes: async (jids) => {
-            const data = await runMexQuery(mexSocket, 'Usync', {
-                include_country_code: true,
-                input: {
-                    query_input: jids.map((jid) => ({ jid })),
-                    telemetry: { context: 'INTERACTIVE' }
+            const unique = [...new Set(jids.map((j) => j.replace(/:\d+@/, '@')))];
+            if (unique.length === 0)
+                return [];
+            const toIso = (v) => {
+                const s = typeof v === 'string' ? v.trim().toUpperCase() : '';
+                return /^[A-Z]{2}$/.test(s) ? s : null;
+            };
+            const query = async (batch) => {
+                const data = await runMexQuery(mexSocket, 'Usync', {
+                    include_username: false,
+                    include_country_code: true,
+                    include_orgs: false,
+                    input: {
+                        query_input: batch.map((jid) => ({ jid })),
+                        telemetry: { context: 'INTERACTIVE' }
+                    }
+                });
+                const byJid = new Map();
+                for (const u of data?.xwa2_fetch_wa_users ?? []) {
+                    const jid = u.jid ?? u.id;
+                    if (jid)
+                        byJid.set(jid, toIso(u.country_code));
                 }
-            });
-            return (data?.xwa2_fetch_wa_users ?? []).map((u) => ({
-                jid: u.jid ?? u.id,
-                countryCode: u.country_code ?? null // server kadang tidak mengirimnya
-            }));
+                return byJid;
+            };
+            const out = new Map();
+            try {
+                const byJid = await query(unique);
+                for (const jid of unique) {
+                    out.set(jid, { jid, countryCode: byJid.get(jid) ?? null });
+                }
+            }
+            catch {
+                for (const jid of unique) {
+                    try {
+                        const byJid = await query([jid]);
+                        out.set(jid, { jid, countryCode: byJid.get(jid) ?? null });
+                    }
+                    catch (error) {
+                        out.set(jid, {
+                            jid,
+                            countryCode: null,
+                            error: error instanceof Error ? error.message : String(error)
+                        });
+                    }
+                }
+            }
+            return unique.map((jid) => out.get(jid)); // urutan sama dengan input
         },
         getOwnUsername: async () => {
             try {

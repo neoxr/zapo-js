@@ -1,4 +1,4 @@
-import type { WaMessageStore as Contract, WaStoredMessageRecord } from '../contracts/message.store.js';
+import type { WaMessageStore as Contract, WaStoredMessageRecord } from '../contracts/message.store';
 export interface WaMessageMemoryStoreOptions {
     readonly maxMessages?: number;
 }

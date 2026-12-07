@@ -1,8 +1,8 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.createMusicCoordinator = createMusicCoordinator;
-const WaMusicClient_1 = require("../../message/music/WaMusicClient.js");
-const client_1 = require("../../transport/node/mex/client.js");
+const WaMusicClient_1 = require("../../message/music/WaMusicClient");
+const client_1 = require("../../transport/node/mex/client");
 function phoneFromJid(jid) {
     if (!jid)
         return null;

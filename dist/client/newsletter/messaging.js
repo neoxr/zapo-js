@@ -1,12 +1,12 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.createMessagingOps = createMessagingOps;
-const content_1 = require("./content.js");
-const mex_1 = require("./mex.js");
-const newsletter_1 = require("../../protocol/newsletter.js");
-const notification_1 = require("../../protocol/notification.js");
-const newsletter_2 = require("../../transport/node/builders/newsletter.js");
-const helpers_1 = require("../../transport/node/helpers.js");
+const content_1 = require("../newsletter/content");
+const mex_1 = require("../newsletter/mex");
+const newsletter_1 = require("../../protocol/newsletter");
+const notification_1 = require("../../protocol/notification");
+const newsletter_2 = require("../../transport/node/builders/newsletter");
+const helpers_1 = require("../../transport/node/helpers");
 async function buildContent(deps, content, ctx) {
     return (0, content_1.buildNewsletterMessageContent)({
         logger: deps.logger,

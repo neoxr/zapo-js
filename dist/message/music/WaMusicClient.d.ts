@@ -1,9 +1,9 @@
-import { type WaAcsQuery } from './acs.js';
-import { type WaMusicCatalogPage, type WaMusicSearchOptions, type WaMusicTrack } from './catalog.js';
-import { type WaMusicTransportOptions } from './graphql.js';
-import type { WaOhaiKeyConfig } from './ohttp.js';
-import { type WaMusicClipUsage, type WaMusicCreationReport } from './report.js';
-import { type Proto } from '../../proto.js';
+import { type WaAcsQuery } from '../music/acs';
+import { type WaMusicCatalogPage, type WaMusicSearchOptions, type WaMusicTrack } from '../music/catalog';
+import { type WaMusicTransportOptions } from '../music/graphql';
+import type { WaOhaiKeyConfig } from '../music/ohttp';
+import { type WaMusicClipUsage, type WaMusicCreationReport } from '../music/report';
+import { type Proto } from '../../proto';
 export declare const WA_MUSIC_PROJECT = "WA_ChatsMusic";
 export declare const WA_MUSIC_REPORTING_PROJECT = "WA_ChatsMusicReporting";
 export declare const MIN_CLIP_MS = 5000;

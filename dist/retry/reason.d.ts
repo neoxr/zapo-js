@@ -1,4 +1,4 @@
-import { type WaRetryReasonCode } from './constants.js';
+import { type WaRetryReasonCode } from './constants';
 /**
  * Maps a decryption/Signal error to the appropriate {@link WaRetryReasonCode}
  * so an outbound retry receipt carries the correct `error` attribute.

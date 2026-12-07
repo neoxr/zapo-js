@@ -1,9 +1,9 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.parseCallNode = parseCallNode;
-const call_1 = require("../../protocol/call.js");
-const helpers_1 = require("../../transport/node/helpers.js");
-const primitives_1 = require("../../util/primitives.js");
+const call_1 = require("../../protocol/call");
+const helpers_1 = require("../../transport/node/helpers");
+const primitives_1 = require("../../util/primitives");
 const KNOWN_CALL_PAYLOAD_TAGS = new Set(Object.values(call_1.WA_CALL_PAYLOAD_TAGS));
 function parseGroupInfo(node) {
     const children = (0, helpers_1.getNodeChildren)(node);

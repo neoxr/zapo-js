@@ -3,7 +3,7 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.MUSIC_DEFAULT_TAG_ID = exports.MUSIC_ARTWORK_SIZE = exports.MUSIC_CATALOG_PAGE_SIZE = exports.MUSIC_SONG_BATCH_DOC_ID = exports.MUSIC_CATALOG_DOC_ID = void 0;
 exports.parseCatalogPage = parseCatalogPage;
 exports.buildCatalogVariables = buildCatalogVariables;
-const graphql_1 = require("./graphql.js");
+const graphql_1 = require("../music/graphql");
 /** Parsing for the `xwa_music_picker` GraphQL payload (WA Web: `WAWebFetchMusicCatalog`). */
 exports.MUSIC_CATALOG_DOC_ID = '28486923140999264';
 exports.MUSIC_SONG_BATCH_DOC_ID = '25768196902809900';

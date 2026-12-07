@@ -1,4 +1,4 @@
-import type { Proto } from '../../proto.js';
+import type { Proto } from '../../proto';
 export declare const WA_MESSAGE_SECRET_BYTES = 32;
 export declare const WA_USE_CASE_SECRET_MODIFICATION_TYPES: Readonly<{
     readonly POLL_VOTE: "Poll Vote";

@@ -1,11 +1,11 @@
-import type { WaAuthCredentials, WaSuccessPersistAttributes } from '../../auth/types.js';
-import type { WaOfflineResumeCoordinator } from './WaOfflineResumeCoordinator.js';
-import type { WaDirtyBit } from '../events/dirty.js';
-import type { WaAccountTakeoverNoticeEvent, WaBusinessEvent, WaGroupEvent, WaIncomingCallEvent, WaIncomingChatstateEvent, WaIncomingErrorStanzaEvent, WaIncomingFailureEvent, WaIncomingNodeHandlerRegistration, WaIncomingNotificationEvent, WaIncomingPresenceEvent, WaIncomingReceiptEvent, WaIncomingStanzaFilter, WaIncomingUnhandledStanzaEvent, WaMexNotificationEvent, WaOfflineThreadMetadataEvent, WaPictureEvent, WaRegistrationCodeEvent } from '../types.js';
-import type { Logger } from '../../infra/log/types.js';
-import type { WaConnectionCode, WaDisconnectReason } from '../../protocol/stream.js';
-import { type WaStreamControlNodeResult } from '../../transport/stream/parse.js';
-import type { BinaryNode } from '../../transport/types.js';
+import type { WaAuthCredentials, WaSuccessPersistAttributes } from '../../auth/types';
+import type { WaOfflineResumeCoordinator } from '../coordinators/WaOfflineResumeCoordinator';
+import type { WaDirtyBit } from '../events/dirty';
+import type { WaAccountTakeoverNoticeEvent, WaBusinessEvent, WaGroupEvent, WaIncomingCallEvent, WaIncomingChatstateEvent, WaIncomingErrorStanzaEvent, WaIncomingFailureEvent, WaIncomingNodeHandlerRegistration, WaIncomingNotificationEvent, WaIncomingPresenceEvent, WaIncomingReceiptEvent, WaIncomingStanzaFilter, WaIncomingUnhandledStanzaEvent, WaMexNotificationEvent, WaOfflineThreadMetadataEvent, WaPictureEvent, WaRegistrationCodeEvent } from '../types';
+import type { Logger } from '../../infra/log/types';
+import type { WaConnectionCode, WaDisconnectReason } from '../../protocol/stream';
+import { type WaStreamControlNodeResult } from '../../transport/stream/parse';
+import type { BinaryNode } from '../../transport/types';
 interface WaIncomingNodeRuntime {
     readonly handleStreamControlResult: (result: WaStreamControlNodeResult) => Promise<void>;
     readonly persistSuccessAttributes: (attributes: WaSuccessPersistAttributes) => Promise<void>;

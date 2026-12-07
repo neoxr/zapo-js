@@ -1,9 +1,9 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.WaNoiseHandshake = void 0;
-const _crypto_1 = require("../../crypto/index.js");
-const WaNoiseSocket_1 = require("./WaNoiseSocket.js");
-const bytes_1 = require("../../util/bytes.js");
+const _crypto_1 = require("../../crypto");
+const WaNoiseSocket_1 = require("../noise/WaNoiseSocket");
+const bytes_1 = require("../../util/bytes");
 /**
  * Implements the Noise XX-style handshake state used by WaComms: tracks the
  * handshake hash, chaining key, derived cipher key, and nonce counter. Calls

@@ -1,8 +1,8 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.withSenderKeyCache = withSenderKeyCache;
-const sender_key_store_1 = require("../memory/sender-key.store.js");
-const collections_1 = require("../../util/collections.js");
+const sender_key_store_1 = require("../memory/sender-key.store");
+const collections_1 = require("../../util/collections");
 /** L1 with idle expiry; hits keep both maps in access order, so the caps evict LRU entries. */
 class IdleSenderKeyMemoryStore extends sender_key_store_1.SenderKeyMemoryStore {
     constructor(maxEntries, expiry) {

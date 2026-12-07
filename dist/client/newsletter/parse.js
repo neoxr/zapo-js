@@ -15,8 +15,8 @@ exports.parseDehydratedMetadata = parseDehydratedMetadata;
 exports.parseAdminInviteResult = parseAdminInviteResult;
 exports.parseReactionSenders = parseReactionSenders;
 exports.parsePollVoters = parsePollVoters;
-const newsletter_1 = require("../../protocol/newsletter.js");
-const coercion_1 = require("../../util/coercion.js");
+const newsletter_1 = require("../../protocol/newsletter");
+const coercion_1 = require("../../util/coercion");
 function asUndef(value) {
     return value === null ? undefined : value;
 }

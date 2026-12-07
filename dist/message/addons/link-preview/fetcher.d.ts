@@ -1,5 +1,5 @@
-import type { WaMediaTransferClient } from '../../../media/transfer/WaMediaTransferClient.js';
-import type { WaProxyTransport } from '../../../transport/types.js';
+import type { WaMediaTransferClient } from '../../../media/transfer/WaMediaTransferClient';
+import type { WaProxyTransport } from '../../../transport/types';
 import type { WaLinkPreviewFetcher } from './types';
 export interface DefaultLinkPreviewFetcherOptions {
     readonly mediaTransfer: WaMediaTransferClient;

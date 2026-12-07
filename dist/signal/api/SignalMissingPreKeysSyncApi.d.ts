@@ -1,6 +1,6 @@
-import type { Logger } from '../../infra/log/types.js';
-import type { SignalPreKeyBundle } from '../types.js';
-import type { BinaryNode } from '../../transport/types.js';
+import type { Logger } from '../../infra/log/types';
+import type { SignalPreKeyBundle } from '../types';
+import type { BinaryNode } from '../../transport/types';
 interface SignalMissingPreKeysSyncApiOptions {
     readonly logger: Logger;
     readonly query: (node: BinaryNode, timeoutMs?: number) => Promise<BinaryNode>;

@@ -1,9 +1,9 @@
-import { type WaClientPluginContext, type WaClientPluginDefinition } from './types.js';
-import type { WaClientOptions } from '../types.js';
-import type { WaClient } from '../WaClient.js';
-import type { WaClientDependencies } from '../WaClientFactory.js';
-import type { Logger } from '../../infra/log/types.js';
-import type { WaStore } from '../../store/types.js';
+import { type WaClientPluginContext, type WaClientPluginDefinition } from '../plugins/types';
+import type { WaClientOptions } from '../types';
+import type { WaClient } from '../WaClient';
+import type { WaClientDependencies } from '../WaClientFactory';
+import type { Logger } from '../../infra/log/types';
+import type { WaStore } from '../../store/types';
 export interface WaClientPluginInstallInput {
     readonly options: Readonly<WaClientOptions>;
     readonly logger: Logger;

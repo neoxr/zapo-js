@@ -1,14 +1,14 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.WaAppStateMutationCoordinator = void 0;
-const utils_1 = require("../../appstate/utils.js");
-const _appstate_spec_1 = require("../../appstate-spec.js");
-const appstate_mutation_1 = require("../events/appstate-mutation.js");
-const _proto_1 = require("../../proto.js");
-const constants_1 = require("../../protocol/constants.js");
-const jid_1 = require("../../protocol/jid.js");
-const coercion_1 = require("../../util/coercion.js");
-const primitives_1 = require("../../util/primitives.js");
+const utils_1 = require("../../appstate/utils");
+const _appstate_spec_1 = require("../../appstate-spec");
+const appstate_mutation_1 = require("../events/appstate-mutation");
+const _proto_1 = require("../../proto");
+const constants_1 = require("../../protocol/constants");
+const jid_1 = require("../../protocol/jid");
+const coercion_1 = require("../../util/coercion");
+const primitives_1 = require("../../util/primitives");
 const WA_APP_STATE_MUTATION_FLUSH_SUCCESS_STATES = new Set([
     constants_1.WA_APP_STATE_COLLECTION_STATES.SUCCESS,
     constants_1.WA_APP_STATE_COLLECTION_STATES.SUCCESS_HAS_MORE

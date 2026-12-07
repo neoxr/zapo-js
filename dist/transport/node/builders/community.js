@@ -4,8 +4,8 @@ exports.buildLinkSubGroupsIq = buildLinkSubGroupsIq;
 exports.buildUnlinkSubGroupsIq = buildUnlinkSubGroupsIq;
 exports.buildDeactivateCommunityIq = buildDeactivateCommunityIq;
 exports.buildLinkedGroupsParticipantsIq = buildLinkedGroupsParticipantsIq;
-const nodes_1 = require("../../../protocol/nodes.js");
-const query_1 = require("../query.js");
+const nodes_1 = require("../../../protocol/nodes");
+const query_1 = require("../../node/query");
 function buildLinkSubGroupsIq(input) {
     if (input.subGroups.length === 0) {
         throw new Error('linkSubGroups requires at least one subgroup');

@@ -1,4 +1,4 @@
-import { flushPendingWrites, openHistoryBlobStream } from './history-blob.js';
+import { flushPendingWrites, openHistoryBlobStream } from '../persistence/history-blob.js';
 import { streamGroupHistoryBundle } from '../../message/kinds/group-history.js';
 import { resolveWebMessageInfoAuthor } from '../../message/primitives/incoming.js';
 import { proto } from '../../proto.js';

@@ -1,7 +1,7 @@
 import { WA_DEFAULTS } from '../../../protocol/defaults.js';
 import { WA_EMAIL_LIMITS, WA_EMAIL_TAGS, WA_EMAIL_XMLNS } from '../../../protocol/email.js';
 import { WA_IQ_TYPES } from '../../../protocol/nodes.js';
-import { buildIqNode } from '../query.js';
+import { buildIqNode } from '../../node/query.js';
 export function buildGetEmailIq() {
     return buildIqNode(WA_IQ_TYPES.GET, WA_DEFAULTS.HOST_DOMAIN, WA_EMAIL_XMLNS, [
         { tag: WA_EMAIL_TAGS.EMAIL, attrs: {} }

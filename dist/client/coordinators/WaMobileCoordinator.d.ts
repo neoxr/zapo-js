@@ -1,9 +1,9 @@
-import { type PhoneNumberToLidMapping } from '../messaging/companion-host.js';
-import type { CompanionHostPersistence, CompanionRecord } from '../persistence/companion-host.js';
-import type { WaClientPluginContext } from '../plugins/types.js';
-import type { WaClientEventMap } from '../types.js';
-import type { WaClientDependencies } from '../WaClientFactory.js';
-import type { Logger } from '../../infra/log/types.js';
+import { type PhoneNumberToLidMapping } from '../messaging/companion-host';
+import type { CompanionHostPersistence, CompanionRecord } from '../persistence/companion-host';
+import type { WaClientPluginContext } from '../plugins/types';
+import type { WaClientEventMap } from '../types';
+import type { WaClientDependencies } from '../WaClientFactory';
+import type { Logger } from '../../infra/log/types';
 type WaMobileEmit = <K extends keyof WaClientEventMap>(event: K, ...args: Parameters<WaClientEventMap[K]>) => void;
 /** Result of a successful {@link WaMobileCoordinator.linkCompanion}. */
 export interface LinkCompanionResult {

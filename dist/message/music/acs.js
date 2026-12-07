@@ -1,11 +1,11 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.WaAcsCredentialProvider = exports.MAX_TOKEN_AGE_SECONDS = exports.MAX_REDEEMS_PER_TOKEN = void 0;
-const acs_crypto_1 = require("./acs-crypto.js");
-const constants_1 = require("../../protocol/constants.js");
-const defaults_1 = require("../../protocol/defaults.js");
-const helpers_1 = require("../../transport/node/helpers.js");
-const query_1 = require("../../transport/node/query.js");
+const acs_crypto_1 = require("../music/acs-crypto");
+const constants_1 = require("../../protocol/constants");
+const defaults_1 = require("../../protocol/defaults");
+const helpers_1 = require("../../transport/node/helpers");
+const query_1 = require("../../transport/node/query");
 /**
  * Fetches and caches ACS anonymous credentials ("privacy pass" tokens) over the
  * `privatestats` IQ, mirroring WA Web's `WAWebFetchACSTokens` +

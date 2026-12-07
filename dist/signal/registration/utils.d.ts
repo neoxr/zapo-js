@@ -1,6 +1,6 @@
-import type { PreKeyRecord, RegistrationInfo, SignedPreKeyRecord } from '../types.js';
-import type { WaPreKeyStore } from '../../store/contracts/pre-key.store.js';
-import type { WaSignalStore } from '../../store/contracts/signal.store.js';
+import type { PreKeyRecord, RegistrationInfo, SignedPreKeyRecord } from '../types';
+import type { WaPreKeyStore } from '../../store/contracts/pre-key.store';
+import type { WaSignalStore } from '../../store/contracts/signal.store';
 interface RegistrationBundle {
     readonly registrationInfo: RegistrationInfo;
     readonly signedPreKey: SignedPreKeyRecord;

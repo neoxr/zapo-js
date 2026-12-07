@@ -1,5 +1,5 @@
 import { type Readable } from 'node:stream';
-import type { MediaCryptoType, WaMediaDecryptionResult, WaMediaDecryptReadableOptions, WaMediaDerivedKeys, WaMediaEncryptionResult, WaMediaFileEncryptionResult, WaMediaReadableDecryptionResult, WaMediaReadableEncryptionResult } from '../types.js';
+import type { MediaCryptoType, WaMediaDecryptionResult, WaMediaDecryptReadableOptions, WaMediaDerivedKeys, WaMediaEncryptionResult, WaMediaFileEncryptionResult, WaMediaReadableDecryptionResult, WaMediaReadableEncryptionResult } from '../types';
 /**
  * WhatsApp media payload encryption/decryption (AES-256-CBC + HMAC-SHA-256 +
  * SHA-256 hashes + streaming sidecar). Buffer-only and streaming variants are

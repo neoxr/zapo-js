@@ -1,9 +1,9 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.computePhashV2 = computePhashV2;
-const core_1 = require("../../crypto/core/index.js");
-const constants_1 = require("../../protocol/constants.js");
-const bytes_1 = require("../../util/bytes.js");
+const core_1 = require("../../crypto/core");
+const constants_1 = require("../../protocol/constants");
+const bytes_1 = require("../../util/bytes");
 const PHASH_DIGEST_PREFIX = 6;
 const CHAR_DOT = 0x2e;
 const CHAR_ZERO = 0x30;

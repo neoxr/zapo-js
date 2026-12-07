@@ -1,6 +1,6 @@
-import type { WaPrivacyTokenStore } from '../contracts/privacy-token.store.js';
-import type { WithDestroyLifecycle } from '../types.js';
-import { type IdleExpiry } from '../../util/collections.js';
+import type { WaPrivacyTokenStore } from '../contracts/privacy-token.store';
+import type { WithDestroyLifecycle } from '../types';
+import { type IdleExpiry } from '../../util/collections';
 /**
  * Read-through cache for a persistent privacy-token backend. Reuses
  * {@link WaPrivacyTokenMemoryStore} as the bounded L1.

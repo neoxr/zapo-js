@@ -2,12 +2,12 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.parseRetryReceiptRequest = parseRetryReceiptRequest;
 exports.pickRetryStateMax = pickRetryStateMax;
-const constants_1 = require("../protocol/constants.js");
-const jid_1 = require("../protocol/jid.js");
-const codec_1 = require("../signal/api/codec.js");
-const constants_2 = require("../signal/api/constants.js");
-const helpers_1 = require("../transport/node/helpers.js");
-const primitives_1 = require("../util/primitives.js");
+const constants_1 = require("../protocol/constants");
+const jid_1 = require("../protocol/jid");
+const codec_1 = require("../signal/api/codec");
+const constants_2 = require("../signal/api/constants");
+const helpers_1 = require("../transport/node/helpers");
+const primitives_1 = require("../util/primitives");
 const RETRY_STATE_RANK = {
     pending: 0,
     delivered: 1,

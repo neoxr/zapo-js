@@ -1,4 +1,4 @@
-import type { SignalAddress } from '../../signal/types.js';
+import type { SignalAddress } from '../../signal/types';
 export interface WaIdentityStore {
     getRemoteIdentity(address: SignalAddress): Promise<Uint8Array | null>;
     getRemoteIdentities(addresses: readonly SignalAddress[]): Promise<readonly (Uint8Array | null)[]>;

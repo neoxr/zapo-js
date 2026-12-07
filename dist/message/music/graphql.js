@@ -2,7 +2,7 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.WaMusicTransport = exports.OHAI_USER_AGENT = exports.OHAI_DEFAULT_PROXY_URL = exports.MUSIC_GRAPHQL_URL = void 0;
 exports.readGraphQLField = readField;
-const ohttp_1 = require("./ohttp.js");
+const ohttp_1 = require("../music/ohttp");
 /**
  * GraphQL transport for WhatsApp's music backend (`acs.whatsapp.com/graphql`),
  * mirroring WA Web's `WAWebMusicGraphQLRequest`. Requests carry an ACS credential

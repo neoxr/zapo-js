@@ -1,6 +1,6 @@
-import type { WaSenderKeyStore } from '../contracts/sender-key.store.js';
-import type { WithDestroyLifecycle } from '../types.js';
-import { type IdleExpiry } from '../../util/collections.js';
+import type { WaSenderKeyStore } from '../contracts/sender-key.store';
+import type { WithDestroyLifecycle } from '../types';
+import { type IdleExpiry } from '../../util/collections';
 /**
  * Read-through / write-through in-process cache for a persistent sender-key
  * backend. Reuses {@link SenderKeyMemoryStore} as the bounded L1 so the

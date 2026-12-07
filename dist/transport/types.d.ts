@@ -1,8 +1,8 @@
 import type { Agent as HttpAgent } from 'node:http';
 import type { Agent as HttpsAgent } from 'node:https';
-import type { SignalKeyPair } from '../crypto/curves/types.js';
-import type { WaLoginPayloadConfig, WaRegistrationPayloadConfig } from './noise/types.js';
-import type { WaNoiseRootCa } from './noise/WaNoiseCert.js';
+import type { SignalKeyPair } from '../crypto/curves/types';
+import type { WaLoginPayloadConfig, WaRegistrationPayloadConfig } from './noise/types';
+import type { WaNoiseRootCa } from './noise/WaNoiseCert';
 export interface WaProxyDispatcher {
     dispatch(...args: readonly unknown[]): unknown;
 }

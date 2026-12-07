@@ -4,8 +4,8 @@ exports.buildAckNode = buildAckNode;
 exports.buildReceiptNode = buildReceiptNode;
 exports.buildIqResultNode = buildIqResultNode;
 exports.buildIqErrorNode = buildIqErrorNode;
-const _protocol_1 = require("../../../protocol/index.js");
-const jid_1 = require("../../../protocol/jid.js");
+const _protocol_1 = require("../../../protocol");
+const jid_1 = require("../../../protocol/jid");
 function buildListItemsNode(ids) {
     if (ids.length < 2) {
         return null;

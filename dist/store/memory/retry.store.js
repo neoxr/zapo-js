@@ -1,8 +1,8 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.WaRetryMemoryStore = void 0;
-const coercion_1 = require("../../util/coercion.js");
-const collections_1 = require("../../util/collections.js");
+const coercion_1 = require("../../util/coercion");
+const collections_1 = require("../../util/collections");
 const DEFAULTS = Object.freeze({
     ttlMs: 60 * 1000,
     maxOutboundMessages: 10000,

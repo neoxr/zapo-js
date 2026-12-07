@@ -1,10 +1,10 @@
-import type { WaAuthClientOptions, WaAuthCredentials, WaAuthSocketOptions } from './types.js';
-import type { Logger } from '../infra/log/types.js';
-import type { WaAuthStore } from '../store/contracts/auth.store.js';
-import type { WaPreKeyStore } from '../store/contracts/pre-key.store.js';
-import type { WaSignalStore } from '../store/contracts/signal.store.js';
-import type { WaNoiseRootCa } from '../transport/noise/WaNoiseCert.js';
-import type { WaCommsConfig } from '../transport/types.js';
+import type { WaAuthClientOptions, WaAuthCredentials, WaAuthSocketOptions } from './types';
+import type { Logger } from '../infra/log/types';
+import type { WaAuthStore } from '../store/contracts/auth.store';
+import type { WaPreKeyStore } from '../store/contracts/pre-key.store';
+import type { WaSignalStore } from '../store/contracts/signal.store';
+import type { WaNoiseRootCa } from '../transport/noise/WaNoiseCert';
+import type { WaCommsConfig } from '../transport/types';
 interface WaAuthCredentialsFlowArgs {
     readonly logger: Logger;
     readonly authStore: WaAuthStore;

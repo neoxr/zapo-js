@@ -1,9 +1,9 @@
 import { randomUUID } from 'node:crypto';
-import { WaAcsCredentialProvider } from './acs.js';
-import { buildCatalogVariables, MUSIC_CATALOG_DOC_ID, MUSIC_SONG_BATCH_DOC_ID, parseCatalogPage } from './catalog.js';
-import { getCountryForPhoneNumber } from './country.js';
-import { readGraphQLField, WaMusicTransport } from './graphql.js';
-import { buildCreationReportVariables, buildSongBatchVariables, encodeCountryBlocklist, MUSIC_CREATION_REPORT_DOC_ID, MUSIC_SONG_UNAVAILABLE_CODE, parseCreationReport } from './report.js';
+import { WaAcsCredentialProvider } from '../music/acs.js';
+import { buildCatalogVariables, MUSIC_CATALOG_DOC_ID, MUSIC_SONG_BATCH_DOC_ID, parseCatalogPage } from '../music/catalog.js';
+import { getCountryForPhoneNumber } from '../music/country.js';
+import { readGraphQLField, WaMusicTransport } from '../music/graphql.js';
+import { buildCreationReportVariables, buildSongBatchVariables, encodeCountryBlocklist, MUSIC_CREATION_REPORT_DOC_ID, MUSIC_SONG_UNAVAILABLE_CODE, parseCreationReport } from '../music/report.js';
 import { proto } from '../../proto.js';
 export const WA_MUSIC_PROJECT = 'WA_ChatsMusic';
 export const WA_MUSIC_REPORTING_PROJECT = 'WA_ChatsMusicReporting';

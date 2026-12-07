@@ -1,5 +1,5 @@
-import type { WaButtonAddonKind } from '../../../message/encode/content.js';
-import type { BinaryNode } from '../../types.js';
+import type { WaButtonAddonKind } from '../../../message/encode/content';
+import type { BinaryNode } from '../../types';
 interface EncryptedParticipant {
     readonly jid: string;
     readonly encType?: 'msg' | 'pkmsg';

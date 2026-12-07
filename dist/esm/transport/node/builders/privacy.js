@@ -2,7 +2,7 @@ import { WA_DEFAULTS } from '../../../protocol/defaults.js';
 import { WA_ADDRESSING_MODES } from '../../../protocol/message.js';
 import { WA_IQ_TYPES, WA_NODE_TAGS, WA_XMLNS } from '../../../protocol/nodes.js';
 import { WA_PRIVACY_DHASH_NONE, WA_PRIVACY_TAGS, WA_PRIVACY_VALUES } from '../../../protocol/privacy.js';
-import { buildIqNode } from '../query.js';
+import { buildIqNode } from '../../node/query.js';
 /**
  * `<privacy>` attrs for a disallowed-list stanza. LID-migrated accounts must
  * carry `addressing_mode="lid"`; the server answers `400: bad-request`

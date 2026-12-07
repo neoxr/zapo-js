@@ -5,7 +5,7 @@ exports.buildInlineHistorySyncNotification = buildInlineHistorySyncNotification;
 exports.buildHistorySyncBootstrapMessage = buildHistorySyncBootstrapMessage;
 const node_util_1 = require("node:util");
 const node_zlib_1 = require("node:zlib");
-const _proto_1 = require("../../proto.js");
+const _proto_1 = require("../../proto");
 const deflateAsync = (0, node_util_1.promisify)(node_zlib_1.deflate);
 /**
  * Serializes a `HistorySync` and zlib-deflates it. The phone uses DEFLATE

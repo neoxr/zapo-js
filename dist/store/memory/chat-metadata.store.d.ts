@@ -1,5 +1,5 @@
-import type { Logger } from '../../infra/log/types.js';
-import type { WaChatMetadataSnapshot, WaChatMetadataStore } from '../contracts/chat-metadata.store.js';
+import type { Logger } from '../../infra/log/types';
+import type { WaChatMetadataSnapshot, WaChatMetadataStore } from '../contracts/chat-metadata.store';
 export interface WaChatMetadataMemoryStoreOptions {
     readonly maxChats?: number;
     /**

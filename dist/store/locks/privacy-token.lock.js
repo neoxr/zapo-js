@@ -1,8 +1,8 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.withPrivacyTokenLock = withPrivacyTokenLock;
-const SharedExclusiveGate_1 = require("../../infra/perf/SharedExclusiveGate.js");
-const StoreLock_1 = require("../../infra/perf/StoreLock.js");
+const SharedExclusiveGate_1 = require("../../infra/perf/SharedExclusiveGate");
+const StoreLock_1 = require("../../infra/perf/StoreLock");
 function withPrivacyTokenLock(store) {
     const lock = new StoreLock_1.StoreLock();
     const gate = new SharedExclusiveGate_1.SharedExclusiveGate();

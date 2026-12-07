@@ -1,4 +1,4 @@
-import { createUnhandledIncomingNodeEvent } from './incoming.js';
+import { createUnhandledIncomingNodeEvent } from '../events/incoming.js';
 import { WA_GROUP_NOTIFICATION_TAGS, WA_NOTIFICATION_TYPES } from '../../protocol/constants.js';
 import { WA_NODE_TAGS } from '../../protocol/nodes.js';
 import { findNodeChild, getNodeChildren, getNodeChildrenByTag, getNodeTextContent } from '../../transport/node/helpers.js';

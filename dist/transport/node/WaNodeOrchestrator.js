@@ -1,8 +1,8 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.WaNodeOrchestrator = void 0;
-const constants_1 = require("../../protocol/constants.js");
-const primitives_1 = require("../../util/primitives.js");
+const constants_1 = require("../../protocol/constants");
+const primitives_1 = require("../../util/primitives");
 const helpers_1 = require("./helpers");
 /**
  * Issues outgoing binary nodes and matches incoming responses back to their

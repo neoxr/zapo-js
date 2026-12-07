@@ -1,7 +1,7 @@
-import type { WaAppStateMutationCoordinator, WaSetBroadcastListInput } from './WaAppStateMutationCoordinator.js';
-import type { WaSendMessageOptions } from '../types.js';
-import type { WaMessageBuildResult, WaMessagePublishResult, WaSendMessageContent } from '../../message/types.js';
-import type { Proto } from '../../proto.js';
+import type { WaAppStateMutationCoordinator, WaSetBroadcastListInput } from '../coordinators/WaAppStateMutationCoordinator';
+import type { WaSendMessageOptions } from '../types';
+import type { WaMessageBuildResult, WaMessagePublishResult, WaSendMessageContent } from '../../message/types';
+import type { Proto } from '../../proto';
 export interface WaBroadcastListCoordinatorOptions {
     readonly appStateMutations: WaAppStateMutationCoordinator;
     readonly buildMessageContent: (content: WaSendMessageContent) => Promise<WaMessageBuildResult>;

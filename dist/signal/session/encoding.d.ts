@@ -1,5 +1,5 @@
-import { type Proto } from '../../proto.js';
-import type { SignalMessageKey, SignalRecvChain, SignalSessionRecord, SignalSessionSnapshot } from '../types.js';
+import { type Proto } from '../../proto';
+import type { SignalMessageKey, SignalRecvChain, SignalSessionRecord, SignalSessionSnapshot } from '../types';
 export interface SignalSessionRow extends Record<string, unknown> {
     readonly user: unknown;
     readonly server: unknown;

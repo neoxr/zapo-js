@@ -2,10 +2,10 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.WaNodeTransport = void 0;
 const node_events_1 = require("node:events");
-const ConsoleLogger_1 = require("../../infra/log/ConsoleLogger.js");
-const binary_1 = require("../binary/index.js");
-const xml_1 = require("./xml.js");
-const primitives_1 = require("../../util/primitives.js");
+const ConsoleLogger_1 = require("../../infra/log/ConsoleLogger");
+const binary_1 = require("../binary");
+const xml_1 = require("../node/xml");
+const primitives_1 = require("../../util/primitives");
 /**
  * Bridges encoded binary stanzas to/from {@link WaComms}: encodes outbound
  * {@link BinaryNode}s into framed bytes, decodes incoming frames back into

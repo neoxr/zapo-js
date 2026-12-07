@@ -6,9 +6,9 @@ exports.buildAccountBlocklistSyncIq = buildAccountBlocklistSyncIq;
 exports.buildListParticipatingGroupsIq = buildListParticipatingGroupsIq;
 exports.buildNewsletterMetadataSyncIq = buildNewsletterMetadataSyncIq;
 exports.buildClearDirtyBitsIq = buildClearDirtyBitsIq;
-const constants_1 = require("../../../protocol/constants.js");
-const usync_1 = require("./usync.js");
-const query_1 = require("../query.js");
+const constants_1 = require("../../../protocol/constants");
+const usync_1 = require("../../node/builders/usync");
+const query_1 = require("../../node/query");
 function buildAccountDevicesSyncIq(userJids, sid) {
     return (0, usync_1.buildUsyncIq)({
         sid,

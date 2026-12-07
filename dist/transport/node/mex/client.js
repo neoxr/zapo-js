@@ -2,14 +2,14 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.runMexQuery = runMexQuery;
 exports.dispatchMexQuery = dispatchMexQuery;
-const _mex_1 = require("../../../mex.js");
-const constants_1 = require("../../../protocol/constants.js");
-const helpers_1 = require("../helpers.js");
-const argo_decoder_1 = require("./argo-decoder.js");
-const argo_wire_1 = require("./argo-wire.js");
-const query_1 = require("../query.js");
-const bytes_1 = require("../../../util/bytes.js");
-const primitives_1 = require("../../../util/primitives.js");
+const _mex_1 = require("../../../mex");
+const constants_1 = require("../../../protocol/constants");
+const helpers_1 = require("../../node/helpers");
+const argo_decoder_1 = require("../../node/mex/argo-decoder");
+const argo_wire_1 = require("../../node/mex/argo-wire");
+const query_1 = require("../../node/query");
+const bytes_1 = require("../../../util/bytes");
+const primitives_1 = require("../../../util/primitives");
 const MEX_DEFAULT_TIMEOUT_MS = 32000;
 /**
  * Typed wrapper around `dispatchMexQuery` that resolves persist IDs from the

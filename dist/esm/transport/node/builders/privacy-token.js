@@ -2,7 +2,7 @@ import { WA_DEFAULTS } from '../../../protocol/defaults.js';
 import { toUserJid } from '../../../protocol/jid.js';
 import { WA_IQ_TYPES, WA_XMLNS } from '../../../protocol/nodes.js';
 import { WA_PRIVACY_TOKEN_TAGS, WA_PRIVACY_TOKEN_TYPES } from '../../../protocol/privacy-token.js';
-import { buildIqNode } from '../query.js';
+import { buildIqNode } from '../../node/query.js';
 export function buildPrivacyTokenIqNode(input) {
     return buildIqNode(WA_IQ_TYPES.SET, WA_DEFAULTS.HOST_DOMAIN, WA_XMLNS.PRIVACY, [
         {

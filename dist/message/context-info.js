@@ -6,9 +6,9 @@ exports.pickIncomingExpirationSeconds = pickIncomingExpirationSeconds;
 exports.pickIncomingEphemeralSettingTimestamp = pickIncomingEphemeralSettingTimestamp;
 exports.getContextInfo = getContextInfo;
 exports.resolveSendContextInfo = resolveSendContextInfo;
-const content_1 = require("./encode/content.js");
-const jid_1 = require("../protocol/jid.js");
-const primitives_1 = require("../util/primitives.js");
+const content_1 = require("./encode/content");
+const jid_1 = require("../protocol/jid");
+const primitives_1 = require("../util/primitives");
 function buildContextInfoProto(input) {
     const ctx = {};
     if (input.quotedMessageId !== undefined)

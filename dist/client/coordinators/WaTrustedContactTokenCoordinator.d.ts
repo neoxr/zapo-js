@@ -1,10 +1,10 @@
-import type { WaAuthCredentials } from '../../auth/types.js';
-import type { ParsedPrivacyToken } from '../events/privacy-token.js';
-import type { WaClientEventMap } from '../types.js';
-import type { Logger } from '../../infra/log/types.js';
-import type { WaPrivacyTokenStore } from '../../store/contracts/privacy-token.store.js';
-import type { BinaryNode } from '../../transport/types.js';
-import type { ServerClock } from '../../util/clock.js';
+import type { WaAuthCredentials } from '../../auth/types';
+import type { ParsedPrivacyToken } from '../events/privacy-token';
+import type { WaClientEventMap } from '../types';
+import type { Logger } from '../../infra/log/types';
+import type { WaPrivacyTokenStore } from '../../store/contracts/privacy-token.store';
+import type { BinaryNode } from '../../transport/types';
+import type { ServerClock } from '../../util/clock';
 type WaTrustedContactTokenRuntime = {
     readonly queryWithContext: (context: string, node: BinaryNode, timeoutMs?: number, contextData?: Readonly<Record<string, unknown>>) => Promise<BinaryNode>;
     readonly emitEvent: <K extends keyof WaClientEventMap>(event: K, ...args: Parameters<WaClientEventMap[K]>) => void;

@@ -4,17 +4,17 @@ exports.resolveWebMessageInfoAuthor = resolveWebMessageInfoAuthor;
 exports.buildRecoveredIncomingEvent = buildRecoveredIncomingEvent;
 exports.resolveUnavailableMessageKind = resolveUnavailableMessageKind;
 exports.handleIncomingMessageAck = handleIncomingMessageAck;
-const context_info_1 = require("../context-info.js");
-const device_sent_1 = require("../encode/device-sent.js");
-const padding_1 = require("../encode/padding.js");
-const newsletter_1 = require("../kinds/newsletter.js");
-const _proto_1 = require("../../proto.js");
-const constants_1 = require("../../protocol/constants.js");
-const jid_1 = require("../../protocol/jid.js");
-const username_1 = require("../../protocol/username.js");
-const global_1 = require("../../transport/node/builders/global.js");
-const helpers_1 = require("../../transport/node/helpers.js");
-const primitives_1 = require("../../util/primitives.js");
+const context_info_1 = require("../context-info");
+const device_sent_1 = require("../encode/device-sent");
+const padding_1 = require("../encode/padding");
+const newsletter_1 = require("../kinds/newsletter");
+const _proto_1 = require("../../proto");
+const constants_1 = require("../../protocol/constants");
+const jid_1 = require("../../protocol/jid");
+const username_1 = require("../../protocol/username");
+const global_1 = require("../../transport/node/builders/global");
+const helpers_1 = require("../../transport/node/helpers");
+const primitives_1 = require("../../util/primitives");
 // Addressing fields use conditional includes so they're absent (not own-undefined) when
 // the source attr isn't present — the `...keyIdentity` spread then only injects defined
 // keys into the event's `key`. `pushName` is destructured straight to the event top-level

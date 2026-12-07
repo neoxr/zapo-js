@@ -1,4 +1,4 @@
-import type { BinaryNode } from '../../types.js';
+import type { BinaryNode } from '../../types';
 export interface BuildPrivacyTokenIqInput {
     readonly jid: string;
     readonly timestampS: number;

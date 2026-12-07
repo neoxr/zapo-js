@@ -1,5 +1,5 @@
 import { WA_IQ_TYPES, WA_NODE_TAGS } from '../../protocol/constants.js';
-import { findNodeChild } from './helpers.js';
+import { findNodeChild } from '../node/helpers.js';
 import { toError } from '../../util/primitives.js';
 /**
  * Builds an IQ stanza (`<iq type="get|set" to="..." xmlns="..."/>`) with the

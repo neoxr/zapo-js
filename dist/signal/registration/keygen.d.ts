@@ -1,4 +1,4 @@
-import type { PreKeyRecord, RegistrationInfo, SignedPreKeyRecord } from '../types.js';
+import type { PreKeyRecord, RegistrationInfo, SignedPreKeyRecord } from '../types';
 /**
  * Generates the per-device Signal registration info – a random registration id
  * plus a fresh identity X25519 key pair.

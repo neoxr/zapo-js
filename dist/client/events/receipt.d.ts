@@ -1,4 +1,4 @@
-import type { BinaryNode } from '../../transport/types.js';
+import type { BinaryNode } from '../../transport/types';
 interface ReceiptTarget {
     readonly chatJid: string;
     readonly id: string;

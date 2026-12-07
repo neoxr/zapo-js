@@ -1,8 +1,8 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.BackgroundQueue = void 0;
-const coercion_1 = require("../../util/coercion.js");
-const primitives_1 = require("../../util/primitives.js");
+const coercion_1 = require("../../util/coercion");
+const primitives_1 = require("../../util/primitives");
 const DEFAULT_MAX_PENDING_KEYS = 4096;
 const DEFAULT_FLUSH_TIMEOUT_MS = 5000;
 const DEFAULT_MAX_BATCH_SIZE = 250;

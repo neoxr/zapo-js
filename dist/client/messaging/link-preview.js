@@ -2,12 +2,12 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.resolveLinkPreview = resolveLinkPreview;
 const node_fs_1 = require("node:fs");
-const media_1 = require("../media.js");
-const constants_1 = require("../../media/constants.js");
-const WaMediaCrypto_1 = require("../../media/crypto/WaMediaCrypto.js");
-const detect_1 = require("../../message/addons/link-preview/detect.js");
-const _proto_1 = require("../../proto.js");
-const primitives_1 = require("../../util/primitives.js");
+const media_1 = require("../media");
+const constants_1 = require("../../media/constants");
+const WaMediaCrypto_1 = require("../../media/crypto/WaMediaCrypto");
+const detect_1 = require("../../message/addons/link-preview/detect");
+const _proto_1 = require("../../proto");
+const primitives_1 = require("../../util/primitives");
 const INLINE_THUMBNAIL_MAX_BYTES = 64 * 1024;
 async function resolveLinkPreview(text, perMessage, deps) {
     if (perMessage === false)

@@ -1,9 +1,9 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.parseRegistrationNotification = parseRegistrationNotification;
-const notification_1 = require("../../protocol/notification.js");
-const helpers_1 = require("../../transport/node/helpers.js");
-const primitives_1 = require("../../util/primitives.js");
+const notification_1 = require("../../protocol/notification");
+const helpers_1 = require("../../transport/node/helpers");
+const primitives_1 = require("../../util/primitives");
 function parseRegistrationNotification(node) {
     const firstChild = (0, helpers_1.getFirstNodeChild)(node);
     if (!firstChild) {

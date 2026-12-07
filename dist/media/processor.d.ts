@@ -1,5 +1,5 @@
 import type { Readable } from 'node:stream';
-import type { Logger } from '../infra/log/types.js';
+import type { Logger } from '../infra/log/types';
 export interface WaMediaProcessorImageResult {
     readonly jpegThumbnail: Uint8Array;
     readonly width: number;

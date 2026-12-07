@@ -1,5 +1,5 @@
 import { WA_NODE_TAGS } from '../../protocol/constants.js';
-import { SIGNAL_KEY_DATA_LENGTH, SIGNAL_KEY_ID_LENGTH, SIGNAL_SIGNATURE_LENGTH } from './constants.js';
+import { SIGNAL_KEY_DATA_LENGTH, SIGNAL_KEY_ID_LENGTH, SIGNAL_SIGNATURE_LENGTH } from '../api/constants.js';
 import { decodeNodeContentBase64OrBytes, findNodeChildrenByTags } from '../../transport/node/helpers.js';
 export function decodeExactLength(value, field, expectedLength) {
     const bytes = decodeNodeContentBase64OrBytes(value, field);

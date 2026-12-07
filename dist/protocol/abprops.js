@@ -1,7 +1,7 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.AB_PROP_CONFIGS = exports.WA_ABPROPS_REFRESH_BOUNDS = exports.WA_ABPROPS_PROTOCOL_VERSION = void 0;
-const _abprops_spec_1 = require("../abprops-spec.js");
+const _abprops_spec_1 = require("../abprops-spec");
 exports.WA_ABPROPS_PROTOCOL_VERSION = '1';
 exports.WA_ABPROPS_REFRESH_BOUNDS = Object.freeze({
     MIN_S: 600,

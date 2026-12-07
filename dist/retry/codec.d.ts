@@ -1,4 +1,4 @@
-import type { WaRetryReplayPayload } from './types.js';
+import type { WaRetryReplayPayload } from './types';
 /**
  * Encodes a {@link WaRetryReplayPayload} into the on-disk codec format used
  * by the retry store. Supports the `plaintext`/`encrypted`/`opaque_node` modes.

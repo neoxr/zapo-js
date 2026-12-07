@@ -1,5 +1,5 @@
 import type { Readable } from 'node:stream';
-import { type Proto } from '../../proto.js';
+import { type Proto } from '../../proto';
 export declare const GROUP_HISTORY_FIELDS: Readonly<{
     readonly MESSAGES: 1;
     readonly OUT_OF_WINDOW_PINNED_MESSAGES: 4;

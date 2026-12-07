@@ -1,9 +1,9 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.parseChatstateNode = parseChatstateNode;
-const nodes_1 = require("../../protocol/nodes.js");
-const presence_1 = require("../../protocol/presence.js");
-const helpers_1 = require("../../transport/node/helpers.js");
+const nodes_1 = require("../../protocol/nodes");
+const presence_1 = require("../../protocol/presence");
+const helpers_1 = require("../../transport/node/helpers");
 function parseChatstateNode(node) {
     const child = (0, helpers_1.getFirstNodeChild)(node);
     if (!child) {

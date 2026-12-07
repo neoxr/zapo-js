@@ -1,10 +1,10 @@
-import type { WaLowLevelCoordinator } from '../coordinators/WaLowLevelCoordinator.js';
-import type { WaClientOptions } from '../types.js';
-import type { WaClient } from '../WaClient.js';
-import type { WaClientDependencies } from '../WaClientFactory.js';
-import type { Logger } from '../../infra/log/types.js';
-import type { WaStore } from '../../store/types.js';
-import type { BinaryNode } from '../../transport/types.js';
+import type { WaLowLevelCoordinator } from '../coordinators/WaLowLevelCoordinator';
+import type { WaClientOptions } from '../types';
+import type { WaClient } from '../WaClient';
+import type { WaClientDependencies } from '../WaClientFactory';
+import type { Logger } from '../../infra/log/types';
+import type { WaStore } from '../../store/types';
+import type { BinaryNode } from '../../transport/types';
 /**
  * Host context passed to every {@link WaClientPluginDefinition.setup}. Carries
  * the full {@link WaClientDependencies} graph plus event/handler helpers.

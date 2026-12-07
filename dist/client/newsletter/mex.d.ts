@@ -1,8 +1,8 @@
-import type { WaAbPropName } from '../../abprops-spec.js';
-import type { Logger } from '../../infra/log/types.js';
-import type { WaMexOperationResponses, WaMexOperationVariables } from '../../mex.js';
-import { type WaMexOpKey, type WaMexQuerySocket } from '../../transport/node/mex/client.js';
-import type { BinaryNode } from '../../transport/types.js';
+import type { WaAbPropName } from '../../abprops-spec';
+import type { Logger } from '../../infra/log/types';
+import type { WaMexOperationResponses, WaMexOperationVariables } from '../../mex';
+import { type WaMexOpKey, type WaMexQuerySocket } from '../../transport/node/mex/client';
+import type { BinaryNode } from '../../transport/types';
 export type WaNewsletterTosKind = 'creation' | 'consumer' | 'admin_invite';
 export interface WaNewsletterMexDeps {
     readonly mexSocket: WaMexQuerySocket;

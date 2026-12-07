@@ -1,7 +1,7 @@
-import type { WaSendContextInfo } from '../../message/context-info.js';
-import type { WaMessagePublishResult } from '../../message/types.js';
-import type { WaMexOperationResponses } from '../../mex.js';
-import type { WA_NEWSLETTER_VIEW_ROLES, WaNewsletterRole, WaNewsletterStateType } from '../../protocol/newsletter.js';
+import type { WaSendContextInfo } from '../../message/context-info';
+import type { WaMessagePublishResult } from '../../message/types';
+import type { WaMexOperationResponses } from '../../mex';
+import type { WA_NEWSLETTER_VIEW_ROLES, WaNewsletterRole, WaNewsletterStateType } from '../../protocol/newsletter';
 export type WaNewsletterCapability = NonNullable<NonNullable<WaMexOperationResponses['FetchNewsletterAdminCapabilities']['xwa2_newsletter_admin']>['capabilities']>[number];
 export interface WaNewsletterPicture {
     readonly url?: string;

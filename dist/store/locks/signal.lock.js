@@ -1,8 +1,8 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.withSignalLock = withSignalLock;
-const SharedExclusiveGate_1 = require("../../infra/perf/SharedExclusiveGate.js");
-const StoreLock_1 = require("../../infra/perf/StoreLock.js");
+const SharedExclusiveGate_1 = require("../../infra/perf/SharedExclusiveGate");
+const StoreLock_1 = require("../../infra/perf/StoreLock");
 const WA_SIGNAL_REGISTRATION_KEY = 'signal:registration';
 const WA_SIGNAL_SIGNED_PREKEY_KEY = 'signal:signedPreKey';
 const WA_SIGNAL_CLEAR_KEY = 'signal:clear';

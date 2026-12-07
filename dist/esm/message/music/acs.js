@@ -1,4 +1,4 @@
-import { buildAcsCredential, createBlindedToken, deriveSharedSecret, unblindToken } from './acs-crypto.js';
+import { buildAcsCredential, createBlindedToken, deriveSharedSecret, unblindToken } from '../music/acs-crypto.js';
 import { WA_IQ_TYPES } from '../../protocol/constants.js';
 import { WA_DEFAULTS } from '../../protocol/defaults.js';
 import { findNodeChild, getNodeBytesContent } from '../../transport/node/helpers.js';

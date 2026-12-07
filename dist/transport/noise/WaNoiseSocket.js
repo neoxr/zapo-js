@@ -2,7 +2,7 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.WaNoiseSocket = void 0;
 const node_crypto_1 = require("node:crypto");
-const _crypto_1 = require("../../crypto/index.js");
+const _crypto_1 = require("../../crypto");
 /**
  * Post-handshake symmetric channel: applies AES-GCM with per-direction
  * 12-byte nonces (counter in the trailing 4 bytes) using a per-instance

@@ -1,6 +1,6 @@
 import { WA_DEFAULTS, WA_IQ_TYPES, WA_NODE_TAGS, WA_USYNC_CONTEXTS, WA_XMLNS } from '../../../protocol/constants.js';
-import { buildUsyncIq } from './usync.js';
-import { buildIqNode } from '../query.js';
+import { buildUsyncIq } from '../../node/builders/usync.js';
+import { buildIqNode } from '../../node/query.js';
 export function buildAccountDevicesSyncIq(userJids, sid) {
     return buildUsyncIq({
         sid,

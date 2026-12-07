@@ -1,4 +1,4 @@
-import type { Proto } from '../proto.js';
+import type { Proto } from '../proto';
 export interface WaSendContextInfo {
     readonly quotedMessageId?: string;
     readonly quotedParticipant?: string;

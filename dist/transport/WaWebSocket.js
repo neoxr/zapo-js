@@ -34,10 +34,10 @@ var __importStar = (this && this.__importStar) || (function () {
 })();
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.WaWebSocket = void 0;
-const ConsoleLogger_1 = require("../infra/log/ConsoleLogger.js");
-const constants_1 = require("../protocol/constants.js");
-const bytes_1 = require("../util/bytes.js");
-const primitives_1 = require("../util/primitives.js");
+const ConsoleLogger_1 = require("../infra/log/ConsoleLogger");
+const constants_1 = require("../protocol/constants");
+const bytes_1 = require("../util/bytes");
+const primitives_1 = require("../util/primitives");
 const WS_OPTIONAL_MODULE = 'ws';
 function asOptionalNodeWsConstructor(loaded) {
     if (loaded && typeof loaded === 'object') {

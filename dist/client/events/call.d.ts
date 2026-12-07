@@ -1,5 +1,5 @@
-import { type WaCallPayloadTag } from '../../protocol/call.js';
-import type { BinaryNode } from '../../transport/types.js';
+import { type WaCallPayloadTag } from '../../protocol/call';
+import type { BinaryNode } from '../../transport/types';
 export type WaCallType = WaCallPayloadTag | 'unknown';
 export interface WaCallGroupParticipant {
     /** Primary participant addressing inside the call – typically a LID. */

@@ -2,9 +2,9 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.selectMessageKey = selectMessageKey;
 exports.deriveSenderKeyMsgKey = deriveSenderKeyMsgKey;
-const _crypto_1 = require("../../crypto/index.js");
-const constants_1 = require("../constants.js");
-const bytes_1 = require("../../util/bytes.js");
+const _crypto_1 = require("../../crypto");
+const constants_1 = require("../constants");
+const bytes_1 = require("../../util/bytes");
 function selectMessageKey(senderKey, targetIteration, futureMessagesMax) {
     const delta = targetIteration - senderKey.iteration;
     if (delta > (futureMessagesMax ?? constants_1.SENDER_KEY_FUTURE_MESSAGES_MAX)) {

@@ -1,4 +1,4 @@
-import { readGraphQLField as field } from './graphql.js';
+import { readGraphQLField as field } from '../music/graphql.js';
 /** Parsing for the `xwa_music_picker` GraphQL payload (WA Web: `WAWebFetchMusicCatalog`). */
 export const MUSIC_CATALOG_DOC_ID = '28486923140999264';
 export const MUSIC_SONG_BATCH_DOC_ID = '25768196902809900';

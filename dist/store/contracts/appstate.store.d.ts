@@ -1,4 +1,4 @@
-import type { AppStateCollectionName, WaAppStateStoreData, WaAppStateSyncKey } from '../../appstate/types.js';
+import type { AppStateCollectionName, WaAppStateStoreData, WaAppStateSyncKey } from '../../appstate/types';
 export interface WaAppStateCollectionStoreState {
     readonly initialized: boolean;
     readonly version: number;

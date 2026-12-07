@@ -1,4 +1,4 @@
-import { type Proto } from '../../proto.js';
+import { type Proto } from '../../proto';
 interface WaAppStateDerivedKeys {
     readonly indexHmacKey: Uint8Array;
     readonly valueEncryptionAesKey: Uint8Array;

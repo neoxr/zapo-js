@@ -4,9 +4,9 @@ exports.buildIqNode = buildIqNode;
 exports.parseIqError = parseIqError;
 exports.assertIqResult = assertIqResult;
 exports.queryWithContext = queryWithContext;
-const constants_1 = require("../../protocol/constants.js");
-const helpers_1 = require("./helpers.js");
-const primitives_1 = require("../../util/primitives.js");
+const constants_1 = require("../../protocol/constants");
+const helpers_1 = require("../node/helpers");
+const primitives_1 = require("../../util/primitives");
 /**
  * Builds an IQ stanza (`<iq type="get|set" to="..." xmlns="..."/>`) with the
  * given children/attrs. The caller is responsible for the `id` attribute

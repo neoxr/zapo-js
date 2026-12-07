@@ -1,5 +1,5 @@
-import { WA_PRESENCE_TYPES } from '../../protocol/presence.js';
-import type { BinaryNode } from '../../transport/types.js';
+import { WA_PRESENCE_TYPES } from '../../protocol/presence';
+import type { BinaryNode } from '../../transport/types';
 export type IncomingPresenceType = typeof WA_PRESENCE_TYPES.AVAILABLE | typeof WA_PRESENCE_TYPES.UNAVAILABLE;
 export type PresenceLastSeen = 
 /** Numeric `last` attr the peer disclosed. */

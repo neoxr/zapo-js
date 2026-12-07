@@ -1,7 +1,7 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.WA_PAIRING_KDF_INFO = exports.WA_SIGNALING = void 0;
-const bytes_1 = require("../util/bytes.js");
+const bytes_1 = require("../util/bytes");
 exports.WA_SIGNALING = Object.freeze({
     LINK_CODE_STAGE_COMPANION_HELLO: 'companion_hello',
     LINK_CODE_STAGE_GET_COUNTRY_CODE: 'get_country_code',

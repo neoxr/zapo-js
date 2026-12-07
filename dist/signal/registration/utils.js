@@ -1,7 +1,7 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.createAndStoreInitialKeys = createAndStoreInitialKeys;
-const keygen_1 = require("./keygen.js");
+const keygen_1 = require("../registration/keygen");
 /**
  * Bootstraps a fresh Signal identity: generates registration info, the first
  * signed prekey, and the first one-time prekey, then persists them in order

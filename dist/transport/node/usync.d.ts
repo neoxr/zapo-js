@@ -1,4 +1,4 @@
-import type { Logger } from '../../infra/log/types.js';
+import type { Logger } from '../../infra/log/types';
 import type { WaUsyncResultEnvelope } from './builders/usync';
 export type WaUsyncSidGenerator = () => Promise<string>;
 export declare function createUsyncSidGenerator(): WaUsyncSidGenerator;

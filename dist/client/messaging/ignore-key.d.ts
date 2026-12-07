@@ -1,6 +1,6 @@
-import type { WaAuthCredentials } from '../../auth/types.js';
-import type { WaIgnoreKey, WaIgnoreKeyContext, WaIgnoreKeyPredicate, WaIncomingStanzaFilter } from '../types.js';
-import type { BinaryNode } from '../../transport/types.js';
+import type { WaAuthCredentials } from '../../auth/types';
+import type { WaIgnoreKey, WaIgnoreKeyContext, WaIgnoreKeyPredicate, WaIncomingStanzaFilter } from '../types';
+import type { BinaryNode } from '../../transport/types';
 export declare function validateIgnoreKey(d: WaIgnoreKey): void;
 /**
  * Builds the parsed context handed to a {@link WaIgnoreKeyPredicate}. Returns

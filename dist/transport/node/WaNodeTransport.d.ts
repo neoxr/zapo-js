@@ -1,7 +1,7 @@
 import { EventEmitter } from 'node:events';
-import type { Logger } from '../../infra/log/types.js';
-import type { BinaryNode } from '../types.js';
-import type { WaComms } from '../WaComms.js';
+import type { Logger } from '../../infra/log/types';
+import type { BinaryNode } from '../types';
+import type { WaComms } from '../WaComms';
 /**
  * Bridges encoded binary stanzas to/from {@link WaComms}: encodes outbound
  * {@link BinaryNode}s into framed bytes, decodes incoming frames back into

@@ -1,5 +1,5 @@
-import type { WaMessageKey, WaMessageTargetInput, WaSendEventMessage, WaSendEventResponseMessage, WaSendKeepMessage, WaSendMediaMessage, WaSendPinMessage, WaSendPollMessage, WaSendPollVoteMessage, WaSendReactionMessage, WaSendRevokeMessage, WaSendTextMessage, WaSendTypedMessage } from '../types.js';
-import { type Proto } from '../../proto.js';
+import type { WaMessageKey, WaMessageTargetInput, WaSendEventMessage, WaSendEventResponseMessage, WaSendKeepMessage, WaSendMediaMessage, WaSendPinMessage, WaSendPollMessage, WaSendPollVoteMessage, WaSendReactionMessage, WaSendRevokeMessage, WaSendTextMessage, WaSendTypedMessage } from '../types';
+import { type Proto } from '../../proto';
 /**
  * Returns the content-type key of a message - `'conversation'`,
  * `'imageMessage'`, `'extendedTextMessage'`, `'messageHistoryBundle'`, etc. -

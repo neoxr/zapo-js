@@ -1,6 +1,6 @@
-import { type WaEmailContext } from '../../protocol/email.js';
-import { type BuildRequestEmailVerificationCodeInput } from '../../transport/node/builders/email.js';
-import type { BinaryNode } from '../../transport/types.js';
+import { type WaEmailContext } from '../../protocol/email';
+import { type BuildRequestEmailVerificationCodeInput } from '../../transport/node/builders/email';
+import type { BinaryNode } from '../../transport/types';
 export interface WaEmailStatus {
     readonly email: string | null;
     readonly verified: boolean;

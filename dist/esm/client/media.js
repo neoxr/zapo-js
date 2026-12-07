@@ -405,7 +405,7 @@ export async function runMediaProcessor(media, input, content, logger) {
  * @throws when `source` carries no downloadable media.
  * @example
  * ```ts
- * import { downloadMediaMessage } from 'zapo-js'
+ * import { downloadMediaMessage } from '..'
  * import { createWriteStream } from 'node:fs'
  *
  * const stream = await downloadMediaMessage(event)

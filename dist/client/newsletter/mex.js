@@ -2,9 +2,9 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.runMex = runMex;
 exports.ensureTosAccepted = ensureTosAccepted;
-const tos_1 = require("../../transport/node/builders/tos.js");
-const client_1 = require("../../transport/node/mex/client.js");
-const primitives_1 = require("../../util/primitives.js");
+const tos_1 = require("../../transport/node/builders/tos");
+const client_1 = require("../../transport/node/mex/client");
+const primitives_1 = require("../../util/primitives");
 async function runMex(deps, opKey, variables) {
     return (0, client_1.runMexQuery)(deps.mexSocket, opKey, variables);
 }

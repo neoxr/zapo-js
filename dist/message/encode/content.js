@@ -26,8 +26,8 @@ exports.resolveEncMediaType = resolveEncMediaType;
 exports.resolveButtonAddonKind = resolveButtonAddonKind;
 exports.resolveOutboundMessageAttrs = resolveOutboundMessageAttrs;
 exports.resolveMetaAttrs = resolveMetaAttrs;
-const _proto_1 = require("../../proto.js");
-const constants_1 = require("../../protocol/constants.js");
+const _proto_1 = require("../../proto");
+const constants_1 = require("../../protocol/constants");
 /**
  * Content keys that carry a payload but do not end in `Message`, so the
  * substring match below would miss them.

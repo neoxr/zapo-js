@@ -1,9 +1,9 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.parseMexNotification = parseMexNotification;
-const nodes_1 = require("../../protocol/nodes.js");
-const helpers_1 = require("../../transport/node/helpers.js");
-const coercion_1 = require("../../util/coercion.js");
+const nodes_1 = require("../../protocol/nodes");
+const helpers_1 = require("../../transport/node/helpers");
+const coercion_1 = require("../../util/coercion");
 function normalizeUsernameSet(data) {
     const payload = (0, coercion_1.tryAsRecord)((0, coercion_1.tryAsRecord)(data)?.xwa2_notify_username_on_change);
     if (!payload)

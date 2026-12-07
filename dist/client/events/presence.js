@@ -1,9 +1,9 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.parsePresenceNode = parsePresenceNode;
-const jid_1 = require("../../protocol/jid.js");
-const presence_1 = require("../../protocol/presence.js");
-const primitives_1 = require("../../util/primitives.js");
+const jid_1 = require("../../protocol/jid");
+const presence_1 = require("../../protocol/presence");
+const primitives_1 = require("../../util/primitives");
 function parseLastSeen(value) {
     if (value === presence_1.WA_PRESENCE_LAST_SENTINELS.DENY) {
         return { kind: 'privacy_denied' };

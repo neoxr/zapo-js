@@ -1,9 +1,9 @@
-import type { WaAppStateMutationCoordinator } from './WaAppStateMutationCoordinator.js';
-import type { Logger } from '../../infra/log/types.js';
-import type { SignalLidSyncResult } from '../../signal/api/SignalDeviceSyncApi.js';
-import { type WaProfilePictureType } from '../../transport/node/builders/profile.js';
-import { type WaMexQuerySocket } from '../../transport/node/mex/client.js';
-import type { BinaryNode } from '../../transport/types.js';
+import type { WaAppStateMutationCoordinator } from '../coordinators/WaAppStateMutationCoordinator';
+import type { Logger } from '../../infra/log/types';
+import type { SignalLidSyncResult } from '../../signal/api/SignalDeviceSyncApi';
+import { type WaProfilePictureType } from '../../transport/node/builders/profile';
+import { type WaMexQuerySocket } from '../../transport/node/mex/client';
+import type { BinaryNode } from '../../transport/types';
 export interface WaProfilePictureResult {
     readonly url?: string;
     readonly directPath?: string;
@@ -40,10 +40,9 @@ export interface WaUsernameResult {
     readonly username: string | null;
 }
 export interface WaCountryCodeResult {
-    /** Absent when the server returned neither a JID nor an id for the entry. */
-    readonly jid?: string;
-    /** `null` when the server withheld the country code for the account. */
+    readonly jid: string;
     readonly countryCode: string | null;
+    readonly error?: string;
 }
 export interface WaOwnUsernameResult {
     readonly username: string | null;

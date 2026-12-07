@@ -2,11 +2,11 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.parseDistributionPayload = parseDistributionPayload;
 exports.parseSenderKeyMessage = parseSenderKeyMessage;
-const _crypto_1 = require("../../crypto/index.js");
-const _proto_1 = require("../../proto.js");
-const constants_1 = require("../api/constants.js");
-const constants_2 = require("../constants.js");
-const bytes_1 = require("../../util/bytes.js");
+const _crypto_1 = require("../../crypto");
+const _proto_1 = require("../../proto");
+const constants_1 = require("../api/constants");
+const constants_2 = require("../constants");
+const bytes_1 = require("../../util/bytes");
 function parseDistributionPayload(payload) {
     const body = (0, _crypto_1.readVersionedContent)(payload, constants_2.SIGNAL_GROUP_VERSION, 0);
     const decoded = _proto_1.proto.SenderKeyDistributionMessage.decode(body);

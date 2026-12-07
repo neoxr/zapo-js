@@ -1,12 +1,12 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.WaAbPropsCoordinator = void 0;
-const _abprops_spec_1 = require("../../abprops-spec.js");
-const abprops_1 = require("../events/abprops.js");
-const abprops_2 = require("../../protocol/abprops.js");
-const constants_1 = require("../../protocol/constants.js");
-const abprops_3 = require("../../transport/node/builders/abprops.js");
-const primitives_1 = require("../../util/primitives.js");
+const _abprops_spec_1 = require("../../abprops-spec");
+const abprops_1 = require("../events/abprops");
+const abprops_2 = require("../../protocol/abprops");
+const constants_1 = require("../../protocol/constants");
+const abprops_3 = require("../../transport/node/builders/abprops");
+const primitives_1 = require("../../util/primitives");
 // The generated table types every entry with literal `code` / `defaultValue`
 // types. Reading through a widened view keeps a lookup by a non-literal name
 // from expanding into a 2000-member union at every call site.

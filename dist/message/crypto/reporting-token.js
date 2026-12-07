@@ -2,10 +2,10 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.WA_REPORTING_TOKEN_VERSION = void 0;
 exports.buildReportingTokenArtifacts = buildReportingTokenArtifacts;
-const _crypto_1 = require("../../crypto/index.js");
-const _proto_1 = require("../../proto.js");
-const bytes_1 = require("../../util/bytes.js");
-const protoscan_1 = require("../../util/protoscan.js");
+const _crypto_1 = require("../../crypto");
+const _proto_1 = require("../../proto");
+const bytes_1 = require("../../util/bytes");
+const protoscan_1 = require("../../util/protoscan");
 const WA_REPORTING_TOKEN_BYTES = 16;
 const WA_REPORTING_TOKEN_KEY_BYTES = 32;
 const WA_REPORTING_TOKEN_USE_CASE = 'Report Token';

@@ -1,11 +1,11 @@
-import type { WaAuthCredentials } from '../auth/types.js';
-import type { Logger } from '../infra/log/types.js';
-import { type IcdcMeta } from '../message/crypto/icdc.js';
-import type { WaMessageClient } from '../message/WaMessageClient.js';
-import type { WaRetryOutboundMessageRecord } from './types.js';
-import type { SignalSessionResolver } from '../signal/session/resolver.js';
-import type { SignalProtocol } from '../signal/session/SignalProtocol.js';
-import type { BinaryNode } from '../transport/types.js';
+import type { WaAuthCredentials } from '../auth/types';
+import type { Logger } from '../infra/log/types';
+import { type IcdcMeta } from '../message/crypto/icdc';
+import type { WaMessageClient } from '../message/WaMessageClient';
+import type { WaRetryOutboundMessageRecord } from './types';
+import type { SignalSessionResolver } from '../signal/session/resolver';
+import type { SignalProtocol } from '../signal/session/SignalProtocol';
+import type { BinaryNode } from '../transport/types';
 export interface WaRetryReplayServiceOptions {
     readonly logger: Logger;
     readonly messageClient: WaMessageClient;

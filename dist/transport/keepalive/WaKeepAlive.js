@@ -1,8 +1,8 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.WaKeepAlive = void 0;
-const constants_1 = require("../../protocol/constants.js");
-const primitives_1 = require("../../util/primitives.js");
+const constants_1 = require("../../protocol/constants");
+const primitives_1 = require("../../util/primitives");
 const KEEPALIVE_DEFAULT_JITTER_RATIO = 0.1;
 const KEEPALIVE_DEFAULT_MIN_JITTER_MS = 250;
 const KEEPALIVE_MAX_JITTER_RATIO = 0.5;

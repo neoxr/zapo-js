@@ -1,9 +1,9 @@
-import type { WriteBehindPersistence } from './WriteBehindPersistence.js';
-import type { WaClientEventMap, WaHistorySyncSink } from '../types.js';
-import type { Logger } from '../../infra/log/types.js';
-import type { WaMediaTransferClient } from '../../media/transfer/WaMediaTransferClient.js';
-import { type Proto } from '../../proto.js';
-import type { WaChatMetadataStore } from '../../store/contracts/chat-metadata.store.js';
+import type { WriteBehindPersistence } from '../persistence/WriteBehindPersistence';
+import type { WaClientEventMap, WaHistorySyncSink } from '../types';
+import type { Logger } from '../../infra/log/types';
+import type { WaMediaTransferClient } from '../../media/transfer/WaMediaTransferClient';
+import { type Proto } from '../../proto';
+import type { WaChatMetadataStore } from '../../store/contracts/chat-metadata.store';
 export declare const HISTORY_SYNC_FIELDS: Readonly<{
     readonly CONVERSATIONS: 2;
     readonly CHUNK_ORDER: 5;

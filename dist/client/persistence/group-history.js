@@ -2,12 +2,12 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.runGroupHistoryBundle = runGroupHistoryBundle;
 exports.processGroupHistoryBundle = processGroupHistoryBundle;
-const history_blob_1 = require("./history-blob.js");
-const group_history_1 = require("../../message/kinds/group-history.js");
-const incoming_1 = require("../../message/primitives/incoming.js");
-const _proto_1 = require("../../proto.js");
-const jid_1 = require("../../protocol/jid.js");
-const primitives_1 = require("../../util/primitives.js");
+const history_blob_1 = require("../persistence/history-blob");
+const group_history_1 = require("../../message/kinds/group-history");
+const incoming_1 = require("../../message/primitives/incoming");
+const _proto_1 = require("../../proto");
+const jid_1 = require("../../protocol/jid");
+const primitives_1 = require("../../util/primitives");
 const GROUP_HISTORY_MAX_PENDING_WRITES = 1024;
 const GROUP_HISTORY_MAX_RECORD_BYTES = 16 * 1024 * 1024;
 async function runGroupHistoryBundle(deps, input) {

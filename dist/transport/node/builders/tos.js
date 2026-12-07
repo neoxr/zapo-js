@@ -3,10 +3,10 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.buildTosQueryIq = buildTosQueryIq;
 exports.buildTosUpdateIq = buildTosUpdateIq;
 exports.parseTosQueryResponse = parseTosQueryResponse;
-const defaults_1 = require("../../../protocol/defaults.js");
-const nodes_1 = require("../../../protocol/nodes.js");
-const query_1 = require("../query.js");
-const primitives_1 = require("../../../util/primitives.js");
+const defaults_1 = require("../../../protocol/defaults");
+const nodes_1 = require("../../../protocol/nodes");
+const query_1 = require("../../node/query");
+const primitives_1 = require("../../../util/primitives");
 function noticeNodes(noticeIds) {
     return noticeIds.map((id) => ({
         tag: 'notice',

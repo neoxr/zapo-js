@@ -2,15 +2,15 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.parseDirtyBits = parseDirtyBits;
 exports.handleDirtyBits = handleDirtyBits;
-const privacy_1 = require("./privacy.js");
-const constants_1 = require("../../protocol/constants.js");
-const jid_1 = require("../../protocol/jid.js");
-const account_sync_1 = require("../../transport/node/builders/account-sync.js");
-const usync_1 = require("../../transport/node/builders/usync.js");
-const helpers_1 = require("../../transport/node/helpers.js");
-const query_1 = require("../../transport/node/query.js");
-const usync_2 = require("../../transport/node/usync.js");
-const primitives_1 = require("../../util/primitives.js");
+const privacy_1 = require("../events/privacy");
+const constants_1 = require("../../protocol/constants");
+const jid_1 = require("../../protocol/jid");
+const account_sync_1 = require("../../transport/node/builders/account-sync");
+const usync_1 = require("../../transport/node/builders/usync");
+const helpers_1 = require("../../transport/node/helpers");
+const query_1 = require("../../transport/node/query");
+const usync_2 = require("../../transport/node/usync");
+const primitives_1 = require("../../util/primitives");
 const SUPPORTED_DIRTY_TYPES = new Set(constants_1.WA_SUPPORTED_DIRTY_TYPES);
 const ACCOUNT_SYNC_PROTOCOL_SET = new Set(constants_1.WA_ACCOUNT_SYNC_PROTOCOLS);
 function parseDirtyBitNode(node, logger) {

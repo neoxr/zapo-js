@@ -1,8 +1,8 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.parseOfflineThreadMetadata = parseOfflineThreadMetadata;
-const helpers_1 = require("../../transport/node/helpers.js");
-const primitives_1 = require("../../util/primitives.js");
+const helpers_1 = require("../../transport/node/helpers");
+const primitives_1 = require("../../util/primitives");
 const OFFLINE_THREAD_TAGS = Object.freeze({
     ITEM: 'item',
     WATERMARK: 'watermark',

@@ -1,4 +1,4 @@
-import type { BinaryNode } from '../../types.js';
+import type { BinaryNode } from '../../types';
 export interface BuildCreateGroupIqInput {
     readonly subject: string;
     readonly participants: readonly string[];

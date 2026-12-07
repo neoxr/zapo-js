@@ -1,8 +1,8 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.createStatusCoordinator = createStatusCoordinator;
-const _proto_1 = require("../../proto.js");
-const defaults_1 = require("../../protocol/defaults.js");
+const _proto_1 = require("../../proto");
+const defaults_1 = require("../../protocol/defaults");
 /** Builds a {@link WaStatusCoordinator} from its dependencies. */
 function createStatusCoordinator(options) {
     return {

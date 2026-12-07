@@ -1,7 +1,7 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.SIGNAL_PREFIX = exports.WHISPER_RATCHET_INFO = exports.WHISPER_TEXT_INFO = exports.WHISPER_MESSAGE_KEYS_INFO = exports.WHISPER_GROUP_INFO = exports.CHAIN_KEY_LABEL = exports.MESSAGE_KEY_LABEL = exports.SENDER_KEY_FUTURE_MESSAGES_MAX = exports.FUTURE_MESSAGES_MAX = exports.MAX_UNUSED_KEYS = exports.MAX_PREV_SESSIONS = exports.SIGNAL_MAC_SIZE = exports.SIGNAL_GROUP_VERSION = exports.SIGNAL_VERSION = void 0;
-const bytes_1 = require("../util/bytes.js");
+const bytes_1 = require("../util/bytes");
 exports.SIGNAL_VERSION = 3;
 exports.SIGNAL_GROUP_VERSION = 3;
 exports.SIGNAL_MAC_SIZE = 8;

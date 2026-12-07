@@ -2,14 +2,14 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.parseMediaRetryNotification = parseMediaRetryNotification;
 exports.createMediaRetryRequester = createMediaRetryRequester;
-const media_retry_1 = require("../../media/crypto/media-retry.js");
-const _proto_1 = require("../../proto.js");
-const constants_1 = require("../../protocol/constants.js");
-const jid_1 = require("../../protocol/jid.js");
-const global_1 = require("../../transport/node/builders/global.js");
-const helpers_1 = require("../../transport/node/helpers.js");
-const collections_1 = require("../../util/collections.js");
-const primitives_1 = require("../../util/primitives.js");
+const media_retry_1 = require("../../media/crypto/media-retry");
+const _proto_1 = require("../../proto");
+const constants_1 = require("../../protocol/constants");
+const jid_1 = require("../../protocol/jid");
+const global_1 = require("../../transport/node/builders/global");
+const helpers_1 = require("../../transport/node/helpers");
+const collections_1 = require("../../util/collections");
+const primitives_1 = require("../../util/primitives");
 function parseMediaRetryNotification(node) {
     const messageId = node.attrs.id;
     if (!messageId) {

@@ -1,9 +1,9 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.createAppStateSyncKeyProtocol = createAppStateSyncKeyProtocol;
-const _proto_1 = require("../../proto.js");
-const jid_1 = require("../../protocol/jid.js");
-const bytes_1 = require("../../util/bytes.js");
+const _proto_1 = require("../../proto");
+const jid_1 = require("../../protocol/jid");
+const bytes_1 = require("../../util/bytes");
 /**
  * Valid app-state sync key ids are exactly 6 bytes: a 2-byte device id followed
  * by a 4-byte big-endian epoch (matching the phone primary's `crypto_info`

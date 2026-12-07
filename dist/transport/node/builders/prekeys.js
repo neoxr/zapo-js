@@ -3,11 +3,11 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.buildPreKeyUploadIq = buildPreKeyUploadIq;
 exports.buildSignedPreKeyRotateIq = buildSignedPreKeyRotateIq;
 exports.buildMissingPreKeysFetchIq = buildMissingPreKeysFetchIq;
-const keys_1 = require("../../../crypto/core/keys.js");
-const constants_1 = require("../../../protocol/constants.js");
-const constants_2 = require("../../../signal/api/constants.js");
-const query_1 = require("../query.js");
-const bytes_1 = require("../../../util/bytes.js");
+const keys_1 = require("../../../crypto/core/keys");
+const constants_1 = require("../../../protocol/constants");
+const constants_2 = require("../../../signal/api/constants");
+const query_1 = require("../../node/query");
+const bytes_1 = require("../../../util/bytes");
 function buildSignedPreKeyNode(signedPreKey) {
     return {
         tag: constants_1.WA_NODE_TAGS.SKEY,

@@ -4,9 +4,9 @@ exports.generateRegistrationInfo = generateRegistrationInfo;
 exports.generatePreKeyPair = generatePreKeyPair;
 exports.generateSignedPreKey = generateSignedPreKey;
 exports.generateRegistrationId = generateRegistrationId;
-const _crypto_1 = require("../../crypto/index.js");
-const keys_1 = require("../../crypto/core/keys.js");
-const X25519_1 = require("../../crypto/curves/X25519.js");
+const _crypto_1 = require("../../crypto");
+const keys_1 = require("../../crypto/core/keys");
+const X25519_1 = require("../../crypto/curves/X25519");
 /**
  * Generates the per-device Signal registration info – a random registration id
  * plus a fresh identity X25519 key pair.

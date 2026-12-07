@@ -1,5 +1,5 @@
-import { runMex } from './mex.js';
-import { parseDehydratedMetadata, parseDirectoryCategoriesPreview, parseDirectoryList, parseDirectorySearch, parseDomainsPreviewable, parseNewsletterMetadata, parseRecommended, parseSimilar } from './parse.js';
+import { runMex } from '../newsletter/mex.js';
+import { parseDehydratedMetadata, parseDirectoryCategoriesPreview, parseDirectoryList, parseDirectorySearch, parseDomainsPreviewable, parseNewsletterMetadata, parseRecommended, parseSimilar } from '../newsletter/parse.js';
 import { WA_NEWSLETTER_FETCH_KEY_TYPES, WA_NEWSLETTER_VIEW_ROLES } from '../../protocol/newsletter.js';
 /** Builds the discovery operation set. */
 export function createDiscoveryOps(deps) {

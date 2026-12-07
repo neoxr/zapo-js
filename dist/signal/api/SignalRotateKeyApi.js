@@ -1,10 +1,10 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.SignalRotateKeyApi = void 0;
-const constants_1 = require("../../protocol/constants.js");
-const prekeys_1 = require("./prekeys.js");
-const keygen_1 = require("../registration/keygen.js");
-const query_1 = require("../../transport/node/query.js");
+const constants_1 = require("../../protocol/constants");
+const prekeys_1 = require("../api/prekeys");
+const keygen_1 = require("../registration/keygen");
+const query_1 = require("../../transport/node/query");
 /**
  * Generates a fresh signed prekey and uploads it to the server. Handles the
  * `406`/`409`/`5xx` error codes by signaling whether a digest re-validation

@@ -1,7 +1,7 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.parseAppStateMutationEvent = parseAppStateMutationEvent;
-const _appstate_spec_1 = require("../../appstate-spec.js");
+const _appstate_spec_1 = require("../../appstate-spec");
 function parseAppStateMutationEvent(mutation) {
     const parts = parseIndexParts(mutation.index);
     if (!parts || parts.length === 0) {

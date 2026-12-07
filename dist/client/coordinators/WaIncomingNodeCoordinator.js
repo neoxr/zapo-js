@@ -1,15 +1,15 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.WaIncomingNodeCoordinator = void 0;
-const chatstate_1 = require("../events/chatstate.js");
-const incoming_1 = require("../events/incoming.js");
-const offline_1 = require("../events/offline.js");
-const presence_1 = require("../events/presence.js");
-const constants_1 = require("../../protocol/constants.js");
-const jid_1 = require("../../protocol/jid.js");
-const helpers_1 = require("../../transport/node/helpers.js");
-const parse_1 = require("../../transport/stream/parse.js");
-const primitives_1 = require("../../util/primitives.js");
+const chatstate_1 = require("../events/chatstate");
+const incoming_1 = require("../events/incoming");
+const offline_1 = require("../events/offline");
+const presence_1 = require("../events/presence");
+const constants_1 = require("../../protocol/constants");
+const jid_1 = require("../../protocol/jid");
+const helpers_1 = require("../../transport/node/helpers");
+const parse_1 = require("../../transport/stream/parse");
+const primitives_1 = require("../../util/primitives");
 const INFO_BULLETIN_CHILD_TAGS = new Set([
     'offline',
     'offline_preview',

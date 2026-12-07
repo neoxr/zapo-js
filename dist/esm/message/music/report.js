@@ -1,5 +1,5 @@
-import { MUSIC_ARTWORK_SIZE } from './catalog.js';
-import { readGraphQLField as field } from './graphql.js';
+import { MUSIC_ARTWORK_SIZE } from '../music/catalog.js';
+import { readGraphQLField as field } from '../music/graphql.js';
 /** Creation reporting (WA Web: `WAWebMusicCreationReporter`): registers a clip and yields its media id. */
 export const MUSIC_CREATION_REPORT_DOC_ID = '9431011343674518';
 /** GraphQL error code meaning the song is not available to the account. */

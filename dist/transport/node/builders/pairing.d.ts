@@ -1,4 +1,4 @@
-import type { BinaryNode } from '../../types.js';
+import type { BinaryNode } from '../../types';
 export declare function buildCompanionHelloRequestNode(args: {
     readonly phoneJid: string;
     readonly shouldShowPushNotification: boolean;

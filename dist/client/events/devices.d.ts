@@ -1,4 +1,4 @@
-import type { BinaryNode } from '../../transport/types.js';
+import type { BinaryNode } from '../../transport/types';
 export declare const DEVICE_NOTIFICATION_ACTIONS: Readonly<{
     readonly ADD: "add";
     readonly REMOVE: "remove";

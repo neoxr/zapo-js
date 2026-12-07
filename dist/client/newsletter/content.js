@@ -2,17 +2,17 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.uploadNewsletterMedia = uploadNewsletterMedia;
 exports.buildNewsletterMessageContent = buildNewsletterMessageContent;
-const media_1 = require("../media.js");
-const constants_1 = require("../../media/constants.js");
-const sticker_pack_1 = require("../../media/sticker/sticker-pack.js");
-const builder_1 = require("../../message/addons/link-preview/builder.js");
-const context_info_1 = require("../../message/context-info.js");
-const content_1 = require("../../message/encode/content.js");
-const sticker_pack_2 = require("../../message/kinds/sticker-pack.js");
-const _proto_1 = require("../../proto.js");
-const message_1 = require("../../protocol/message.js");
-const bytes_1 = require("../../util/bytes.js");
-const primitives_1 = require("../../util/primitives.js");
+const media_1 = require("../media");
+const constants_1 = require("../../media/constants");
+const sticker_pack_1 = require("../../media/sticker/sticker-pack");
+const builder_1 = require("../../message/addons/link-preview/builder");
+const context_info_1 = require("../../message/context-info");
+const content_1 = require("../../message/encode/content");
+const sticker_pack_2 = require("../../message/kinds/sticker-pack");
+const _proto_1 = require("../../proto");
+const message_1 = require("../../protocol/message");
+const bytes_1 = require("../../util/bytes");
+const primitives_1 = require("../../util/primitives");
 async function uploadNewsletterMedia(options, input) {
     const upload = await (0, media_1.performPlaintextMediaUpload)({
         mediaTransfer: options.mediaTransfer,

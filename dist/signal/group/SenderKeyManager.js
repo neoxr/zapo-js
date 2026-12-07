@@ -1,15 +1,15 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.SenderKeyManager = void 0;
-const _crypto_1 = require("../../crypto/index.js");
-const StoreLock_1 = require("../../infra/perf/StoreLock.js");
-const _proto_1 = require("../../proto.js");
-const jid_1 = require("../../protocol/jid.js");
-const constants_1 = require("../api/constants.js");
-const constants_2 = require("../constants.js");
-const SenderKeyChain_1 = require("./SenderKeyChain.js");
-const SenderKeyCodec_1 = require("./SenderKeyCodec.js");
-const bytes_1 = require("../../util/bytes.js");
+const _crypto_1 = require("../../crypto");
+const StoreLock_1 = require("../../infra/perf/StoreLock");
+const _proto_1 = require("../../proto");
+const jid_1 = require("../../protocol/jid");
+const constants_1 = require("../api/constants");
+const constants_2 = require("../constants");
+const SenderKeyChain_1 = require("../group/SenderKeyChain");
+const SenderKeyCodec_1 = require("../group/SenderKeyCodec");
+const bytes_1 = require("../../util/bytes");
 function extractAesCbcParams(seed) {
     if (seed.length < 48) {
         throw new Error('sender key message seed must be at least 48 bytes');
