@@ -216,6 +216,7 @@ export type {
     WaPrivacySettings
 } from '@client/events/privacy'
 export type {
+    WaCountryCodeResult,
     WaDisappearingModeResult,
     WaOwnUsernameResult,
     WaProfileCoordinator,
