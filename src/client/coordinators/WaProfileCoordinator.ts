@@ -81,10 +81,9 @@ export interface WaUsernameResult {
 }
 
 export interface WaCountryCodeResult {
-    /** Absent when the server returned neither a JID nor an id for the entry. */
-    readonly jid?: string
-    /** `null` when the server withheld the country code for the account. */
-    readonly countryCode: string | null
+    readonly jid: string
+    readonly countryCode: string | null   // ISO 3166-1 alpha-2, mis. "ID"
+    readonly error?: string
 }
 
 export interface WaOwnUsernameResult {
@@ -107,12 +106,12 @@ export interface WaUsernameAvailabilityResult {
 
 export type WaUsernameLookupResult =
     | {
-          readonly status: 'found'
-          readonly jid: string
-          readonly username: string | null
-          readonly isBusiness: boolean
-          readonly pnJid: string | null
-      }
+        readonly status: 'found'
+        readonly jid: string
+        readonly username: string | null
+        readonly isBusiness: boolean
+        readonly pnJid: string | null
+    }
     | { readonly status: 'key-required'; readonly username: string | null }
     | { readonly status: 'not-found' }
 
@@ -762,17 +761,53 @@ export function createProfileCoordinator(
         },
 
         getCountryCodes: async (jids) => {
-            const data = await runMexQuery(mexSocket, 'Usync', {
-                include_country_code: true,
-                input: {
-                    query_input: jids.map((jid) => ({ jid })),
-                    telemetry: { context: 'INTERACTIVE' }
+            const unique = [...new Set(jids.map((j) => j.replace(/:\d+@/, '@')))]
+            if (unique.length === 0) return []
+
+            const toIso = (v: unknown): string | null => {
+                const s = typeof v === 'string' ? v.trim().toUpperCase() : ''
+                return /^[A-Z]{2}$/.test(s) ? s : null
+            }
+
+            const query = async (batch: readonly string[]) => {
+                const data = await runMexQuery(mexSocket, 'Usync', {
+                    include_username: false,
+                    include_country_code: true,
+                    include_orgs: false,
+                    input: {
+                        query_input: batch.map((jid) => ({ jid })),
+                        telemetry: { context: 'INTERACTIVE' }
+                    }
+                })
+                const byJid = new Map<string, string | null>()
+                for (const u of data?.xwa2_fetch_wa_users ?? []) {
+                    const jid = u.jid ?? u.id
+                    if (jid) byJid.set(jid, toIso(u.country_code))
                 }
-            })
-            return (data?.xwa2_fetch_wa_users ?? []).map((u) => ({
-                jid: u.jid ?? u.id,
-                countryCode: u.country_code ?? null // server kadang tidak mengirimnya
-            }))
+                return byJid
+            }
+
+            const out = new Map<string, WaCountryCodeResult>()
+            try {
+                const byJid = await query(unique)
+                for (const jid of unique) {
+                    out.set(jid, { jid, countryCode: byJid.get(jid) ?? null })
+                }
+            } catch {
+                for (const jid of unique) {
+                    try {
+                        const byJid = await query([jid])
+                        out.set(jid, { jid, countryCode: byJid.get(jid) ?? null })
+                    } catch (error) {
+                        out.set(jid, {
+                            jid,
+                            countryCode: null,
+                            error: error instanceof Error ? error.message : String(error)
+                        })
+                    }
+                }
+            }
+            return unique.map((jid) => out.get(jid)!)   // urutan sama dengan input
         },
 
         getOwnUsername: async () => {
