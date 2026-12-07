@@ -11,6 +11,7 @@ import type { WaGroupCoordinator } from '@client/coordinators/WaGroupCoordinator
 import type { WaLowLevelCoordinator } from '@client/coordinators/WaLowLevelCoordinator'
 import type { WaMessageCoordinator } from '@client/coordinators/WaMessageCoordinator'
 import type { WaMobileCoordinator } from '@client/coordinators/WaMobileCoordinator'
+import type { WaMusicCoordinator } from '@client/coordinators/WaMusicCoordinator'
 import type { WaNewsletterCoordinator } from '@client/coordinators/WaNewsletterCoordinator'
 import type { WaPresenceCoordinator } from '@client/coordinators/WaPresenceCoordinator'
 import type { WaPrivacyCoordinator } from '@client/coordinators/WaPrivacyCoordinator'
@@ -658,6 +659,10 @@ class WaClientImpl extends EventEmitter {
     /** Privacy coordinator: privacy categories, blocklist, disallowed list. */
     public get privacy(): WaPrivacyCoordinator {
         return this.deps.privacyCoordinator
+    }
+    /** Music coordinator: search WhatsApp's music catalog and send `musicMessage`. */
+    public get music(): WaMusicCoordinator {
+        return this.deps.musicCoordinator
     }
     /** Profile coordinator: own/peer profile fields (picture, status, username). */
     public get profile(): WaProfileCoordinator {

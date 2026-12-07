@@ -31,6 +31,7 @@ import {
 import { WaMessageCoordinator } from '@client/coordinators/WaMessageCoordinator'
 import { WaMessageDispatchCoordinator } from '@client/coordinators/WaMessageDispatchCoordinator'
 import { WaMobileCoordinator } from '@client/coordinators/WaMobileCoordinator'
+import { createMusicCoordinator, type WaMusicCoordinator } from '@client/coordinators/WaMusicCoordinator'
 import {
     createNewsletterCoordinator,
     type WaNewsletterCoordinator
@@ -224,6 +225,7 @@ export interface WaClientDependencies {
     readonly newsletterCoordinator: WaNewsletterCoordinator
     readonly privacyCoordinator: WaPrivacyCoordinatorRuntime
     readonly profileCoordinator: WaProfileCoordinator
+    readonly musicCoordinator: WaMusicCoordinator
     readonly businessCoordinator: WaBusinessCoordinator
     readonly botCoordinator: WaBotCoordinator
     readonly emailCoordinator: WaEmailCoordinator
@@ -967,6 +969,15 @@ export function buildWaClientDependencies(input: {
         logger
     })
 
+    const musicCoordinator = createMusicCoordinator({
+        query: runtime.query,
+        mexSocket: { query: runtime.query },
+        getMeJid: () => getCurrentCredentials()?.meJid,
+        sendMessage: (jid, content) => messageCoordinator.send(jid, content),
+        isOhaiNewVipHeaderEnabled: () =>
+            abPropsCoordinator.getConfigValue<boolean>('wa_ohai_new_vip_header_enabled')
+    })
+
     const statusCoordinator = createStatusCoordinator({
         appStateMutations,
         buildMessageContent: async (content) =>
@@ -1526,6 +1537,7 @@ export function buildWaClientDependencies(input: {
         newsletterCoordinator,
         privacyCoordinator,
         profileCoordinator,
+        musicCoordinator,
         businessCoordinator,
         botCoordinator,
         emailCoordinator,

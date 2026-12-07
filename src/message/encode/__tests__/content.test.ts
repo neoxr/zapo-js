@@ -342,3 +342,8 @@ test('resolveOutboundMessageAttrs matches the individual resolvers', () => {
         assert.equal(combined.decryptFail, resolveDecryptFailAttr(message), label)
     }
 })
+
+test('musicMessage resolves to a media stanza with mediatype music', () => {
+    assert.equal(resolveEncMediaType({ musicMessage: {} }), 'music')
+    assert.equal(resolveMessageTypeAttr({ musicMessage: {} }), 'media')
+})
