@@ -40,9 +40,11 @@ const DEFAULT_LOCALE = 'en_US'
 
 export type WaMusicStyle = 'vinyl' | 'message_bubble'
 
+// Older proto bundles can miss `MusicMessage`; fall back to the protocol
+// enum values (VINYL = 1, MESSAGE_BUBBLE = 2) when the chain is unavailable.
 const STYLE_VALUES: Readonly<Record<WaMusicStyle, number>> = {
-    vinyl: proto.Message.MusicMessage.MusicMessageStyle.VINYL,
-    message_bubble: proto.Message.MusicMessage.MusicMessageStyle.MESSAGE_BUBBLE
+    vinyl: proto.Message.MusicMessage?.MusicMessageStyle?.VINYL ?? 1,
+    message_bubble: proto.Message.MusicMessage?.MusicMessageStyle?.MESSAGE_BUBBLE ?? 2
 }
 
 export class WaMusicError extends Error {
