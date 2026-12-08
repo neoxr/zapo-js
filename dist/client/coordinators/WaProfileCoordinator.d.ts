@@ -39,9 +39,12 @@ export interface WaUsernameResult {
     readonly jid: string;
     readonly username: string | null;
 }
+/** Per-JID outcome of {@link WaProfileCoordinator.getCountryCodes}. */
 export interface WaCountryCodeResult {
     readonly jid: string;
+    /** ISO 3166-1 alpha-2 (e.g. `"ID"`), or `null` when the server gave none. */
     readonly countryCode: string | null;
+    /** Set when this JID could not be queried (see `countryCode: null`). */
     readonly error?: string;
 }
 export interface WaOwnUsernameResult {
@@ -133,8 +136,14 @@ export interface WaProfileCoordinator {
     /** Batched fetch of username per JID. */
     readonly getUsernames: (jids: readonly string[]) => Promise<readonly WaUsernameResult[]>;
     /**
-     * Batched fetch of the phone-number country code per JID through the MEX
-     * `Usync` operation (`include_country_code`).
+     * Fetches the account country for user JIDs (`@lid` or `@s.whatsapp.net`)
+     * through the `Usync` MEX query, so non-contacts work without a known phone
+     * number. Mirrors WA Web's `getMexUserCountryCode`, and also decodes the
+     * `format="argo"` answers non-web (android) sessions receive. Results come
+     * back one per unique input JID, in input order, with device suffixes
+     * stripped. The server sometimes omits the code, so `countryCode` can be
+     * `null` without an `error`. One rejected JID does not fail the rest: a
+     * failed batch is retried JID by JID.
      */
     readonly getCountryCodes: (jids: readonly string[]) => Promise<readonly WaCountryCodeResult[]>;
     /**

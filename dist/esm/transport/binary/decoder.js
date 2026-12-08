@@ -247,6 +247,16 @@ export function decodeBinaryNode(data) {
     const reader = new ByteReader(data);
     return decodeNodeInternal(reader);
 }
+/**
+ * Decodes one standalone binary jid/string value (no node framing), e.g. the
+ * `XWA2UserID` scalar that MEX argo responses carry as bytes. Returns `null`
+ * for an empty value or a bare binary blob.
+ */
+export function decodeBinaryJid(data) {
+    const reader = new ByteReader(data);
+    const value = decodeValue(reader, reader.readUint8(), true);
+    return typeof value === 'string' ? value : null;
+}
 async function inflateCompressedStanza(data) {
     try {
         return toBytesView(await unzipAsync(data));

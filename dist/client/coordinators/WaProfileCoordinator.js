@@ -4,6 +4,7 @@ exports.createProfileCoordinator = createProfileCoordinator;
 const jid_1 = require("../../protocol/jid");
 const nodes_1 = require("../../protocol/nodes");
 const username_1 = require("../../protocol/username");
+const decoder_1 = require("../../transport/binary/decoder");
 const profile_1 = require("../../transport/node/builders/profile");
 const usync_1 = require("../../transport/node/builders/usync");
 const helpers_1 = require("../../transport/node/helpers");
@@ -411,15 +412,24 @@ function createProfileCoordinator(options) {
             return parseUsernameLookup(result);
         },
         getCountryCodes: async (jids) => {
-            const unique = [...new Set(jids.map((j) => j.replace(/:\d+@/, '@')))];
+            const unique = [...new Set(jids.map((jid) => (0, jid_1.toUserJid)(jid)))];
             if (unique.length === 0)
                 return [];
-            const toIso = (v) => {
-                const s = typeof v === 'string' ? v.trim().toUpperCase() : '';
-                return /^[A-Z]{2}$/.test(s) ? s : null;
-            };
+            logger.trace('profile.getCountryCodes', { jids: unique.length });
+            const results = new Map();
+            const eligible = [];
+            for (const jid of unique) {
+                if ((0, jid_1.isLidJid)(jid) || (0, jid_1.isUserJid)(jid)) {
+                    eligible.push(jid);
+                }
+                else {
+                    results.set(jid, { jid, countryCode: null, error: 'not a user jid' });
+                }
+            }
             const query = async (batch) => {
                 const data = await (0, client_1.runMexQuery)(mexSocket, 'Usync', {
+                    // WA Web always sends all three flags; the argo wire type
+                    // only covers this exact combination.
                     include_username: false,
                     include_country_code: true,
                     include_orgs: false,
@@ -428,37 +438,55 @@ function createProfileCoordinator(options) {
                         telemetry: { context: 'INTERACTIVE' }
                     }
                 });
-                const byJid = new Map();
-                for (const u of data?.xwa2_fetch_wa_users ?? []) {
-                    const jid = u.jid ?? u.id;
-                    if (jid)
-                        byJid.set(jid, toIso(u.country_code));
-                }
-                return byJid;
-            };
-            const out = new Map();
-            try {
-                const byJid = await query(unique);
-                for (const jid of unique) {
-                    out.set(jid, { jid, countryCode: byJid.get(jid) ?? null });
-                }
-            }
-            catch {
-                for (const jid of unique) {
-                    try {
-                        const byJid = await query([jid]);
-                        out.set(jid, { jid, countryCode: byJid.get(jid) ?? null });
-                    }
-                    catch (error) {
-                        out.set(jid, {
+                const users = data?.xwa2_fetch_wa_users ?? [];
+                // Argo answers carry the jid as binary; the response keeps the
+                // request order, so fall back to the position when it can't be read.
+                const aligned = users.length === batch.length;
+                for (let index = 0; index < users.length; index += 1) {
+                    const user = users[index];
+                    const decoded = parseUsyncUserJid(user.jid ?? user.id);
+                    const jid = decoded !== null ? (0, jid_1.toUserJid)(decoded) : aligned ? batch[index] : null;
+                    if (jid !== null) {
+                        results.set(jid, {
                             jid,
-                            countryCode: null,
-                            error: error instanceof Error ? error.message : String(error)
+                            countryCode: parseIsoCountryCode(user.country_code)
                         });
                     }
                 }
+                for (const jid of batch) {
+                    if (!results.has(jid))
+                        results.set(jid, { jid, countryCode: null });
+                }
+            };
+            if (eligible.length > 0) {
+                try {
+                    await query(eligible);
+                }
+                catch (batchError) {
+                    if (eligible.length === 1) {
+                        results.set(eligible[0], {
+                            jid: eligible[0],
+                            countryCode: null,
+                            error: (0, primitives_1.toError)(batchError).message
+                        });
+                    }
+                    else {
+                        for (const jid of eligible) {
+                            try {
+                                await query([jid]);
+                            }
+                            catch (error) {
+                                results.set(jid, {
+                                    jid,
+                                    countryCode: null,
+                                    error: (0, primitives_1.toError)(error).message
+                                });
+                            }
+                        }
+                    }
+                }
             }
-            return unique.map((jid) => out.get(jid)); // urutan sama dengan input
+            return unique.map((jid) => results.get(jid) ?? { jid, countryCode: null });
         },
         getOwnUsername: async () => {
             try {
@@ -512,4 +540,21 @@ function createProfileCoordinator(options) {
             return queryLidsByPhoneJids(normalizedPhoneJids);
         }
     };
+}
+function parseUsyncUserJid(value) {
+    if (typeof value === 'string')
+        return value;
+    if (value instanceof Uint8Array) {
+        try {
+            return (0, decoder_1.decodeBinaryJid)(value);
+        }
+        catch {
+            return null;
+        }
+    }
+    return null;
+}
+function parseIsoCountryCode(value) {
+    const code = typeof value === 'string' ? value.trim().toUpperCase() : '';
+    return /^[A-Z]{2}$/.test(code) ? code : null;
 }

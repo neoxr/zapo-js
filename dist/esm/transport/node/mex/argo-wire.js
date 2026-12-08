@@ -1,3 +1,4 @@
+import { WA_MEX_ARGO_HANDWRITTEN_WIRE_TYPES } from '../../node/mex/argo-wire-handwritten.js';
 import { WA_MEX_ARGO_WIRE_POOL, WA_MEX_ARGO_WIRE_TYPES } from '../../node/mex/argo-wire-types.js';
 /**
  * Whether the type writes its own leading label in the core.
@@ -110,7 +111,7 @@ function loadBundled(opName) {
         return cached;
     const stream = WA_MEX_ARGO_WIRE_TYPES[opName];
     if (stream === undefined)
-        return null;
+        return WA_MEX_ARGO_HANDWRITTEN_WIRE_TYPES[opName] ?? null;
     const cursor = { stream, pos: 0 };
     const wire = expandArgoWire(cursor);
     if (cursor.pos !== stream.length) {
@@ -133,5 +134,11 @@ export function resolveMexArgoWireType(opName) {
 }
 /** Operation names the decoder can currently handle, registered ones included. */
 export function listMexArgoWireTypeNames() {
-    return [...new Set([...Object.keys(WA_MEX_ARGO_WIRE_TYPES), ...registered.keys()])].sort();
+    return [
+        ...new Set([
+            ...Object.keys(WA_MEX_ARGO_WIRE_TYPES),
+            ...Object.keys(WA_MEX_ARGO_HANDWRITTEN_WIRE_TYPES),
+            ...registered.keys()
+        ])
+    ].sort();
 }
