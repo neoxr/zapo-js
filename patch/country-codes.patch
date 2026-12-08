@@ -450,10 +450,10 @@ index 0857578..f3fb34b 100644
      try {
          return toBytesView(await unzipAsync(data))
 diff --git a/src/transport/node/mex/__tests__/argo-decoder.test.ts b/src/transport/node/mex/__tests__/argo-decoder.test.ts
-index 5cd8338..99945d5 100644
+index 5cd8338..384f47a 100644
 --- a/src/transport/node/mex/__tests__/argo-decoder.test.ts
 +++ b/src/transport/node/mex/__tests__/argo-decoder.test.ts
-@@ -161,3 +161,29 @@ test('reads the header flags from the raw byte, not from a bit set', () => {
+@@ -161,3 +161,47 @@ test('reads the header flags from the raw byte, not from a bit set', () => {
  
      assert.deepEqual(decoded.data, { ok: true })
  })
@@ -480,12 +480,30 @@ index 5cd8338..99945d5 100644
 +    assert.deepEqual(decoded.errors, [])
 +})
 +
++test('decodes a captured Usync argo payload for a business user', () => {
++    // Business accounts answer with typename XWA2BusinessUser and leave `id` out
++    // (absent, label -2) instead of null. Blocks: "XWA2BusinessUser" + "ID".
++    const hex =
++        '042458574132427573696e6573735573657249441af70100ff88245947795796185f140002201a040303030303'
++    const captured = Uint8Array.from(Buffer.from(hex, 'hex'))
++
++    const decoded = decodeMexArgoResponse(captured, wireOf('Usync'))
++
++    const users = (decoded.data as { xwa2_fetch_wa_users: Array<Record<string, unknown>> })
++        .xwa2_fetch_wa_users
++    assert.equal(users.length, 1)
++    assert.equal(users[0].__typename, 'XWA2BusinessUser')
++    assert.equal(users[0].country_code, 'ID')
++    assert.equal('id' in users[0] ? users[0].id : undefined, undefined)
++    assert.deepEqual(decoded.errors, [])
++})
++
 +test('lists the handwritten Usync wire type alongside the generated ones', () => {
 +    assert.ok(listMexArgoWireTypeNames().includes('Usync'))
 +})
 diff --git a/src/transport/node/mex/argo-wire-handwritten.ts b/src/transport/node/mex/argo-wire-handwritten.ts
 new file mode 100644
-index 0000000..78d9914
+index 0000000..a8b2b8b
 --- /dev/null
 +++ b/src/transport/node/mex/argo-wire-handwritten.ts
 @@ -0,0 +1,70 @@
@@ -519,7 +537,7 @@ index 0000000..78d9914
 + * scalar (decode with `decodeBinaryJid`). `orgs_info` / `username_info` are
 + * only ever absent with those flags, so their shape is left empty on purpose:
 + * a response that includes them will fail to decode instead of mis-decoding.
-+ * The trailing nullable `id` was always null in the capture.
++ * `id` is encoded as null for `XWA2User` and left out for `XWA2BusinessUser`, so it is omittable.
 + */
 +const USYNC_WIRE: WaArgoWire = {
 +    type: 'RECORD',
@@ -543,7 +561,7 @@ index 0000000..78d9914
 +                                    nullable({ type: 'RECORD', fields: [] }),
 +                                    true
 +                                ),
-+                                field('id', nullable(string()))
++                                field('id', nullable(string()), true)
 +                            ]
 +                        }
 +                    })

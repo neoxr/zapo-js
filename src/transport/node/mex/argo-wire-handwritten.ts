@@ -52,7 +52,7 @@ const USYNC_WIRE: WaArgoWire = {
                                     nullable({ type: 'RECORD', fields: [] }),
                                     true
                                 ),
-                                field('id', nullable(string()))
+                                field('id', nullable(string()), true)
                             ]
                         }
                     })
