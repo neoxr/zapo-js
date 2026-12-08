@@ -1,0 +1,592 @@
+diff --git a/src/client/coordinators/WaProfileCoordinator.ts b/src/client/coordinators/WaProfileCoordinator.ts
+index cdc8a4d..c539573 100644
+--- a/src/client/coordinators/WaProfileCoordinator.ts
++++ b/src/client/coordinators/WaProfileCoordinator.ts
+@@ -1,7 +1,7 @@
+ import type { WaAppStateMutationCoordinator } from '@client/coordinators/WaAppStateMutationCoordinator'
+ import type { Logger } from '@infra/log/types'
+ import type { WaMexOperationResponses } from '@mex'
+-import { parsePhoneJid, toUserJid } from '@protocol/jid'
++import { isLidJid, isUserJid, parsePhoneJid, toUserJid } from '@protocol/jid'
+ import { WA_NODE_TAGS } from '@protocol/nodes'
+ import {
+     isUsernameKey,
+@@ -11,6 +11,7 @@ import {
+     WA_USERNAME_LIMITS
+ } from '@protocol/username'
+ import type { SignalLidSyncResult } from '@signal/api/SignalDeviceSyncApi'
++import { decodeBinaryJid } from '@transport/binary/decoder'
+ import {
+     buildDeleteProfilePictureIq,
+     buildGetDisappearingModeUsyncQueryNode,
+@@ -36,7 +37,7 @@ import { assertIqResult } from '@transport/node/query'
+ import { logUsyncProtocolErrors } from '@transport/node/usync'
+ import type { BinaryNode } from '@transport/types'
+ import { tryAsRecord, tryAsString } from '@util/coercion'
+-import { parseOptionalInt, parseOptionalSignedInt } from '@util/primitives'
++import { parseOptionalInt, parseOptionalSignedInt, toError } from '@util/primitives'
+ 
+ export interface WaProfilePictureResult {
+     readonly url?: string
+@@ -80,9 +81,12 @@ export interface WaUsernameResult {
+     readonly username: string | null
+ }
+ 
++/** Per-JID outcome of {@link WaProfileCoordinator.getCountryCodes}. */
+ export interface WaCountryCodeResult {
+     readonly jid: string
+-    readonly countryCode: string | null   // ISO 3166-1 alpha-2, mis. "ID"
++    /** ISO 3166-1 alpha-2 (e.g. `"ID"`), or `null` when the server gave none. */
++    readonly countryCode: string | null
++    /** Set when this JID could not be queried (see `countryCode: null`). */
+     readonly error?: string
+ }
+ 
+@@ -106,12 +110,12 @@ export interface WaUsernameAvailabilityResult {
+ 
+ export type WaUsernameLookupResult =
+     | {
+-        readonly status: 'found'
+-        readonly jid: string
+-        readonly username: string | null
+-        readonly isBusiness: boolean
+-        readonly pnJid: string | null
+-    }
++          readonly status: 'found'
++          readonly jid: string
++          readonly username: string | null
++          readonly isBusiness: boolean
++          readonly pnJid: string | null
++      }
+     | { readonly status: 'key-required'; readonly username: string | null }
+     | { readonly status: 'not-found' }
+ 
+@@ -187,8 +191,14 @@ export interface WaProfileCoordinator {
+     /** Batched fetch of username per JID. */
+     readonly getUsernames: (jids: readonly string[]) => Promise<readonly WaUsernameResult[]>
+     /**
+-     * Batched fetch of the phone-number country code per JID through the MEX
+-     * `Usync` operation (`include_country_code`).
++     * Fetches the account country for user JIDs (`@lid` or `@s.whatsapp.net`)
++     * through the `Usync` MEX query, so non-contacts work without a known phone
++     * number. Mirrors WA Web's `getMexUserCountryCode`, and also decodes the
++     * `format="argo"` answers non-web (android) sessions receive. Results come
++     * back one per unique input JID, in input order, with device suffixes
++     * stripped. The server sometimes omits the code, so `countryCode` can be
++     * `null` without an `error`. One rejected JID does not fail the rest: a
++     * failed batch is retried JID by JID.
+      */
+     readonly getCountryCodes: (jids: readonly string[]) => Promise<readonly WaCountryCodeResult[]>
+     /**
+@@ -761,16 +771,24 @@ export function createProfileCoordinator(
+         },
+ 
+         getCountryCodes: async (jids) => {
+-            const unique = [...new Set(jids.map((j) => j.replace(/:\d+@/, '@')))]
++            const unique = [...new Set(jids.map((jid) => toUserJid(jid)))]
+             if (unique.length === 0) return []
++            logger.trace('profile.getCountryCodes', { jids: unique.length })
+ 
+-            const toIso = (v: unknown): string | null => {
+-                const s = typeof v === 'string' ? v.trim().toUpperCase() : ''
+-                return /^[A-Z]{2}$/.test(s) ? s : null
++            const results = new Map<string, WaCountryCodeResult>()
++            const eligible: string[] = []
++            for (const jid of unique) {
++                if (isLidJid(jid) || isUserJid(jid)) {
++                    eligible.push(jid)
++                } else {
++                    results.set(jid, { jid, countryCode: null, error: 'not a user jid' })
++                }
+             }
+ 
+-            const query = async (batch: readonly string[]) => {
++            const query = async (batch: readonly string[]): Promise<void> => {
+                 const data = await runMexQuery(mexSocket, 'Usync', {
++                    // WA Web always sends all three flags; the argo wire type
++                    // only covers this exact combination.
+                     include_username: false,
+                     include_country_code: true,
+                     include_orgs: false,
+@@ -779,35 +797,53 @@ export function createProfileCoordinator(
+                         telemetry: { context: 'INTERACTIVE' }
+                     }
+                 })
+-                const byJid = new Map<string, string | null>()
+-                for (const u of data?.xwa2_fetch_wa_users ?? []) {
+-                    const jid = u.jid ?? u.id
+-                    if (jid) byJid.set(jid, toIso(u.country_code))
++                const users = data?.xwa2_fetch_wa_users ?? []
++                // Argo answers carry the jid as binary; the response keeps the
++                // request order, so fall back to the position when it can't be read.
++                const aligned = users.length === batch.length
++                for (let index = 0; index < users.length; index += 1) {
++                    const user = users[index]
++                    const decoded = parseUsyncUserJid(user.jid ?? user.id)
++                    const jid =
++                        decoded !== null ? toUserJid(decoded) : aligned ? batch[index] : null
++                    if (jid !== null) {
++                        results.set(jid, {
++                            jid,
++                            countryCode: parseIsoCountryCode(user.country_code)
++                        })
++                    }
++                }
++                for (const jid of batch) {
++                    if (!results.has(jid)) results.set(jid, { jid, countryCode: null })
+                 }
+-                return byJid
+             }
+ 
+-            const out = new Map<string, WaCountryCodeResult>()
+-            try {
+-                const byJid = await query(unique)
+-                for (const jid of unique) {
+-                    out.set(jid, { jid, countryCode: byJid.get(jid) ?? null })
+-                }
+-            } catch {
+-                for (const jid of unique) {
+-                    try {
+-                        const byJid = await query([jid])
+-                        out.set(jid, { jid, countryCode: byJid.get(jid) ?? null })
+-                    } catch (error) {
+-                        out.set(jid, {
+-                            jid,
++            if (eligible.length > 0) {
++                try {
++                    await query(eligible)
++                } catch (batchError) {
++                    if (eligible.length === 1) {
++                        results.set(eligible[0], {
++                            jid: eligible[0],
+                             countryCode: null,
+-                            error: error instanceof Error ? error.message : String(error)
++                            error: toError(batchError).message
+                         })
++                    } else {
++                        for (const jid of eligible) {
++                            try {
++                                await query([jid])
++                            } catch (error) {
++                                results.set(jid, {
++                                    jid,
++                                    countryCode: null,
++                                    error: toError(error).message
++                                })
++                            }
++                        }
+                     }
+                 }
+             }
+-            return unique.map((jid) => out.get(jid)!)   // urutan sama dengan input
++            return unique.map((jid) => results.get(jid) ?? { jid, countryCode: null })
+         },
+ 
+         getOwnUsername: async () => {
+@@ -868,3 +904,20 @@ export function createProfileCoordinator(
+         }
+     }
+ }
++
++function parseUsyncUserJid(value: unknown): string | null {
++    if (typeof value === 'string') return value
++    if (value instanceof Uint8Array) {
++        try {
++            return decodeBinaryJid(value)
++        } catch {
++            return null
++        }
++    }
++    return null
++}
++
++function parseIsoCountryCode(value: unknown): string | null {
++    const code = typeof value === 'string' ? value.trim().toUpperCase() : ''
++    return /^[A-Z]{2}$/.test(code) ? code : null
++}
+diff --git a/src/client/coordinators/__tests__/profile-coordinator.test.ts b/src/client/coordinators/__tests__/profile-coordinator.test.ts
+index 514b190..44ac5f3 100644
+--- a/src/client/coordinators/__tests__/profile-coordinator.test.ts
++++ b/src/client/coordinators/__tests__/profile-coordinator.test.ts
+@@ -5,7 +5,7 @@ import { createProfileCoordinator } from '@client/coordinators/WaProfileCoordina
+ import { createNoopLogger } from '@infra/log/types'
+ import { WA_XMLNS } from '@protocol/constants'
+ import type { BinaryNode } from '@transport/types'
+-import { TEXT_DECODER, TEXT_ENCODER } from '@util/bytes'
++import { base64ToBytes, TEXT_DECODER, TEXT_ENCODER } from '@util/bytes'
+ 
+ function createIqResult(content?: readonly BinaryNode[]): BinaryNode {
+     return {
+@@ -957,64 +957,6 @@ test('profile coordinator returns empty usernames for empty jids', async () => {
+     assert.equal(calls.length, 0)
+ })
+ 
+-test('profile coordinator getCountryCodes parses mex payload and sends query input', async () => {
+-    const captured: BinaryNode[] = []
+-    const coordinator = createProfileCoordinator({
+-        generateSid: async () => 'test-sid',
+-        applyOwnPushName: async () => undefined,
+-        resolvePrivacyTokenNode: async () => null,
+-        logger: createNoopLogger(),
+-        mutations: { set: async () => undefined } as never,
+-        queryLidsByPhoneJids: async () => [],
+-        queryWithContext: async () => createIqResult(),
+-        mexSocket: {
+-            query: async (node: BinaryNode): Promise<BinaryNode> => {
+-                captured.push(node)
+-                return {
+-                    tag: 'iq',
+-                    attrs: { type: 'result' },
+-                    content: [
+-                        {
+-                            tag: 'result',
+-                            attrs: {},
+-                            content: TEXT_ENCODER.encode(
+-                                JSON.stringify({
+-                                    data: {
+-                                        xwa2_fetch_wa_users: [
+-                                            { jid: 'a@s.whatsapp.net', country_code: '55' },
+-                                            { id: '123@lid' }
+-                                        ]
+-                                    }
+-                                })
+-                            )
+-                        }
+-                    ]
+-                }
+-            }
+-        }
+-    })
+-
+-    const results = await coordinator.getCountryCodes(['a@s.whatsapp.net', 'b@s.whatsapp.net'])
+-
+-    assert.deepEqual(results, [
+-        { jid: 'a@s.whatsapp.net', countryCode: '55' },
+-        { jid: '123@lid', countryCode: null }
+-    ])
+-    const queryNode = (captured[0].content as readonly BinaryNode[])[0]
+-    const body = JSON.parse(
+-        typeof queryNode.content === 'string'
+-            ? queryNode.content
+-            : TEXT_DECODER.decode(queryNode.content as Uint8Array)
+-    )
+-    assert.deepEqual(body.variables, {
+-        include_country_code: true,
+-        input: {
+-            query_input: [{ jid: 'a@s.whatsapp.net' }, { jid: 'b@s.whatsapp.net' }],
+-            telemetry: { context: 'INTERACTIVE' }
+-        }
+-    })
+-})
+-
+ test('profile coordinator getOwnUsername parses mex payload', async () => {
+     const coordinator = createProfileCoordinator({
+         generateSid: async () => 'test-sid',
+@@ -1485,3 +1427,113 @@ test('profile coordinator does not read a contact error as key-required', async
+ 
+     assert.deepEqual(result, { status: 'not-found' })
+ })
++
++function createCountryCoordinator(query: (node: BinaryNode) => Promise<BinaryNode>) {
++    return createProfileCoordinator({
++        generateSid: async () => 'test-sid',
++        applyOwnPushName: async () => undefined,
++        resolvePrivacyTokenNode: async () => null,
++        logger: createNoopLogger(),
++        mutations: { set: async () => undefined } as never,
++        queryLidsByPhoneJids: async () => [],
++        queryWithContext: async () => createIqResult(),
++        mexSocket: { query }
++    })
++}
++
++function mexJsonResult(data: unknown): BinaryNode {
++    return {
++        tag: 'iq',
++        attrs: { type: 'result' },
++        content: [
++            { tag: 'result', attrs: {}, content: TEXT_ENCODER.encode(JSON.stringify({ data })) }
++        ]
++    }
++}
++
++function sentUsyncJids(node: BinaryNode): string[] {
++    const query = (node.content as readonly BinaryNode[])[0]
++    const body = JSON.parse(query.content as string) as {
++        variables: { input: { query_input: Array<{ jid: string }> } }
++    }
++    return body.variables.input.query_input.map((entry) => entry.jid)
++}
++
++test('profile coordinator getCountryCodes sends the WA Web usync variables and parses json', async () => {
++    const sent: BinaryNode[] = []
++    const coordinator = createCountryCoordinator(async (node) => {
++        sent.push(node)
++        return mexJsonResult({
++            xwa2_fetch_wa_users: [{ jid: '111@lid', country_code: 'id' }, { jid: '222@lid' }]
++        })
++    })
++
++    const results = await coordinator.getCountryCodes(['111:4@lid', '222@lid', '111@lid'])
++
++    assert.deepEqual(results, [
++        { jid: '111@lid', countryCode: 'ID' },
++        { jid: '222@lid', countryCode: null }
++    ])
++    assert.equal(sent.length, 1)
++    const body = JSON.parse(
++        ((sent[0].content as readonly BinaryNode[])[0].content as string) ?? '{}'
++    ) as { variables: Record<string, unknown> }
++    assert.deepEqual(body.variables, {
++        include_username: false,
++        include_country_code: true,
++        include_orgs: false,
++        input: {
++            query_input: [{ jid: '111@lid' }, { jid: '222@lid' }],
++            telemetry: { context: 'INTERACTIVE' }
++        }
++    })
++})
++
++test('profile coordinator getCountryCodes decodes a captured argo response', async () => {
++    const coordinator = createCountryCoordinator(async () => ({
++        tag: 'iq',
++        attrs: { type: 'result' },
++        content: [
++            {
++                tag: 'result',
++                attrs: { format: 'argo' },
++                content: base64ToBytes('BBRYV0EyVXNlclBIGvcBAP+IJ1mGgThBR38UAAIQGgQDAwEDAw==')
++            }
++        ]
++    }))
++
++    const results = await coordinator.getCountryCodes(['275986813841477@lid'])
++
++    assert.deepEqual(results, [{ jid: '275986813841477@lid', countryCode: 'PH' }])
++})
++
++test('profile coordinator getCountryCodes skips non-user jids and empty input', async () => {
++    let calls = 0
++    const coordinator = createCountryCoordinator(async () => {
++        calls += 1
++        return mexJsonResult({ xwa2_fetch_wa_users: [] })
++    })
++
++    assert.deepEqual(await coordinator.getCountryCodes([]), [])
++    assert.deepEqual(await coordinator.getCountryCodes(['123@g.us']), [
++        { jid: '123@g.us', countryCode: null, error: 'not a user jid' }
++    ])
++    assert.equal(calls, 0)
++})
++
++test('profile coordinator getCountryCodes retries a rejected batch jid by jid', async () => {
++    const coordinator = createCountryCoordinator(async (node) => {
++        const jids = sentUsyncJids(node)
++        if (jids.length > 1 || jids[0] === '222@lid') {
++            throw new Error('mex/Usync errors: 400: Bad Request')
++        }
++        return mexJsonResult({ xwa2_fetch_wa_users: [{ jid: jids[0], country_code: 'MY' }] })
++    })
++
++    const results = await coordinator.getCountryCodes(['111@lid', '222@lid'])
++
++    assert.deepEqual(results[0], { jid: '111@lid', countryCode: 'MY' })
++    assert.equal(results[1].jid, '222@lid')
++    assert.equal(results[1].countryCode, null)
++    assert.match(results[1].error ?? '', /400/)
++})
+diff --git a/src/transport/binary/__tests__/codec.test.ts b/src/transport/binary/__tests__/codec.test.ts
+index 37037c5..52a91f4 100644
+--- a/src/transport/binary/__tests__/codec.test.ts
++++ b/src/transport/binary/__tests__/codec.test.ts
+@@ -3,6 +3,7 @@ import test from 'node:test'
+ import { gzipSync } from 'node:zlib'
+ 
+ import {
++    decodeBinaryJid,
+     decodeBinaryNode,
+     decodeBinaryNodeStanza,
+     encodeBinaryNode,
+@@ -81,3 +82,18 @@ test('decodeBinaryNodeStanza rejects stream end marker', async () => {
+         /stream end stanza is not a binary node/
+     )
+ })
++
++test('decodeBinaryJid reads a standalone jid value', () => {
++    // JID_U: domain type 1 (lid), device 0, NIBBLE_8 user with an odd digit count.
++    const lid = Uint8Array.from([
++        0xf7, 0x01, 0x00, 0xff, 0x88, 0x27, 0x59, 0x86, 0x81, 0x38, 0x41, 0x47, 0x7f
++    ])
++    assert.equal(decodeBinaryJid(lid), '275986813841477@lid')
++
++    // Same shape on the phone-number server with a device suffix.
++    const pn = Uint8Array.from([0xf7, 0x00, 0x05, 0xff, 0x06, 0x62, 0x85, 0x70, 0x35, 0x01, 0x74])
++    assert.equal(decodeBinaryJid(pn), '628570350174:5@s.whatsapp.net')
++
++    assert.equal(decodeBinaryJid(Uint8Array.from([0x00])), null)
++    assert.throws(() => decodeBinaryJid(Uint8Array.from([0xf7, 0x01])))
++})
+diff --git a/src/transport/binary/decoder.ts b/src/transport/binary/decoder.ts
+index 0857578..f3fb34b 100644
+--- a/src/transport/binary/decoder.ts
++++ b/src/transport/binary/decoder.ts
+@@ -314,6 +314,17 @@ export function decodeBinaryNode(data: Uint8Array): BinaryNode {
+     return decodeNodeInternal(reader)
+ }
+ 
++/**
++ * Decodes one standalone binary jid/string value (no node framing), e.g. the
++ * `XWA2UserID` scalar that MEX argo responses carry as bytes. Returns `null`
++ * for an empty value or a bare binary blob.
++ */
++export function decodeBinaryJid(data: Uint8Array): string | null {
++    const reader = new ByteReader(data)
++    const value = decodeValue(reader, reader.readUint8(), true)
++    return typeof value === 'string' ? value : null
++}
++
+ async function inflateCompressedStanza(data: Uint8Array): Promise<Uint8Array> {
+     try {
+         return toBytesView(await unzipAsync(data))
+diff --git a/src/transport/node/mex/__tests__/argo-decoder.test.ts b/src/transport/node/mex/__tests__/argo-decoder.test.ts
+index 5cd8338..99945d5 100644
+--- a/src/transport/node/mex/__tests__/argo-decoder.test.ts
++++ b/src/transport/node/mex/__tests__/argo-decoder.test.ts
+@@ -161,3 +161,29 @@ test('reads the header flags from the raw byte, not from a bit set', () => {
+ 
+     assert.deepEqual(decoded.data, { ok: true })
+ })
++
++test('decodes a captured Usync argo payload from a non-web session', () => {
++    // Real `format="argo"` result for the web Usync document with
++    // include_country_code only. Blocks: "XWA2UserPH" (String: typename + code)
++    // and the 13-byte binary XWA2UserID; core `[0, 1, 8, 13, 2, -2, -2, -1]`
++    // then absent errors/extensions.
++    const captured = base64ToBytes('BBRYV0EyVXNlclBIGvcBAP+IJ1mGgThBR38UAAIQGgQDAwEDAw==')
++
++    const decoded = decodeMexArgoResponse(captured, wireOf('Usync'))
++
++    const users = (decoded.data as { xwa2_fetch_wa_users: Array<Record<string, unknown>> })
++        .xwa2_fetch_wa_users
++    assert.equal(users.length, 1)
++    assert.equal(users[0].__typename, 'XWA2User')
++    assert.equal(users[0].country_code, 'PH')
++    assert.equal(users[0].id, null)
++    assert.deepEqual(
++        [...(users[0].jid as Uint8Array)],
++        [0xf7, 0x01, 0x00, 0xff, 0x88, 0x27, 0x59, 0x86, 0x81, 0x38, 0x41, 0x47, 0x7f]
++    )
++    assert.deepEqual(decoded.errors, [])
++})
++
++test('lists the handwritten Usync wire type alongside the generated ones', () => {
++    assert.ok(listMexArgoWireTypeNames().includes('Usync'))
++})
+diff --git a/src/transport/node/mex/argo-wire-handwritten.ts b/src/transport/node/mex/argo-wire-handwritten.ts
+new file mode 100644
+index 0000000..78d9914
+--- /dev/null
++++ b/src/transport/node/mex/argo-wire-handwritten.ts
+@@ -0,0 +1,70 @@
++import type { WaArgoWire, WaArgoWireField } from '@transport/node/mex/argo-wire'
++
++/**
++ * Argo wire types written by hand from captured `format="argo"` responses, for
++ * operations the Android wire type store does not cover for the web document.
++ * `argo-wire-types.ts` is generated and must not be edited, so these live here;
++ * `resolveMexArgoWireType` consults the generated table first.
++ */
++
++const field = (name: string, of: WaArgoWire, omittable = false): WaArgoWireField => ({
++    name,
++    of,
++    omittable
++})
++const nullable = (of: WaArgoWire): WaArgoWire => ({ type: 'NULLABLE', of })
++const block = (of: WaArgoWire, key: string): WaArgoWire => ({
++    type: 'BLOCK',
++    of,
++    key,
++    dedupe: true
++})
++const string = (key = 'String'): WaArgoWire => block({ type: 'STRING' }, key)
++
++/**
++ * `Usync` (document `WAWebMexUsyncQuery`) as issued by `getCountryCodes`:
++ * `include_country_code: true`, `include_username: false`, `include_orgs: false`.
++ * Captured from a non-web (android) session; `jid` is the binary `XWA2UserID`
++ * scalar (decode with `decodeBinaryJid`). `orgs_info` / `username_info` are
++ * only ever absent with those flags, so their shape is left empty on purpose:
++ * a response that includes them will fail to decode instead of mis-decoding.
++ * The trailing nullable `id` was always null in the capture.
++ */
++const USYNC_WIRE: WaArgoWire = {
++    type: 'RECORD',
++    fields: [
++        field(
++            'data',
++            nullable({
++                type: 'RECORD',
++                fields: [
++                    field('xwa2_fetch_wa_users', {
++                        type: 'ARRAY',
++                        of: {
++                            type: 'RECORD',
++                            fields: [
++                                field('__typename', string()),
++                                field('jid', block({ type: 'BYTES' }, 'XWA2UserID')),
++                                field('country_code', nullable(string()), true),
++                                field('orgs_info', nullable({ type: 'RECORD', fields: [] }), true),
++                                field(
++                                    'username_info',
++                                    nullable({ type: 'RECORD', fields: [] }),
++                                    true
++                                ),
++                                field('id', nullable(string()))
++                            ]
++                        }
++                    })
++                ]
++            })
++        ),
++        field('errors', { type: 'ARRAY', of: { type: 'ERROR' } }, true),
++        field('extensions', { type: 'EXTENSIONS' }, true)
++    ]
++}
++
++export const WA_MEX_ARGO_HANDWRITTEN_WIRE_TYPES: Readonly<Record<string, WaArgoWire>> =
++    Object.freeze({
++        Usync: USYNC_WIRE
++    })
+diff --git a/src/transport/node/mex/argo-wire.ts b/src/transport/node/mex/argo-wire.ts
+index cdd776a..3e5abdc 100644
+--- a/src/transport/node/mex/argo-wire.ts
++++ b/src/transport/node/mex/argo-wire.ts
+@@ -1,3 +1,4 @@
++import { WA_MEX_ARGO_HANDWRITTEN_WIRE_TYPES } from '@transport/node/mex/argo-wire-handwritten'
+ import { WA_MEX_ARGO_WIRE_POOL, WA_MEX_ARGO_WIRE_TYPES } from '@transport/node/mex/argo-wire-types'
+ 
+ /**
+@@ -154,7 +155,7 @@ function loadBundled(opName: string): WaArgoWire | null {
+     const cached = expanded.get(opName)
+     if (cached) return cached
+     const stream = WA_MEX_ARGO_WIRE_TYPES[opName]
+-    if (stream === undefined) return null
++    if (stream === undefined) return WA_MEX_ARGO_HANDWRITTEN_WIRE_TYPES[opName] ?? null
+     const cursor: WireCursor = { stream, pos: 0 }
+     const wire = expandArgoWire(cursor)
+     if (cursor.pos !== stream.length) {
+@@ -180,5 +181,11 @@ export function resolveMexArgoWireType(opName: string): WaArgoWire | null {
+ 
+ /** Operation names the decoder can currently handle, registered ones included. */
+ export function listMexArgoWireTypeNames(): string[] {
+-    return [...new Set([...Object.keys(WA_MEX_ARGO_WIRE_TYPES), ...registered.keys()])].sort()
++    return [
++        ...new Set([
++            ...Object.keys(WA_MEX_ARGO_WIRE_TYPES),
++            ...Object.keys(WA_MEX_ARGO_HANDWRITTEN_WIRE_TYPES),
++            ...registered.keys()
++        ])
++    ].sort()
+ }

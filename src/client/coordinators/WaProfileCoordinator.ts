@@ -1,7 +1,7 @@
 import type { WaAppStateMutationCoordinator } from '@client/coordinators/WaAppStateMutationCoordinator'
 import type { Logger } from '@infra/log/types'
 import type { WaMexOperationResponses } from '@mex'
-import { parsePhoneJid, toUserJid } from '@protocol/jid'
+import { isLidJid, isUserJid, parsePhoneJid, toUserJid } from '@protocol/jid'
 import { WA_NODE_TAGS } from '@protocol/nodes'
 import {
     isUsernameKey,
@@ -11,6 +11,7 @@ import {
     WA_USERNAME_LIMITS
 } from '@protocol/username'
 import type { SignalLidSyncResult } from '@signal/api/SignalDeviceSyncApi'
+import { decodeBinaryJid } from '@transport/binary/decoder'
 import {
     buildDeleteProfilePictureIq,
     buildGetDisappearingModeUsyncQueryNode,
@@ -36,7 +37,7 @@ import { assertIqResult } from '@transport/node/query'
 import { logUsyncProtocolErrors } from '@transport/node/usync'
 import type { BinaryNode } from '@transport/types'
 import { tryAsRecord, tryAsString } from '@util/coercion'
-import { parseOptionalInt, parseOptionalSignedInt } from '@util/primitives'
+import { parseOptionalInt, parseOptionalSignedInt, toError } from '@util/primitives'
 
 export interface WaProfilePictureResult {
     readonly url?: string
@@ -80,9 +81,12 @@ export interface WaUsernameResult {
     readonly username: string | null
 }
 
+/** Per-JID outcome of {@link WaProfileCoordinator.getCountryCodes}. */
 export interface WaCountryCodeResult {
     readonly jid: string
-    readonly countryCode: string | null   // ISO 3166-1 alpha-2, mis. "ID"
+    /** ISO 3166-1 alpha-2 (e.g. `"ID"`), or `null` when the server gave none. */
+    readonly countryCode: string | null
+    /** Set when this JID could not be queried (see `countryCode: null`). */
     readonly error?: string
 }
 
@@ -106,12 +110,12 @@ export interface WaUsernameAvailabilityResult {
 
 export type WaUsernameLookupResult =
     | {
-        readonly status: 'found'
-        readonly jid: string
-        readonly username: string | null
-        readonly isBusiness: boolean
-        readonly pnJid: string | null
-    }
+          readonly status: 'found'
+          readonly jid: string
+          readonly username: string | null
+          readonly isBusiness: boolean
+          readonly pnJid: string | null
+      }
     | { readonly status: 'key-required'; readonly username: string | null }
     | { readonly status: 'not-found' }
 
@@ -187,8 +191,14 @@ export interface WaProfileCoordinator {
     /** Batched fetch of username per JID. */
     readonly getUsernames: (jids: readonly string[]) => Promise<readonly WaUsernameResult[]>
     /**
-     * Batched fetch of the phone-number country code per JID through the MEX
-     * `Usync` operation (`include_country_code`).
+     * Fetches the account country for user JIDs (`@lid` or `@s.whatsapp.net`)
+     * through the `Usync` MEX query, so non-contacts work without a known phone
+     * number. Mirrors WA Web's `getMexUserCountryCode`, and also decodes the
+     * `format="argo"` answers non-web (android) sessions receive. Results come
+     * back one per unique input JID, in input order, with device suffixes
+     * stripped. The server sometimes omits the code, so `countryCode` can be
+     * `null` without an `error`. One rejected JID does not fail the rest: a
+     * failed batch is retried JID by JID.
      */
     readonly getCountryCodes: (jids: readonly string[]) => Promise<readonly WaCountryCodeResult[]>
     /**
@@ -761,16 +771,24 @@ export function createProfileCoordinator(
         },
 
         getCountryCodes: async (jids) => {
-            const unique = [...new Set(jids.map((j) => j.replace(/:\d+@/, '@')))]
+            const unique = [...new Set(jids.map((jid) => toUserJid(jid)))]
             if (unique.length === 0) return []
+            logger.trace('profile.getCountryCodes', { jids: unique.length })
 
-            const toIso = (v: unknown): string | null => {
-                const s = typeof v === 'string' ? v.trim().toUpperCase() : ''
-                return /^[A-Z]{2}$/.test(s) ? s : null
+            const results = new Map<string, WaCountryCodeResult>()
+            const eligible: string[] = []
+            for (const jid of unique) {
+                if (isLidJid(jid) || isUserJid(jid)) {
+                    eligible.push(jid)
+                } else {
+                    results.set(jid, { jid, countryCode: null, error: 'not a user jid' })
+                }
             }
 
-            const query = async (batch: readonly string[]) => {
+            const query = async (batch: readonly string[]): Promise<void> => {
                 const data = await runMexQuery(mexSocket, 'Usync', {
+                    // WA Web always sends all three flags; the argo wire type
+                    // only covers this exact combination.
                     include_username: false,
                     include_country_code: true,
                     include_orgs: false,
@@ -779,35 +797,53 @@ export function createProfileCoordinator(
                         telemetry: { context: 'INTERACTIVE' }
                     }
                 })
-                const byJid = new Map<string, string | null>()
-                for (const u of data?.xwa2_fetch_wa_users ?? []) {
-                    const jid = u.jid ?? u.id
-                    if (jid) byJid.set(jid, toIso(u.country_code))
-                }
-                return byJid
-            }
-
-            const out = new Map<string, WaCountryCodeResult>()
-            try {
-                const byJid = await query(unique)
-                for (const jid of unique) {
-                    out.set(jid, { jid, countryCode: byJid.get(jid) ?? null })
-                }
-            } catch {
-                for (const jid of unique) {
-                    try {
-                        const byJid = await query([jid])
-                        out.set(jid, { jid, countryCode: byJid.get(jid) ?? null })
-                    } catch (error) {
-                        out.set(jid, {
+                const users = data?.xwa2_fetch_wa_users ?? []
+                // Argo answers carry the jid as binary; the response keeps the
+                // request order, so fall back to the position when it can't be read.
+                const aligned = users.length === batch.length
+                for (let index = 0; index < users.length; index += 1) {
+                    const user = users[index]
+                    const decoded = parseUsyncUserJid(user.jid ?? user.id)
+                    const jid =
+                        decoded !== null ? toUserJid(decoded) : aligned ? batch[index] : null
+                    if (jid !== null) {
+                        results.set(jid, {
                             jid,
-                            countryCode: null,
-                            error: error instanceof Error ? error.message : String(error)
+                            countryCode: parseIsoCountryCode(user.country_code)
                         })
                     }
                 }
+                for (const jid of batch) {
+                    if (!results.has(jid)) results.set(jid, { jid, countryCode: null })
+                }
             }
-            return unique.map((jid) => out.get(jid)!)   // urutan sama dengan input
+
+            if (eligible.length > 0) {
+                try {
+                    await query(eligible)
+                } catch (batchError) {
+                    if (eligible.length === 1) {
+                        results.set(eligible[0], {
+                            jid: eligible[0],
+                            countryCode: null,
+                            error: toError(batchError).message
+                        })
+                    } else {
+                        for (const jid of eligible) {
+                            try {
+                                await query([jid])
+                            } catch (error) {
+                                results.set(jid, {
+                                    jid,
+                                    countryCode: null,
+                                    error: toError(error).message
+                                })
+                            }
+                        }
+                    }
+                }
+            }
+            return unique.map((jid) => results.get(jid) ?? { jid, countryCode: null })
         },
 
         getOwnUsername: async () => {
@@ -867,4 +903,21 @@ export function createProfileCoordinator(
             return queryLidsByPhoneJids(normalizedPhoneJids)
         }
     }
+}
+
+function parseUsyncUserJid(value: unknown): string | null {
+    if (typeof value === 'string') return value
+    if (value instanceof Uint8Array) {
+        try {
+            return decodeBinaryJid(value)
+        } catch {
+            return null
+        }
+    }
+    return null
+}
+
+function parseIsoCountryCode(value: unknown): string | null {
+    const code = typeof value === 'string' ? value.trim().toUpperCase() : ''
+    return /^[A-Z]{2}$/.test(code) ? code : null
 }

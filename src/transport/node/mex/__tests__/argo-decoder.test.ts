@@ -161,3 +161,29 @@ test('reads the header flags from the raw byte, not from a bit set', () => {
 
     assert.deepEqual(decoded.data, { ok: true })
 })
+
+test('decodes a captured Usync argo payload from a non-web session', () => {
+    // Real `format="argo"` result for the web Usync document with
+    // include_country_code only. Blocks: "XWA2UserPH" (String: typename + code)
+    // and the 13-byte binary XWA2UserID; core `[0, 1, 8, 13, 2, -2, -2, -1]`
+    // then absent errors/extensions.
+    const captured = base64ToBytes('BBRYV0EyVXNlclBIGvcBAP+IJ1mGgThBR38UAAIQGgQDAwEDAw==')
+
+    const decoded = decodeMexArgoResponse(captured, wireOf('Usync'))
+
+    const users = (decoded.data as { xwa2_fetch_wa_users: Array<Record<string, unknown>> })
+        .xwa2_fetch_wa_users
+    assert.equal(users.length, 1)
+    assert.equal(users[0].__typename, 'XWA2User')
+    assert.equal(users[0].country_code, 'PH')
+    assert.equal(users[0].id, null)
+    assert.deepEqual(
+        [...(users[0].jid as Uint8Array)],
+        [0xf7, 0x01, 0x00, 0xff, 0x88, 0x27, 0x59, 0x86, 0x81, 0x38, 0x41, 0x47, 0x7f]
+    )
+    assert.deepEqual(decoded.errors, [])
+})
+
+test('lists the handwritten Usync wire type alongside the generated ones', () => {
+    assert.ok(listMexArgoWireTypeNames().includes('Usync'))
+})

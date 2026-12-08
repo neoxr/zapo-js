@@ -5,7 +5,7 @@ import { createProfileCoordinator } from '@client/coordinators/WaProfileCoordina
 import { createNoopLogger } from '@infra/log/types'
 import { WA_XMLNS } from '@protocol/constants'
 import type { BinaryNode } from '@transport/types'
-import { TEXT_DECODER, TEXT_ENCODER } from '@util/bytes'
+import { base64ToBytes, TEXT_DECODER, TEXT_ENCODER } from '@util/bytes'
 
 function createIqResult(content?: readonly BinaryNode[]): BinaryNode {
     return {
@@ -957,64 +957,6 @@ test('profile coordinator returns empty usernames for empty jids', async () => {
     assert.equal(calls.length, 0)
 })
 
-test('profile coordinator getCountryCodes parses mex payload and sends query input', async () => {
-    const captured: BinaryNode[] = []
-    const coordinator = createProfileCoordinator({
-        generateSid: async () => 'test-sid',
-        applyOwnPushName: async () => undefined,
-        resolvePrivacyTokenNode: async () => null,
-        logger: createNoopLogger(),
-        mutations: { set: async () => undefined } as never,
-        queryLidsByPhoneJids: async () => [],
-        queryWithContext: async () => createIqResult(),
-        mexSocket: {
-            query: async (node: BinaryNode): Promise<BinaryNode> => {
-                captured.push(node)
-                return {
-                    tag: 'iq',
-                    attrs: { type: 'result' },
-                    content: [
-                        {
-                            tag: 'result',
-                            attrs: {},
-                            content: TEXT_ENCODER.encode(
-                                JSON.stringify({
-                                    data: {
-                                        xwa2_fetch_wa_users: [
-                                            { jid: 'a@s.whatsapp.net', country_code: '55' },
-                                            { id: '123@lid' }
-                                        ]
-                                    }
-                                })
-                            )
-                        }
-                    ]
-                }
-            }
-        }
-    })
-
-    const results = await coordinator.getCountryCodes(['a@s.whatsapp.net', 'b@s.whatsapp.net'])
-
-    assert.deepEqual(results, [
-        { jid: 'a@s.whatsapp.net', countryCode: '55' },
-        { jid: '123@lid', countryCode: null }
-    ])
-    const queryNode = (captured[0].content as readonly BinaryNode[])[0]
-    const body = JSON.parse(
-        typeof queryNode.content === 'string'
-            ? queryNode.content
-            : TEXT_DECODER.decode(queryNode.content as Uint8Array)
-    )
-    assert.deepEqual(body.variables, {
-        include_country_code: true,
-        input: {
-            query_input: [{ jid: 'a@s.whatsapp.net' }, { jid: 'b@s.whatsapp.net' }],
-            telemetry: { context: 'INTERACTIVE' }
-        }
-    })
-})
-
 test('profile coordinator getOwnUsername parses mex payload', async () => {
     const coordinator = createProfileCoordinator({
         generateSid: async () => 'test-sid',
@@ -1484,4 +1426,114 @@ test('profile coordinator does not read a contact error as key-required', async 
     ).resolveUsername({ username: 'joao' })
 
     assert.deepEqual(result, { status: 'not-found' })
+})
+
+function createCountryCoordinator(query: (node: BinaryNode) => Promise<BinaryNode>) {
+    return createProfileCoordinator({
+        generateSid: async () => 'test-sid',
+        applyOwnPushName: async () => undefined,
+        resolvePrivacyTokenNode: async () => null,
+        logger: createNoopLogger(),
+        mutations: { set: async () => undefined } as never,
+        queryLidsByPhoneJids: async () => [],
+        queryWithContext: async () => createIqResult(),
+        mexSocket: { query }
+    })
+}
+
+function mexJsonResult(data: unknown): BinaryNode {
+    return {
+        tag: 'iq',
+        attrs: { type: 'result' },
+        content: [
+            { tag: 'result', attrs: {}, content: TEXT_ENCODER.encode(JSON.stringify({ data })) }
+        ]
+    }
+}
+
+function sentUsyncJids(node: BinaryNode): string[] {
+    const query = (node.content as readonly BinaryNode[])[0]
+    const body = JSON.parse(query.content as string) as {
+        variables: { input: { query_input: Array<{ jid: string }> } }
+    }
+    return body.variables.input.query_input.map((entry) => entry.jid)
+}
+
+test('profile coordinator getCountryCodes sends the WA Web usync variables and parses json', async () => {
+    const sent: BinaryNode[] = []
+    const coordinator = createCountryCoordinator(async (node) => {
+        sent.push(node)
+        return mexJsonResult({
+            xwa2_fetch_wa_users: [{ jid: '111@lid', country_code: 'id' }, { jid: '222@lid' }]
+        })
+    })
+
+    const results = await coordinator.getCountryCodes(['111:4@lid', '222@lid', '111@lid'])
+
+    assert.deepEqual(results, [
+        { jid: '111@lid', countryCode: 'ID' },
+        { jid: '222@lid', countryCode: null }
+    ])
+    assert.equal(sent.length, 1)
+    const body = JSON.parse(
+        ((sent[0].content as readonly BinaryNode[])[0].content as string) ?? '{}'
+    ) as { variables: Record<string, unknown> }
+    assert.deepEqual(body.variables, {
+        include_username: false,
+        include_country_code: true,
+        include_orgs: false,
+        input: {
+            query_input: [{ jid: '111@lid' }, { jid: '222@lid' }],
+            telemetry: { context: 'INTERACTIVE' }
+        }
+    })
+})
+
+test('profile coordinator getCountryCodes decodes a captured argo response', async () => {
+    const coordinator = createCountryCoordinator(async () => ({
+        tag: 'iq',
+        attrs: { type: 'result' },
+        content: [
+            {
+                tag: 'result',
+                attrs: { format: 'argo' },
+                content: base64ToBytes('BBRYV0EyVXNlclBIGvcBAP+IJ1mGgThBR38UAAIQGgQDAwEDAw==')
+            }
+        ]
+    }))
+
+    const results = await coordinator.getCountryCodes(['275986813841477@lid'])
+
+    assert.deepEqual(results, [{ jid: '275986813841477@lid', countryCode: 'PH' }])
+})
+
+test('profile coordinator getCountryCodes skips non-user jids and empty input', async () => {
+    let calls = 0
+    const coordinator = createCountryCoordinator(async () => {
+        calls += 1
+        return mexJsonResult({ xwa2_fetch_wa_users: [] })
+    })
+
+    assert.deepEqual(await coordinator.getCountryCodes([]), [])
+    assert.deepEqual(await coordinator.getCountryCodes(['123@g.us']), [
+        { jid: '123@g.us', countryCode: null, error: 'not a user jid' }
+    ])
+    assert.equal(calls, 0)
+})
+
+test('profile coordinator getCountryCodes retries a rejected batch jid by jid', async () => {
+    const coordinator = createCountryCoordinator(async (node) => {
+        const jids = sentUsyncJids(node)
+        if (jids.length > 1 || jids[0] === '222@lid') {
+            throw new Error('mex/Usync errors: 400: Bad Request')
+        }
+        return mexJsonResult({ xwa2_fetch_wa_users: [{ jid: jids[0], country_code: 'MY' }] })
+    })
+
+    const results = await coordinator.getCountryCodes(['111@lid', '222@lid'])
+
+    assert.deepEqual(results[0], { jid: '111@lid', countryCode: 'MY' })
+    assert.equal(results[1].jid, '222@lid')
+    assert.equal(results[1].countryCode, null)
+    assert.match(results[1].error ?? '', /400/)
 })

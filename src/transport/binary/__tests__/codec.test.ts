@@ -3,6 +3,7 @@ import test from 'node:test'
 import { gzipSync } from 'node:zlib'
 
 import {
+    decodeBinaryJid,
     decodeBinaryNode,
     decodeBinaryNodeStanza,
     encodeBinaryNode,
@@ -80,4 +81,19 @@ test('decodeBinaryNodeStanza rejects stream end marker', async () => {
         () => decodeBinaryNodeStanza(new Uint8Array([STREAM_END])),
         /stream end stanza is not a binary node/
     )
+})
+
+test('decodeBinaryJid reads a standalone jid value', () => {
+    // JID_U: domain type 1 (lid), device 0, NIBBLE_8 user with an odd digit count.
+    const lid = Uint8Array.from([
+        0xf7, 0x01, 0x00, 0xff, 0x88, 0x27, 0x59, 0x86, 0x81, 0x38, 0x41, 0x47, 0x7f
+    ])
+    assert.equal(decodeBinaryJid(lid), '275986813841477@lid')
+
+    // Same shape on the phone-number server with a device suffix.
+    const pn = Uint8Array.from([0xf7, 0x00, 0x05, 0xff, 0x06, 0x62, 0x85, 0x70, 0x35, 0x01, 0x74])
+    assert.equal(decodeBinaryJid(pn), '628570350174:5@s.whatsapp.net')
+
+    assert.equal(decodeBinaryJid(Uint8Array.from([0x00])), null)
+    assert.throws(() => decodeBinaryJid(Uint8Array.from([0xf7, 0x01])))
 })

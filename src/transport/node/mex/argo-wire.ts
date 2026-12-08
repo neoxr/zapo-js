@@ -1,3 +1,4 @@
+import { WA_MEX_ARGO_HANDWRITTEN_WIRE_TYPES } from '@transport/node/mex/argo-wire-handwritten'
 import { WA_MEX_ARGO_WIRE_POOL, WA_MEX_ARGO_WIRE_TYPES } from '@transport/node/mex/argo-wire-types'
 
 /**
@@ -154,7 +155,7 @@ function loadBundled(opName: string): WaArgoWire | null {
     const cached = expanded.get(opName)
     if (cached) return cached
     const stream = WA_MEX_ARGO_WIRE_TYPES[opName]
-    if (stream === undefined) return null
+    if (stream === undefined) return WA_MEX_ARGO_HANDWRITTEN_WIRE_TYPES[opName] ?? null
     const cursor: WireCursor = { stream, pos: 0 }
     const wire = expandArgoWire(cursor)
     if (cursor.pos !== stream.length) {
@@ -180,5 +181,11 @@ export function resolveMexArgoWireType(opName: string): WaArgoWire | null {
 
 /** Operation names the decoder can currently handle, registered ones included. */
 export function listMexArgoWireTypeNames(): string[] {
-    return [...new Set([...Object.keys(WA_MEX_ARGO_WIRE_TYPES), ...registered.keys()])].sort()
+    return [
+        ...new Set([
+            ...Object.keys(WA_MEX_ARGO_WIRE_TYPES),
+            ...Object.keys(WA_MEX_ARGO_HANDWRITTEN_WIRE_TYPES),
+            ...registered.keys()
+        ])
+    ].sort()
 }
