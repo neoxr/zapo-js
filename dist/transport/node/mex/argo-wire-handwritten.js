@@ -45,7 +45,7 @@ const USYNC_WIRE = {
                             field('country_code', nullable(string()), true),
                             field('orgs_info', nullable({ type: 'RECORD', fields: [] }), true),
                             field('username_info', nullable({ type: 'RECORD', fields: [] }), true),
-                            field('id', nullable(string()))
+                            field('id', nullable(string()), true)
                         ]
                     }
                 })
